@@ -107,10 +107,18 @@ def upstream_root() -> Path:
     )
 
 
+def upstream_pin() -> dict[str, str]:
+    """Select the exact GNN source identity for the running interpreter."""
+    lock = json.loads((MODEL_DIRECTORY / "upstream.lock.json").read_text())
+    python_minor = f"{sys.version_info.major}.{sys.version_info.minor}"
+    profile = lock["python_profiles"].get(python_minor, lock["default_python_profile"])
+    return {"repository": lock["repository"], **lock["revisions"][profile]}
+
+
 def verify_upstream(root: Path | None = None) -> str:
     """Require the pinned origin/revision and unchanged tracked parser source."""
     root = root or upstream_root()
-    pin = json.loads((MODEL_DIRECTORY / "upstream.lock.json").read_text())
+    pin = upstream_pin()
     try:
         revision = _git(root, "rev-parse", "HEAD")
         origin = _git(root, "remote", "get-url", "origin").removesuffix(".git")
@@ -122,15 +130,16 @@ def verify_upstream(root: Path | None = None) -> str:
     origin = origin.replace("git@github.com:", "https://github.com/")
     if origin != pin["repository"] or revision != pin["revision"] or modified:
         raise ValidationError(
-            "GNN checkout origin, revision or source differs from upstream.lock.json"
+            "GNN checkout origin, revision or source differs from upstream.lock.json. "
+            f"Expected GNN {pin['version']} at {pin['revision']} for this interpreter."
         )
     return revision
 
 
 @lru_cache(maxsize=1)
-def _reference_parser(root: Path) -> ReferenceParser:
+def _reference_parser(root: Path) -> tuple[ReferenceParser, str]:
     """Load the actual upstream parser once, preserving the caller's search path."""
-    verify_upstream(root)
+    revision = verify_upstream(root)
     original_path = sys.path.copy()
     try:
         sys.path.insert(0, str(root / "src"))
@@ -142,7 +151,7 @@ def _reference_parser(root: Path) -> ReferenceParser:
             != root / "src/gnn/parsers/markdown_parser.py"
         ):
             raise ValidationError("A different GNN parser is already imported")
-        return MarkdownGNNParser()
+        return MarkdownGNNParser(), revision
     finally:
         sys.path[:] = original_path
 
@@ -154,7 +163,7 @@ def import_gnn(content: str) -> ImportedGNNModel:
         raise ValidationError(
             "GNN profile requires each canonical section once and in order"
         )
-    parser = _reference_parser(upstream_root())
+    parser, revision = _reference_parser(upstream_root())
     parsed = parser.parse_string(content)
     if not parsed.success or parsed.errors or parsed.warnings:
         raise ValidationError(
@@ -213,9 +222,6 @@ def import_gnn(content: str) -> ImportedGNNModel:
     ]
     if edges != ["D>s", "s>A", "A>o", "s>B", "u>B", "B>s"]:
         raise ValidationError("Unsupported dependency graph in categorical profile")
-    revision = json.loads((MODEL_DIRECTORY / "upstream.lock.json").read_text())[
-        "revision"
-    ]
     return ImportedGNNModel(
         model, content, hashlib.sha256(content.encode()).hexdigest(), revision
     )

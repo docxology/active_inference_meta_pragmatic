@@ -101,6 +101,10 @@ def test_missing_checkout_fails_closed(tmp_path: Path):
         verify_upstream(tmp_path)
 
 
+def test_import_records_verified_parser_checkout_revision():
+    assert load_gnn_model().upstream_revision == verify_upstream()
+
+
 def test_gnn_zero_support_is_preserved():
     imported = specified_model(np.eye(2), np.eye(2), [0, 0], [1, 0])
     actual = gnn_sensor_posterior(np.array([[0]]), [imported])

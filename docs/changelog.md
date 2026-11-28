@@ -1,5 +1,10 @@
 # Release notes
 
+## 1.0.1
+
+- Pin the GNN v5.2.0 reference parser for Python 3.12 through 3.14. Python 3.11 uses the original GNN 4.1.0 checkout.
+- Reproduce the retained synthetic study and Template editions with the updated Python 3.12 checkout profile.
+
 ## 1.0.0 — 2026-10-15
 
 First public release of *Active Inference as a Meta-Pragmatic Framework: Executable Models, Evidence, and the Discipline of Revision* and its reproducible research software. Manuscript/research archive DOI: [10.5281/zenodo.23397453](https://doi.org/10.5281/zenodo.23397453). This is a preprint, without claimed peer review or independent replication.

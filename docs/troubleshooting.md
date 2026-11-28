@@ -2,7 +2,7 @@
 
 **Installed imports fail:** run `uv sync --locked --extra dev --extra research`. Installed package imports are `core`, `framework`, `analysis`, `visualization` and `utils`; `src` reexports support checkout use. Confirm the active interpreter belongs to this project.
 
-**Python version:** use Python 3.11 or newer, as required by the pinned GNN parser. Python 3.12 is the recorded research environment. Keep the template's environment separate and use its declared Python version.
+**Python version.** Python 3.12 is the recorded research environment. The GNN checkout pin follows the interpreter profile in `src/core/gnn_models/upstream.lock.json`. Keep the template's environment separate and use its declared Python version.
 
 **GNN checkout unavailable or mismatched:** set `GNN_ROOT` to the actual checkout and compare its revision with `src/core/gnn_models/upstream.lock.json`. Preserve upstream work. Use a source-preserving worktree at the pin if the canonical upstream owner has advanced. Do not bypass the pin or introduce a substitute parser.
 
