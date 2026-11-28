@@ -1,0 +1,4 @@
+a4b83b648daa63f45a02c1a942b1c5ce36a09c6322810c86f177788946989bed  active_inference_meta_pragmatic-1.0.1-py3-none-any.whl
+cf6edffdfa698480e6f452bb2f9860194f45c9988fd398a1cd9d184d497b9b8e  active_inference_meta_pragmatic-1.0.1-web.zip
+7c879d44acb9d40c4aeae1ee173e8c24daa2cbadca8a4319cfabb5f262fac448  active_inference_meta_pragmatic-1.0.1.pdf
+84e9d8641ebec725b8439a52862e4ac7aebac56f11a40c2e9a46d4683400ee8d  active_inference_meta_pragmatic-1.0.1.tar.gz
