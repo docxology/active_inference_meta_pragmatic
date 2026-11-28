@@ -25,14 +25,14 @@
     "safe_logit": 0.15,
     "policy_precision": 4,
     "bootstrap_resamples": 5000,
-    "upstream_revision": "46459949944e3217f8a6a804d4ff8c52829ef275",
+    "upstream_revision": "4a7cccce6d4d7cb483f00323ec5cdd79300f3464",
     "simulation_model_sha256": "f2ac5fa5feed26db5dc93b09a75c55609da9b24e73ee78a149c71859469bdbd3",
     "status": "Exploratory synthetic action task; separate from H1-H3"
   },
   "assets_sha256": {
-    "scientific_graphical_abstract.png": "80290396d89926309f644589c474b8fa6a29c36dbdda9ece6b45efe94b863f3a",
-    "scientific_graphical_abstract.pdf": "121dfdde909b86f815f60c0ca677fd3de0b1de6693d69df4d47b5ae71687e5a3",
-    "scientific_graphical_abstract.svg": "3f235c2ea2ca02e60b00139a593f7b8e41e3bc87bd12ec188e6873b701648073"
+    "scientific_graphical_abstract.png": "53bf4e586c1a0d5023591e8078ff1aa0dff55be192546e0f593dcc83f66aab2a",
+    "scientific_graphical_abstract.pdf": "6a6e9ab2993eff133a8efefece17138b9f2f03075c9e32177cb21027114b6293",
+    "scientific_graphical_abstract.svg": "b36d9bf180a98d1fdeee61e7c174cf0755f3460f92aa8ce8ee1eb4d6b066da55"
   },
   "data_sources": [
     "results/summary.json",
