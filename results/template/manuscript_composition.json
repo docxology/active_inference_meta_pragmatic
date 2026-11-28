@@ -1,9 +1,9 @@
 {
-  "algorithm": "web-renderer-combine-v1",
-  "binding_sha256": "02159909b77faeb2fcf100b1fc03e4cb43ca6c6e16e4f96b7dd46dc2bd1a3314",
+  "algorithm": "web-renderer-source-context-v2",
+  "binding_sha256": "3059a2771d4f32364085bcc876f6763499b635276adfbcc79b6501b17d793b9b",
   "combined_path": "output/web/_combined_manuscript.md",
-  "combined_sha256": "d083529777aacbe71fc6d96b0e71a69425aaff750500118b23014e85edddcb69",
-  "combined_size_bytes": 108677,
+  "combined_sha256": "09fe3f6223674d519a707d78013bfe40470e1cbe379bab38e8838bf7f526eba7",
+  "combined_size_bytes": 111677,
   "input_root_kind": "hydrated",
   "ordered_inputs": [
     {

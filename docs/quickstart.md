@@ -1,13 +1,13 @@
 # Quickstart
 
-Run from this repository with Python 3.11 or newer. Numerical reproduction imports the pinned GNN reference parser. Set `GNN_ROOT` to the actual `Generalized_Notation_Notation` checkout at the revision in `src/core/gnn_models/upstream.lock.json`; canonical GitVault placement is detected automatically. Publication rendering uses the separately configured, pinned docxology/template checkout.
+Run from this repository with Python 3.12 to reproduce the retained research. Set `GNN_ROOT` to the actual `Generalized_Notation_Notation` checkout at the revision selected for your interpreter by `src/core/gnn_models/upstream.lock.json`. The package also detects canonical GitVault placement. Publication rendering uses the separately configured, pinned docxology/template checkout.
 
 ```bash
-uv sync --locked --extra dev --extra research
-uv run python scripts/07_analysis_pipeline.py --dry-run
-MPLBACKEND=Agg uv run pytest --cov=src
-uv run python scripts/07_analysis_pipeline.py
-uv run python scripts/06_insert_all_figures.py --render
+uv sync --locked --python 3.12 --extra dev --extra research
+uv run --locked --python 3.12 python scripts/07_analysis_pipeline.py --dry-run
+MPLBACKEND=Agg uv run --locked --python 3.12 pytest --cov=src
+uv run --locked --python 3.12 python scripts/07_analysis_pipeline.py
+uv run --locked --python 3.12 python scripts/06_insert_all_figures.py --render
 ```
 
 Open `results/manuscript.html` in a browser. The equations use native MathML and require no external JavaScript. Keep its `figures/` directory alongside it. Numeric data and estimates are in `trials.csv`, `replicates.csv`, `efe_sensitivity.csv` and `summary.json`; `manifest.json` records source and output hashes.

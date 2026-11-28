@@ -1,3 +1,7 @@
+```{=html}
+<!--template-web-source-636d5ccb7f72a6677bea3e6e1e91e96014d6c20c4f48872d2e6b1b81a78fb7e8-0-start-->
+```
+
 ![Four defined inquiry roles: Q1 infer and act, Q2 contextualize evidence, Q3 monitor inquiry, and Q4 evaluate and revise. Each card explains its operation; Q means quadrant and the roles overlap rather than forming stages. GNN means Generalized Notation Notation. Lower panels show sensor accuracy with marginal seed intervals and exact action probabilities from expected free energy. The two demonstrations are synthetic; model revision remains subject to researcher evaluation.](../figures/scientific_graphical_abstract.png)
 
 <style>
@@ -23,11 +27,19 @@ The proposal is made concrete through executable Generalized Notation Notation (
 
 ![Four complementary roles in meta-pragmatic inquiry. Q denotes quadrant: Q1 infers states and evaluates actions; Q2 contextualizes evidence; Q3 monitors uncertainty and regulates acquisition; Q4 evaluates assumptions and justifies revision. Columns distinguish task evidence from information about its source, and rows distinguish inference within a model from regulation of inquiry. Each cell states a guiding question, operation and failure case. These overlapping responsibilities are neither sequential stages nor measured cognitive faculties; no historical pragmatist is assigned to a single quadrant.](../figures/quadrant_orientation.png){#fig:quadrant_orientation width=95%}
 
+```{=html}
+<!--template-web-source-636d5ccb7f72a6677bea3e6e1e91e96014d6c20c4f48872d2e6b1b81a78fb7e8-0-end-->
+```
+
 
 
 ---
 
 
+
+```{=html}
+<!--template-web-source-636d5ccb7f72a6677bea3e6e1e91e96014d6c20c4f48872d2e6b1b81a78fb7e8-1-start-->
+```
 
 # The Representational Commitments That Make Inference Possible {#sec:introduction}
 
@@ -51,11 +63,19 @@ The executable specification is the bridge between the first two levels. GNN exp
 
 Section [3](#sec:related_work) places the interpretation in its research context. Section [4](#sec:background) makes the executed models visible. Sections [5](#sec:methodology) and [6](#sec:quadrant_model) give the experimental design and operational taxonomy. Sections [7](#sec:security), [8](#sec:discussion), and [9](#sec:conclusions) delimit the implications. The technical supplement retains derivations, full protocols, sensitivity analyses and reproducibility details; Supplement [12](#sec:symbols) gathers the notation. Retained artifacts provide the audit trail.
 
+```{=html}
+<!--template-web-source-636d5ccb7f72a6677bea3e6e1e91e96014d6c20c4f48872d2e6b1b81a78fb7e8-1-end-->
+```
+
 
 
 ---
 
 
+
+```{=html}
+<!--template-web-source-636d5ccb7f72a6677bea3e6e1e91e96014d6c20c4f48872d2e6b1b81a78fb7e8-2-start-->
+```
 
 # American Pragmatism and the Public Criticism of Models {#sec:related_work}
 
@@ -170,11 +190,19 @@ Diagrams also participate in scientific accountability. A visualization can make
 
 The GNN project defines a structured notation and parsing pipeline for active-inference generative models [@gnn2026specification]. We import its reference Markdown parser at a recorded revision and consume the resulting parameter values. Our adapter admits a bounded, single-factor categorical profile. GNN is the specification dependency; the local exact categorical equations are the execution engine. No claim is made that every upstream backend, model family, or parser acceptance condition is supported by this adapter.
 
+```{=html}
+<!--template-web-source-636d5ccb7f72a6677bea3e6e1e91e96014d6c20c4f48872d2e6b1b81a78fb7e8-2-end-->
+```
+
 
 
 ---
 
 
+
+```{=html}
+<!--template-web-source-636d5ccb7f72a6677bea3e6e1e91e96014d6c20c4f48872d2e6b1b81a78fb7e8-3-start-->
+```
 
 # Executable Generative Models of Evidence, Decisions, and Action {#sec:background}
 
@@ -194,11 +222,19 @@ The models declare observation likelihoods, action-dependent transitions, prefer
 
 Bayesian updating revises beliefs conditional on a model. Expected free energy evaluates prospective information and preferred outcomes within that model [@dacosta2020active; @friston2015epistemic]. Criticism asks whether the model deserves continued use [@gelman2013philosophy]. Keeping these activities distinct prevents an exact posterior from becoming a certificate of adequate representation. The equations, probability conventions, numerical contracts and implementation boundaries are collected in Supplement [11.2](#sec:formal_contracts); the complete notation guide is in Supplement [12](#sec:symbols).
 
+```{=html}
+<!--template-web-source-636d5ccb7f72a6677bea3e6e1e91e96014d6c20c4f48872d2e6b1b81a78fb7e8-3-end-->
+```
+
 
 
 ---
 
 
+
+```{=html}
+<!--template-web-source-636d5ccb7f72a6677bea3e6e1e91e96014d6c20c4f48872d2e6b1b81a78fb7e8-4-start-->
+```
 
 # Testing Model Commitments Through Controlled Synthetic Studies {#sec:methodology}
 
@@ -224,11 +260,19 @@ Independent generated seeds are the unit of uncertainty. Paired seed estimates, 
 
 The exact reliability grid is finite enumeration, not a collection of empirical replications. Its curves receive neither sampling intervals nor p-values. Probabilistic scores assess forecast quality, while calibration examines agreement between forecasts and outcomes [@gneiting2007scoring; @dawid1982calibrated]. Computational checks, synthetic behavior and philosophical interpretation support different conclusions; none substitutes for the others.
 
+```{=html}
+<!--template-web-source-636d5ccb7f72a6677bea3e6e1e91e96014d6c20c4f48872d2e6b1b81a78fb7e8-4-end-->
+```
+
 
 
 ---
 
 
+
+```{=html}
+<!--template-web-source-636d5ccb7f72a6677bea3e6e1e91e96014d6c20c4f48872d2e6b1b81a78fb7e8-5-start-->
+```
 
 # Four Complementary Roles in Meta-Pragmatic Inquiry {#sec:quadrant_model}
 
@@ -271,11 +315,19 @@ A general framework-revision objective may combine predictive fit, resource cost
 
 The framework suggests testable contrasts: informative versus uninformative metadata, matched versus mismatched models, fixed versus adaptive sensing under comparable cost, and training-based revision versus held-out controls. A useful taxonomy should help define these contrasts without predetermining their outcomes. Evidence against a particular mechanism should remain possible. The current study gives one tractable example; broader tasks, correlated sensors, nonstationarity, and representation learning are future tests.
 
+```{=html}
+<!--template-web-source-636d5ccb7f72a6677bea3e6e1e91e96014d6c20c4f48872d2e6b1b81a78fb7e8-5-end-->
+```
+
 
 
 ---
 
 
+
+```{=html}
+<!--template-web-source-636d5ccb7f72a6677bea3e6e1e91e96014d6c20c4f48872d2e6b1b81a78fb7e8-6-start-->
+```
 
 # Evidence Integrity, Source Trust, and Model Vulnerability {#sec:security}
 
@@ -310,11 +362,19 @@ Preference specification remains a normative choice. An inspectable $C$ vector c
 
 Specification provenance addresses **which model was executed**. Mathematical checks address **whether the declared calculation obeys its contracts**. Held-out controls address **how that mechanism behaves in a specified environment**. None answers the normative question **whether the objective should be adopted**. A defensible assurance argument states the trusted reference, permitted interventions, evaluation distribution, adoption criterion, and known failures separately. The misleading-metadata condition illustrates why a well-formed specification can still encode bad information.
 
+```{=html}
+<!--template-web-source-636d5ccb7f72a6677bea3e6e1e91e96014d6c20c4f48872d2e6b1b81a78fb7e8-6-end-->
+```
+
 
 
 ---
 
 
+
+```{=html}
+<!--template-web-source-636d5ccb7f72a6677bea3e6e1e91e96014d6c20c4f48872d2e6b1b81a78fb7e8-7-start-->
+```
 
 # Interpreting Experimental Evidence and Justifying Model Revision {#sec:discussion}
 
@@ -390,11 +450,19 @@ The manuscript is a working research document, without claimed peer review or in
 
 Useful next tests would compare equal sensing budgets, include model-free and model-based decision baselines, introduce correlated and shifting sensor noise, vary training-label availability, and evaluate metadata provenance or corruption detectors on held-out attacks. Representation-changing Q4 mechanisms require complexity penalties and external evaluation. A biological study would need measured behavior, confidence reports, a fitted model, and appropriate metacognitive measures [@fleming2014measure], rather than mapping the quadrant labels directly onto neural structures.
 
+```{=html}
+<!--template-web-source-636d5ccb7f72a6677bea3e6e1e91e96014d6c20c4f48872d2e6b1b81a78fb7e8-7-end-->
+```
+
 
 
 ---
 
 
+
+```{=html}
+<!--template-web-source-636d5ccb7f72a6677bea3e6e1e91e96014d6c20c4f48872d2e6b1b81a78fb7e8-8-start-->
+```
 
 # Toward Accountable Active Inference Through Public Criticism {#sec:conclusions}
 
@@ -410,11 +478,19 @@ The exact mismatch analysis adds a further requirement: distinguish the model's 
 
 Active inference serves as a meta-pragmatic framework when a declared model, executable action procedure, external evaluation reference, and accountable revision process are brought together. The central practical commitment is to expose what can be challenged: the representation of evidence, the authority of metadata, the cost of acquisition, and the criterion for model revision. The terminology alone does not provide that discipline.
 
+```{=html}
+<!--template-web-source-636d5ccb7f72a6677bea3e6e1e91e96014d6c20c4f48872d2e6b1b81a78fb7e8-8-end-->
+```
+
 
 
 ---
 
 
+
+```{=html}
+<!--template-web-source-636d5ccb7f72a6677bea3e6e1e91e96014d6c20c4f48872d2e6b1b81a78fb7e8-9-start-->
+```
 
 ```{=latex}
 \Needspace{14\baselineskip}
@@ -440,11 +516,19 @@ The manuscript, implementation, generated data and figure sources are retained w
 
 The cover is a scientific graphical abstract generated programmatically from retained synthetic estimates and exact GNN/EFE evaluations. Its source data, generator and asset digests are recorded with the manuscript assets. The model-revision diagram is an authored conceptual illustration; the empirical figures and policy surfaces use retained synthetic trials or exact model evaluations. The upstream GNN and template implementations are separately attributed and are consumed without modifying their tracked source.
 
+```{=html}
+<!--template-web-source-636d5ccb7f72a6677bea3e6e1e91e96014d6c20c4f48872d2e6b1b81a78fb7e8-9-end-->
+```
+
 
 
 ---
 
 
+
+```{=html}
+<!--template-web-source-636d5ccb7f72a6677bea3e6e1e91e96014d6c20c4f48872d2e6b1b81a78fb7e8-10-start-->
+```
 
 # Technical Supplement: Formal Models and Statistical Protocols {#sec:appendix}
 
@@ -728,13 +812,21 @@ uv run --python 3.12 python scripts/07_analysis_pipeline.py
 
 The pipeline writes the source-backed results and standalone HTML manuscript to `results/`. Changing seed counts, trial counts, training size, numerical libraries or model configuration creates a different run, which must be described as such. Random-number generators are local; reproducibility does not rely on global `numpy.random.seed`. Source and output digests support verification within a recorded environment. PDF figure metadata or library/platform differences can change binary hashes without changing numerical estimates.
 
-The older scripts 01--05 generate educational diagrams under `../figures/`; those illustrations are separate from the retained experiment evidence. Script 06 validates the manuscript rather than inserting unreviewed or stale figures automatically.
+The older scripts 01--05 generate educational diagrams under `output/figures/`; those illustrations are separate from the retained experiment evidence. Script 06 validates the manuscript rather than inserting unreviewed or stale figures automatically.
+
+```{=html}
+<!--template-web-source-636d5ccb7f72a6677bea3e6e1e91e96014d6c20c4f48872d2e6b1b81a78fb7e8-10-end-->
+```
 
 
 
 ---
 
 
+
+```{=html}
+<!--template-web-source-636d5ccb7f72a6677bea3e6e1e91e96014d6c20c4f48872d2e6b1b81a78fb7e8-11-start-->
+```
 
 # Supplemental Notation for Models, Objectives, and Statistics {#sec:symbols}
 
@@ -835,12 +927,24 @@ The action model orders states as blind context 0, blind context 1, informative 
 
 **Meta-epistemic practice** examines the representation, acquisition and reliability of evidence. **Meta-pragmatic practice** examines action, preferred consequences, budgets and the criteria authorizing revision. **Structural integrity** denotes validity of numerical contracts; it does not establish truthful metadata, absence of tampering or legitimacy of preferences.
 
+```{=html}
+<!--template-web-source-636d5ccb7f72a6677bea3e6e1e91e96014d6c20c4f48872d2e6b1b81a78fb7e8-11-end-->
+```
+
 
 
 ---
 
 
 
+```{=html}
+<!--template-web-source-636d5ccb7f72a6677bea3e6e1e91e96014d6c20c4f48872d2e6b1b81a78fb7e8-12-start-->
+```
+
 # References {#sec:references}
 
 Publication records and preprints are identified separately below. The scholarship register records source identities, reading scope, and which interpretations each added reference supports.
+
+```{=html}
+<!--template-web-source-636d5ccb7f72a6677bea3e6e1e91e96014d6c20c4f48872d2e6b1b81a78fb7e8-12-end-->
+```
