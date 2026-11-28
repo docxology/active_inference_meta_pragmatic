@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Daniel Ari Friedman" />
+  <meta name="description" content="Executable Models, Evidence, and the Discipline of Revision" />
+  <title>Active Inference as a Meta-Pragmatic Framework</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+      margin-bottom: 0em;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script data-template-mathjax-config>
+window.MathJax = window.MathJax || {};
+window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
+  fontURL: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/woff2",
+  dynamicPrefix: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/dynamic"
+});
+var templateMathOutput = window.MathJax.output || {};
+window.MathJax.output = Object.assign({}, templateMathOutput, {
+  displayOverflow: "scroll",
+  linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
+    inline: false,
+    width: "100%",
+    lineleading: 0.5
+  })
+});
+var templateMathOptions = window.MathJax.options || {};
+window.MathJax.options = Object.assign({}, templateMathOptions, {
+  renderActions: Object.assign({}, templateMathOptions.renderActions, {
+    // Use the documented find action/MathItem extension point. MathJax 4.0.0's
+    // default finder spreads every DOM text run into push() arguments, exceeding
+    // the browser argument stack on large books even with very little math.
+    find: [10, function (doc) {
+      if (doc.processed.isSet("findMath")) return;
+      var adaptor = doc.adaptor;
+      adaptor.document = doc.document;
+      var containers = adaptor.getElements(
+        doc.options.elements || [adaptor.body(doc.document)], doc.document
+      );
+      // Retain the pinned HTMLDocument.findPosition source offsets/order
+      // (MathJax-src 4.0.0, ts/handlers/html/HTMLDocument.ts, Apache-2.0).
+      function position(nodes, item, location, delim) {
+        var parts = nodes[item.n];
+        var index = location.n;
+        var order = item.n;
+        var increment = 1 / (parts.length || 1);
+        for (var part of parts) {
+          if (index <= part[1] && adaptor.kind(part[0]) === "#text") {
+            return {i: order, node: part[0], n: Math.max(index, 0), delim: delim};
+          }
+          index -= part[1];
+          order += increment;
+        }
+        return {node: null, n: 0, delim: delim};
+      }
+      for (var jax of doc.inputJax) {
+        var list = new doc.options.MathList();
+        if (jax.processStrings) {
+          var strings = [];
+          var nodes = [];
+          for (var container of containers) {
+            var found = doc.domStrings.find(container);
+            // Append individually: neither DOM size nor expression count becomes
+            // a function argument count. Keep the scanner's complete run mapping.
+            for (var string of found[0]) strings.push(string);
+            for (var nodeList of found[1]) nodes.push(nodeList);
+          }
+          for (var item of jax.findMath(strings)) {
+            list.push(new doc.options.MathItem(
+              item.math, jax, item.display,
+              position(nodes, item, item.start, item.open),
+              position(nodes, item, item.end, item.close)
+            ));
+          }
+        } else {
+          for (var container of containers) {
+            for (var item of jax.findMath(container)) {
+              list.push(new doc.options.MathItem(
+                item.math, jax, item.display, item.start, item.end
+              ));
+            }
+          }
+        }
+        doc.math.merge(list);
+      }
+      doc.processed.set("findMath");
+    }, "", false]
+  })
+});
+window.normalizeTemplateMathJaxAria = function () {
+  document.querySelectorAll("mjx-speech[aria-roledescription]").forEach(function (node) {
+    var roleDescription = node.getAttribute("aria-roledescription") || "";
+    if (/[-]/.test(roleDescription)) {
+      node.setAttribute("aria-roledescription", "mathematical expression");
+    }
+  });
+};
+window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
+  ready: function () {
+    var measuredWidth = document.documentElement.clientWidth;
+    var reflowQueued = false;
+    window.MathJax.startup.defaultReady();
+    window.templateMathJaxReflowPromise = window.MathJax.startup.promise.then(
+      window.normalizeTemplateMathJaxAria
+    );
+    function reflowDisplayMath() {
+      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      reflowQueued = true;
+      window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
+        .catch(function () { /* A later resize may retry a failed render. */ })
+        .then(async function () {
+          var width = document.documentElement.clientWidth;
+          try {
+            // MathJax 4 MathItem.STATE.METRICS = 110. Restart from metrics
+            // after a viewport change rather than retaining old container widths.
+            await window.MathJax.startup.document.rerenderPromise(110);
+            window.normalizeTemplateMathJaxAria();
+            window.templateMathJaxReflowError = null;
+          } catch (error) {
+            window.templateMathJaxReflowError = String(error);
+            console.error("MathJax viewport reflow failed", error);
+            throw error;
+          } finally {
+            measuredWidth = width;
+            reflowQueued = false;
+          }
+        })
+        .then(reflowDisplayMath);
+      // Keep failure observable to callers without an unhandled rejection.
+      window.templateMathJaxReflowPromise.catch(function () {});
+    }
+    window.addEventListener("resize", reflowDisplayMath);
+    // Also cover a resize that happened during the initial asynchronous render.
+    window.templateMathJaxReflowPromise.then(reflowDisplayMath);
+  }
+});
+</script>
+<script  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-wrap: break-word;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 100%;
+  width: 100%;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* A reading column keeps prose comfortable, but dense scientific figures need
+   a larger inspection surface.  The rendered image remains responsive and the
+   explicit link opens its source-resolution asset without changing the PDF. */
+.figure-full-size-link {
+  color: inherit;
+  display: block;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-full-size-link img {
+  cursor: zoom-in;
+  margin-bottom: 0.45rem;
+}
+
+.figure-full-size-label {
+  color: #1f6f8b;
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.figure-full-size-link:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
+  .figure-full-size-link {
+    left: 50%;
+    max-width: none;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 3rem));
+  }
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+</style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h1 data-number="3" id="sec:related_work"><span
+class="header-section-number">3</span> American Pragmatism and the
+Public Criticism of Models</h1>
+<p>American Pragmatism asks how inquiry earns and revises its
+commitments through consequences, criticism and shared experience. Its
+plural traditions supply distinct questions for this framework, rather
+than a historical derivation of the four roles or an anticipation of
+categorical active inference.</p>
+<h2 data-number="3.1"
+id="peirce-doubt-habit-and-public-correction"><span
+class="header-section-number">3.1</span> Peirce: doubt, habit, and
+public correction</h2>
+<p>Peirce distinguishes scientific inquiry, answerable to an independent
+reality, from tenacity, authority and the a priori method <span
+class="citation" data-cites="peirce1877fixation">(<a
+href="index.html#ref-peirce1877fixation" role="doc-biblioref">Peirce
+1877</a>)</span>. These four methods concern the settlement of belief;
+they do not correspond to our four intersecting roles. His pragmatic
+maxim clarifies a conception through conceivable practical consequences
+<span class="citation" data-cites="peirce1878clear">(<a
+href="index.html#ref-peirce1878clear" role="doc-biblioref">Peirce
+1878</a>)</span>; his later account connects belief, habit, surprise and
+self-control <span class="citation"
+data-cites="peirce1905pragmatism">(<a href="index.html#ref-peirce1905pragmatism"
+role="doc-biblioref">Peirce 1905</a>)</span>. The modeling question is
+what a commitment leads us to expect and what could unsettle it.
+Posterior concentration alone supplies neither genuine doubt nor public
+correction: our misleading-metadata control shows internally coherent
+inference under inadequate premises.</p>
+<h2 data-number="3.2"
+id="james-verification-consequences-and-the-correction-of-truth-claims"><span
+class="header-section-number">3.2</span> James: verification,
+consequences, and the correction of truth claims</h2>
+<p>James asks what difference competing ideas make in experience, while
+making verification, consistency and subsequent correction central to
+truth claims <span class="citation" data-cites="james1907pragmatism">(<a
+href="index.html#ref-james1907pragmatism" role="doc-biblioref">James
+1907</a>)</span>, Lectures II and VI. This directs attention to
+predicted observations, changed actions, incurred costs and possible
+counterevidence. It does not identify truth with convenience or one
+performance score. Accuracy and proper losses reveal different
+consequences; their selection and evaluation horizon remain contestable
+commitments.</p>
+<h2 data-number="3.3"
+id="dewey-reflective-inquiry-and-the-reconstruction-of-ends"><span
+class="header-section-number">3.3</span> Dewey: reflective inquiry and
+the reconstruction of ends</h2>
+<p>For Dewey, reflection examines the grounds and consequences of belief
+and sustains inquiry through a problematic situation <span
+class="citation" data-cites="dewey1910think">(<a
+href="index.html#ref-dewey1910think" role="doc-biblioref">Dewey 1910</a>)</span>,
+Chapter I. A confidence-triggered observation rule captures only a
+narrow decision about continuing investigation. His treatment of ends
+through needs, opportunities and consequences also makes purposes
+available for reconstruction <span class="citation"
+data-cites="dewey1920reconstruction">(<a
+href="index.html#ref-dewey1920reconstruction" role="doc-biblioref">Dewey
+1920</a>)</span>, Chapters VI–VII. Computing an action under <span
+class="math inline">\(C\)</span> therefore differs from asking whether
+<span class="math inline">\(C\)</span> expresses an adequate end. Our
+fixed evaluation criteria expose this distinction without implementing
+autonomous reconstruction of purposes.</p>
+<h2 data-number="3.4"
+id="addams-whose-experience-can-correct-the-evaluator"><span
+class="header-section-number">3.4</span> Addams: whose experience can
+correct the evaluator?</h2>
+<p>Addams challenges the sufficiency of private virtue for social ethics
+and brings diverse experience into the correction of moral judgment
+<span class="citation" data-cites="addams1902democracy">(<a
+href="index.html#ref-addams1902democracy" role="doc-biblioref">Addams
+1902</a>)</span>, Introduction and Charitable Effort. Her question for
+evaluation is whose experience can contest the declared account of
+benefit and harm. A held-out test can assess a chosen outcome while
+excluding affected perspectives from its definition. Our synthetic
+contexts contain no social participants; participatory criticism is a
+normative requirement proposed for social applications, not a
+demonstrated software capability.</p>
+<h2 data-number="3.5"
+id="mead-significant-symbols-and-meaning-through-shared-conduct"><span
+class="header-section-number">3.5</span> Mead: significant symbols and
+meaning through shared conduct</h2>
+<p>Mead situates significant symbols in coordinated social conduct and
+the indication of anticipated consequences <span class="citation"
+data-cites="mead1934mind">(<a href="index.html#ref-mead1934mind"
+role="doc-biblioref">Mead 1934</a>)</span>, Sections 16 and 24 of the
+posthumous volume edited by Charles W. Morris. A GNN label declares an
+intended meaning without establishing shared interpretation. Executable
+specifications can make disagreement about categories precise, but our
+single-agent tasks do not implement symbolic interaction or the social
+development of a self.</p>
+<h2 data-number="3.6"
+id="what-the-pragmatist-inheritance-asks-of-an-executable-model"><span
+class="header-section-number">3.6</span> What the pragmatist inheritance
+asks of an executable model</h2>
+<p>Together these readings ask us to articulate consequences, expose
+reasons, and permit criticism of representations and ends. The four
+roles cut across those responsibilities; no author belongs to one
+quadrant. In the demonstrations, the researcher specifies the world,
+model and evaluation. Public criticism and the social formation of ends
+remain outside the mechanism. A meta-pragmatic framework makes these
+choices inspectable without automating their justification or
+substituting philosophical authority for held-out evidence.</p>
+<h2 data-number="3.7"
+id="active-inference-generative-models-and-explicit-specification"><span
+class="header-section-number">3.7</span> Active inference, generative
+models, and explicit specification</h2>
+<p>The free energy principle and discrete active inference supply the
+background for the distinction between state inference and model
+specification <span class="citation"
+data-cites="friston2010free dacosta2020active">(<a
+href="index.html#ref-friston2010free" role="doc-biblioref">Friston 2010</a>; <a
+href="index.html#ref-dacosta2020active" role="doc-biblioref">Da Costa et al.
+2020</a>)</span>. Expected free energy balances information gain and
+outcome preferences under a predictive model <span class="citation"
+data-cites="friston2015epistemic">(<a href="index.html#ref-friston2015epistemic"
+role="doc-biblioref">Friston et al. 2015</a>)</span>. The variational
+assumptions behind planning require care: expected free energy is not
+obtained by simply substituting future observations into the usual
+variational objective <span class="citation"
+data-cites="millidge2021whence">(<a href="index.html#ref-millidge2021whence"
+role="doc-biblioref">Millidge, Tschantz, and Buckley 2021</a>)</span>.
+Our implementation is deliberately limited to categorical models with
+known likelihood and transition matrices.</p>
+<p>Methods and software already address learning, hierarchical models,
+and practical computation <span class="citation"
+data-cites="friston2016active smith2022step heins2022pymdp">(<a
+href="index.html#ref-friston2016active" role="doc-biblioref">Friston et al.
+2016</a>; <a href="index.html#ref-smith2022step" role="doc-biblioref">Smith,
+Friston, and Whyte 2022</a>; <a href="index.html#ref-heins2022pymdp"
+role="doc-biblioref">Heins et al. 2022</a>)</span>. Thus, our meta-level
+interpretation does not introduce model learning to active inference.
+Its contribution is a classification of specification and monitoring
+choices, coupled to explicit examples that can be checked
+computationally.</p>
+<p>Recent work studies scale-free generative models, variational
+planning, and interpretable graph-based agents <span class="citation"
+data-cites="friston2025scalefree devries2025planning feps2025">(<a
+href="index.html#ref-friston2025scalefree" role="doc-biblioref">Friston et al.
+2025</a>; <a href="index.html#ref-devries2025planning" role="doc-biblioref">Vries
+et al. 2025</a>; <a href="index.html#ref-feps2025" role="doc-biblioref">Pazem et
+al. 2025</a>)</span>. These are distinct technical architectures, not
+implementations or validation of the quadrants proposed here. We include
+them to clarify the surrounding research program, without importing
+their performance claims into our results.</p>
+<h2 data-number="3.8" id="sec:ooda"><span
+class="header-section-number">3.8</span> OODA, active inference, and
+criticism across the action loop</h2>
+<p>Boyd’s observe–orient–decide–act (OODA) framework provides a useful
+comparison for inquiry organized around action. David, Cordes and
+Friedman explicitly connect OODA with active inference in <em>Active
+Inference in Modeling Conflict</em> <span class="citation"
+data-cites="david2021conflict">(<a href="index.html#ref-david2021conflict"
+role="doc-biblioref">David, Cordes, and Friedman 2021</a>)</span>,
+especially pp. 17–18 and 37–38, Figure 9. Their alignment relates
+observation to incoming signals, orientation to inference about hidden
+causes, decision to preference-sensitive policy evaluation, and action
+to an enacted policy. This is a conceptual antecedent, not empirical
+validation of our taxonomy or experiments.</p>
+<p>The following crosswalk is our interpretation of the present
+executable tasks. It distinguishes a recurring action loop from
+responsibilities that can operate throughout it.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>OODA function</th>
+<th>Connection to the present framework</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Observe: receive evidence</td>
+<td>Q1 updates from observations; Q3 controls whether further evidence
+is acquired.</td>
+</tr>
+<tr class="even">
+<td>Orient: interpret the situation</td>
+<td>Q2 contextualizes evidence through source reliability; Q4 evaluates
+the assumed reliability model.</td>
+</tr>
+<tr class="odd">
+<td>Decide: evaluate possible conduct</td>
+<td>Q1 evaluates policies under declared preferences; Q3 exposes sensing
+costs and stopping criteria.</td>
+</tr>
+<tr class="even">
+<td>Act: intervene and encounter consequences</td>
+<td>The action model’s transition changes observation mode; external
+evaluation can then inform Q4 criticism.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The shared count of four implies no one-to-one mapping. Repeatedly
+executing OODA under false source assumptions can preserve a bad
+orientation; the misleading-metadata and world–agent mismatch controls
+make narrower versions of this vulnerability inspectable. Our one-step
+action task executes a bounded perception–action coupling, not a
+strategic conflict simulation. The meta-pragmatic question cuts across
+the loop: what evidence, representation, purpose or resource judgment
+warrants revision, and who may authorize it?</p>
+<h2 data-number="3.9"
+id="metacognitive-monitoring-control-and-forecast-calibration"><span
+class="header-section-number">3.9</span> Metacognitive monitoring,
+control, and forecast calibration</h2>
+<p>The distinction between monitoring and control predates this taxonomy
+<span class="citation"
+data-cites="flavell1979metacognition nelson1990metamemory">(<a
+href="index.html#ref-flavell1979metacognition" role="doc-biblioref">Flavell
+1979</a>; <a href="index.html#ref-nelson1990metamemory"
+role="doc-biblioref">Nelson and Narens 1990</a>)</span>. Confidence,
+calibration, discrimination, and metacognitive efficiency are different
+quantities <span class="citation" data-cites="fleming2014measure">(<a
+href="index.html#ref-fleming2014measure" role="doc-biblioref">Fleming and Lau
+2014</a>)</span>. A concentrated posterior can be confidently wrong
+under model misspecification. Accordingly, the experiment reports Brier
+loss and log loss rather than treating posterior concentration as
+evidence of correctness.</p>
+<p>MetaMind and SOFAI provide contemporary examples of metacognitive
+organization in artificial systems <span class="citation"
+data-cites="metamind2025 sofai2025">(<a href="index.html#ref-metamind2025"
+role="doc-biblioref">Zhang et al. 2025</a>; <a href="index.html#ref-sofai2025"
+role="doc-biblioref">Bergamaschi Ganapini et al. 2025</a>)</span>. Their
+tasks and mechanisms differ from our binary sensor setting. An
+architectural analogy does not establish shared statistical behavior or
+biological equivalence.</p>
+<h2 data-number="3.10"
+id="outcome-preferences-reward-representations-and-action-selection"><span
+class="header-section-number">3.10</span> Outcome preferences, reward
+representations, and action selection</h2>
+<p>The difference between specifying outcome preferences and specifying
+rewards is useful, but it is not an absolute division between
+inspectable and opaque objectives. If preferences are encoded as <span
+class="math inline">\(p_C(o)\propto\exp(\beta r(o))\)</span>, the
+expected log-preference term corresponds to expected reward up to a
+scale and normalization constant. Epistemic value adds a particular
+information-seeking objective. Active inference and model-based
+reinforcement learning have operational connections <span
+class="citation" data-cites="tschantz2019scaling sajid2021active">(<a
+href="index.html#ref-tschantz2019scaling" role="doc-biblioref">Tschantz et al.
+2019</a>; <a href="index.html#ref-sajid2021active" role="doc-biblioref">Sajid et
+al. 2021</a>)</span>; both require assumptions about observations,
+actions, and values.</p>
+<p>Our question is therefore comparative: which explicit reliability or
+monitoring mechanism changes behavior under a specified environment and
+resource budget? The four labels do not determine the answer in
+advance.</p>
+<h2 data-number="3.11"
+id="ai-safety-information-integrity-and-evidential-vulnerability"><span
+class="header-section-number">3.11</span> AI safety, information
+integrity, and evidential vulnerability</h2>
+<p>Objective specification, distribution shift, and oversight are
+established concerns in AI safety <span class="citation"
+data-cites="amodei2016concrete gabriel2020artificial">(<a
+href="index.html#ref-amodei2016concrete" role="doc-biblioref">Amodei et al.
+2016</a>; <a href="index.html#ref-gabriel2020artificial"
+role="doc-biblioref">Gabriel 2020</a>)</span>. We use the quadrants to
+organize where an intervention acts: on observations, metadata,
+monitoring rules, or model revision. We do not infer human
+susceptibility, attack success probabilities, or alignment guarantees
+from the taxonomy. The misleading-metadata control is a controlled
+synthetic failure case, not a deployment security evaluation.</p>
+<h2 data-number="3.12"
+id="bayesian-model-criticism-and-the-resource-limits-of-inquiry"><span
+class="header-section-number">3.12</span> Bayesian model criticism and
+the resource limits of inquiry</h2>
+<p>Gelman and Shalizi distinguish inference within a model from
+criticism and revision of the model itself <span class="citation"
+data-cites="gelman2013philosophy">(<a href="index.html#ref-gelman2013philosophy"
+role="doc-biblioref">Gelman and Shalizi 2013</a>)</span>. That
+distinction motivates our separation of posterior updating from the
+evaluation of its assumptions. Simon’s bounded account of rational
+choice makes resource limitations relevant to a decision procedure <span
+class="citation" data-cites="simon1955behavioral">(<a
+href="index.html#ref-simon1955behavioral" role="doc-biblioref">Simon
+1955</a>)</span>; accordingly, an accuracy improvement obtained with
+extra observations is evaluated alongside its cost.</p>
+<p>Proper scoring rules provide a principled basis for assessing
+probabilistic forecasts <span class="citation"
+data-cites="gneiting2007scoring">(<a href="index.html#ref-gneiting2007scoring"
+role="doc-biblioref">Gneiting and Raftery 2007</a>)</span>. We use Brier
+and logarithmic losses in addition to classification accuracy. These
+losses assess forecast quality; neither is a pure calibration statistic.
+Descriptive calibration diagrams separately compare forecast
+probabilities with held-out frequencies, following the distinction
+between coherence and calibration <span class="citation"
+data-cites="dawid1982calibrated">(<a href="index.html#ref-dawid1982calibrated"
+role="doc-biblioref">Dawid 1982</a>)</span>.</p>
+<h2 data-number="3.13"
+id="out-of-sample-predictive-assessment-and-the-meanings-of-calibration"><span
+class="header-section-number">3.13</span> Out-of-sample predictive
+assessment and the meanings of calibration</h2>
+<p>Bayesian workflow treats model construction, checking, computation,
+and comparison as linked activities rather than reducing scientific
+practice to a posterior calculation <span class="citation"
+data-cites="gelman2020workflow">(<a href="index.html#ref-gelman2020workflow"
+role="doc-biblioref">Gelman et al. 2020</a>)</span>. This supplies a
+methodological neighbor for the four roles: each role identifies a place
+where inquiry can change course, while workflow specifies how a sequence
+of such changes is evaluated. Our synthetic study implements one
+held-out evaluation cycle; it does not establish convergence of an
+open-ended revision process.</p>
+<p>Predictive evaluation must follow the sampling structure. Demšar’s
+comparisons concern algorithms across multiple datasets <span
+class="citation" data-cites="demsar2006comparisons">(<a
+href="index.html#ref-demsar2006comparisons" role="doc-biblioref">Demšar
+2006</a>)</span>; our seed replicates are generated datasets within one
+environment, not independently chosen scientific domains. Thus, seed
+uncertainty cannot stand in for cross-domain generalization. Vehtari and
+colleagues analyze out-of-sample predictive evaluation with LOO and WAIC
+<span class="citation" data-cites="vehtari2017evaluation">(<a
+href="index.html#ref-vehtari2017evaluation" role="doc-biblioref">Vehtari, Gelman,
+and Gabry 2017</a>)</span>. We use a separately generated test set and
+frozen fitted reliabilities; we do not claim to implement those
+estimators or their diagnostics.</p>
+<p>The word calibration also needs an explicit object. Guo and
+colleagues examine confidence calibration in neural classifiers <span
+class="citation" data-cites="guo2017calibration">(<a
+href="index.html#ref-guo2017calibration" role="doc-biblioref">Guo et al.
+2017</a>)</span>, whereas our curves assess probabilities of state 1 in
+a binary generative task. Vaicenavicius and colleagues give a broader
+framework for evaluating probabilistic calibration <span
+class="citation" data-cites="vaicenavicius2019calibration">(<a
+href="index.html#ref-vaicenavicius2019calibration"
+role="doc-biblioref">Vaicenavicius et al. 2019</a>)</span>. Their
+distinctions motivate treating a binned reliability curve as a
+diagnostic with finite-sample and binning limitations. Simulation-based
+calibration instead checks an inference algorithm across generative
+draws <span class="citation" data-cites="talts2018calibration">(<a
+href="index.html#ref-talts2018calibration" role="doc-biblioref">Talts et al.
+2018</a>)</span>. Our algebraic VFE/EFE identities and held-out forecast
+curves are different checks and should not be relabeled as
+simulation-based calibration.</p>
+<h2 data-number="3.14"
+id="resources-and-the-scope-of-sensitivity-analysis"><span
+class="header-section-number">3.14</span> Resources and the scope of
+sensitivity analysis</h2>
+<p>Gigerenzer and Gaissmaier’s ecological approach to heuristics makes
+strategy quality conditional on the structure of the decision
+environment <span class="citation"
+data-cites="gigerenzer2011heuristic">(<a
+href="index.html#ref-gigerenzer2011heuristic" role="doc-biblioref">Gigerenzer and
+Gaissmaier 2011</a>)</span>. This sharpens the interpretation of our
+stopping rule: a rule can economize on observations in this task without
+becoming a generally rational procedure. Our comparison does not
+establish which heuristics people use, nor does it estimate an
+ecological optimum.</p>
+<p>Resource-rational analysis asks how computational constraints enter
+an account of cognitive performance <span class="citation"
+data-cites="lieder2020resource">(<a href="index.html#ref-lieder2020resource"
+role="doc-biblioref">Lieder and Griffiths 2020</a>)</span>. Our
+observation counts operationalize one resource; they do not measure
+cognitive effort, time, or energy. The comparison therefore supports a
+resource accounting argument while leaving the mapping to biological
+mechanisms unresolved.</p>
+<p>Steegen and colleagues make analytical alternatives visible through
+multiverse analysis <span class="citation"
+data-cites="steegen2016multiverse">(<a href="index.html#ref-steegen2016multiverse"
+role="doc-biblioref">Steegen et al. 2016</a>)</span>. Our threshold
+sweep follows that transparency motivation in a narrower setting: eleven
+explicit acquisition thresholds reuse the same test trials. It is a
+sensitivity analysis, not an exhaustive multiverse or an independent
+validation of a selected policy. Any threshold chosen from this sweep
+would need a new evaluation set.</p>
+<h2 data-number="3.15"
+id="situated-inquiry-and-the-origins-of-commitments"><span
+class="header-section-number">3.15</span> Situated inquiry and the
+origins of commitments</h2>
+<p>Dewey’s treatment of the reflex arc emphasizes coordinated activity
+rather than an isolated stimulus followed by an isolated response <span
+class="citation" data-cites="dewey1896reflex">(<a
+href="index.html#ref-dewey1896reflex" role="doc-biblioref">Dewey 1896</a>)</span>.
+This motivates asking how observation and action jointly define a task.
+Our action model implements one small, explicit coupling: an
+intervention changes the observation mode while preserving the hidden
+context. It does not reproduce Dewey’s account of organismic
+coordination.</p>
+<p>Friedman’s <em>Before Pragmatism Had a Name</em> develops a reading
+of Blake alongside pragmatist inquiry and active inference <span
+class="citation" data-cites="friedman2026before">(<a
+href="index.html#ref-friedman2026before" role="doc-biblioref">D. A. Friedman
+2026b</a>)</span>. We draw a bounded methodological lesson from this
+conceptual juxtaposition: an inherited representational habit can itself
+become an object of inquiry. The historical and literary synthesis is an
+attributed interpretation, not empirical support for the present
+taxonomy or a mathematical equivalence between Blake’s figures and
+generative-model variables.</p>
+<p><em>Synthesis of Agent and Niche</em> stages a speculative encounter
+between Blake and ecological accounts of cognition <span
+class="citation" data-cites="friedman2025synthesis">(<a
+href="index.html#ref-friedman2025synthesis" role="doc-biblioref">D. Friedman
+2025</a>)</span>. It directs attention toward the setting that makes an
+observation meaningful. Here that attention becomes a testable modeling
+distinction between a declared agent and a separately specified world.
+The literary work supplies conceptual context, whereas the retained
+executable specifications and scores supply evidence for the numerical
+comparison.</p>
+<p><em>Prior Cognitive Art</em> asks which explanatory question is being
+answered when the origin or persistence of a prior is invoked <span
+class="citation" data-cites="friedman2026prior">(<a
+href="index.html#ref-friedman2026prior" role="doc-biblioref">D. A. Friedman
+2026a</a>)</span>. Its conceptual organization draws on Tinbergen’s
+questions about causation, development, survival value, and evolution
+<span class="citation" data-cites="tinbergen1963aims">(<a
+href="index.html#ref-tinbergen1963aims" role="doc-biblioref">Tinbergen
+1963</a>)</span>. A fitted probability, a developmental account, and an
+evolutionary explanation are therefore different explanatory objects.
+Our fixed categorical prior is an input to a calculation. Neither a
+successful posterior update nor the addition of a hyperprior explains
+its biological origin. The cited working paper presents conceptual and
+deterministic illustrations, not stochastic performance evidence for our
+study.</p>
+<h2 data-number="3.16"
+id="research-economy-and-public-representations"><span
+class="header-section-number">3.16</span> Research economy and public
+representations</h2>
+<p>Beni and Pietarinen connect active inference with Peirce’s abduction,
+induction and economy of research <span class="citation"
+data-cites="beni2021aligning">(<a href="index.html#ref-beni2021aligning"
+role="doc-biblioref">Beni and Pietarinen 2021</a>)</span>. Their
+philosophical alignment is a close antecedent to the present
+interpretation. Our narrower contribution is to expose concrete
+commitments and their evaluation through retained executable models.
+Selecting an informative action within a fixed representation is not
+equivalent to inventing a representation; reducing prediction error
+alone does not authorize an unrestricted change of ends.</p>
+<p>Diagrams also participate in scientific accountability. A
+visualization can make assumptions, units and comparisons inspectable,
+or conceal them through scale, typography and omission. Rougier and
+colleagues treat figure design as communication between data and readers
+<span class="citation" data-cites="rougier2014figures">(<a
+href="index.html#ref-rougier2014figures" role="doc-biblioref">Rougier, Droettboom,
+and Bourne 2014</a>)</span>. Here the conceptual quadrant map, exact
+model surfaces and seed-based estimates have different captions and
+visual roles. Readability does not turn a conceptual diagram into
+evidence, and numerical precision does not make a model adequate. A
+public representation should expose the distinction.</p>
+<h2 data-number="3.17"
+id="executable-specification-as-an-inspectable-scientific-artifact"><span
+class="header-section-number">3.17</span> Executable specification as an
+inspectable scientific artifact</h2>
+<p>The GNN project defines a structured notation and parsing pipeline
+for active-inference generative models <span class="citation"
+data-cites="gnn2026specification">(<a href="index.html#ref-gnn2026specification"
+role="doc-biblioref">Active Inference Institute 2026</a>)</span>. We
+import its reference Markdown parser at a recorded revision and consume
+the resulting parameter values. Our adapter admits a bounded,
+single-factor categorical profile. GNN is the specification dependency;
+the local exact categorical equations are the execution engine. No claim
+is made that every upstream backend, model family, or parser acceptance
+condition is supported by this adapter.</p>
+</main>
+</body>
+</html>
