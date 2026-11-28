@@ -10,19 +10,24 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python: ['3.11', '3.12', '3.13']
+        python: ['3.11', '3.12', '3.13', '3.14']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7.0.1
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7.0.1
-        with:
-          repository: ActiveInferenceInstitute/Generalized_Notation_Notation
-          ref: 46459949944e3217f8a6a804d4ff8c52829ef275
-          path: .gnn
-          persist-credentials: false
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # astral-sh/setup-uv@v10.4.0
         with:
           python-version: ${{ matrix.python }}
       - run: uv sync --locked --extra dev --extra research --python ${{ matrix.python }}
+      - name: Select GNN checkout for this interpreter
+        id: gnn
+        run: |
+          uv run --locked --no-sync --python ${{ matrix.python }} python -c \
+            'from core.gnn import upstream_pin; print("revision=" + upstream_pin()["revision"])' >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7.0.1
+        with:
+          repository: ActiveInferenceInstitute/Generalized_Notation_Notation
+          ref: ${{ steps.gnn.outputs.revision }}
+          path: .gnn
+          persist-credentials: false
       - run: uv run --python ${{ matrix.python }} pytest --cov=src --cov-report=term-missing
         env:
           MPLBACKEND: Agg
@@ -40,10 +45,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # astral-sh/setup-uv@v10.4.0
+      - run: uv sync --locked --extra dev --extra research --python 3.12
+      - name: Select GNN checkout for the research interpreter
+        id: gnn
+        run: |
+          uv run --locked --no-sync --python 3.12 python -c \
+            'from core.gnn import upstream_pin; print("revision=" + upstream_pin()["revision"])' >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7.0.1
         with:
           repository: ActiveInferenceInstitute/Generalized_Notation_Notation
-          ref: 46459949944e3217f8a6a804d4ff8c52829ef275
+          ref: ${{ steps.gnn.outputs.revision }}
           path: .gnn
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7.0.1
@@ -52,9 +64,7 @@ jobs:
           ref: 87704feae0a4490ef7dad9c931d268e8c30273c2
           path: .template
           persist-credentials: false
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # astral-sh/setup-uv@v10.4.0
       - run: sudo apt-get update && sudo apt-get install -y pandoc texlive-xetex texlive-latex-extra texlive-science texlive-fonts-recommended
-      - run: uv sync --locked --extra dev --extra research --python 3.12
       - run: uv sync --project .template --locked --no-default-groups --python 3.14
       - run: uv run --python 3.12 python scripts/07_analysis_pipeline.py
         env:

@@ -1,7 +1,24 @@
 {
   "repository": "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation",
-  "revision": "46459949944e3217f8a6a804d4ff8c52829ef275",
   "parser": "gnn.parsers.markdown_parser.MarkdownGNNParser",
   "profile": "categorical-single-factor-v1",
-  "syntax": "docs/gnn/reference/gnn_syntax.md"
+  "default_python_profile": "legacy",
+  "python_profiles": {
+    "3.11": "legacy",
+    "3.12": "release",
+    "3.13": "release",
+    "3.14": "release"
+  },
+  "revisions": {
+    "legacy": {
+      "version": "4.1.0",
+      "revision": "46459949944e3217f8a6a804d4ff8c52829ef275",
+      "syntax": "docs/gnn/reference/gnn_syntax.md"
+    },
+    "release": {
+      "version": "5.2.0",
+      "revision": "4a7cccce6d4d7cb483f00323ec5cdd79300f3464",
+      "syntax": "docs/gnn/gnn_syntax.md"
+    }
+  }
 }

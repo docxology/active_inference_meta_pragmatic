@@ -589,7 +589,7 @@
           "test": "Paired t-test",
           "test_type": "paired",
           "t_statistic": 18.838883795366876,
-          "p_value": 8.250232322355704e-18,
+          "p_value": 8.2502323223557e-18,
           "significant": true,
           "mean_difference": 0.08325000000000027,
           "cohens_d": 4.50628028241089,
@@ -626,7 +626,7 @@
           "test": "Paired t-test",
           "test_type": "paired",
           "t_statistic": 17.938597498783196,
-          "p_value": 3.062023512793416e-17,
+          "p_value": 3.062023512793414e-17,
           "significant": true,
           "mean_difference": 0.05658333333333332,
           "cohens_d": 2.9715342308492843,
@@ -663,7 +663,7 @@
           "test": "Paired t-test",
           "test_type": "paired",
           "t_statistic": 18.838883795366876,
-          "p_value": 8.250232322355704e-18,
+          "p_value": 8.2502323223557e-18,
           "significant": true,
           "mean_difference": 0.08325000000000027,
           "cohens_d": 4.50628028241089,
@@ -685,7 +685,7 @@
       }
     },
     "gnn": {
-      "upstream_revision": "46459949944e3217f8a6a804d4ff8c52829ef275",
+      "upstream_revision": "4a7cccce6d4d7cb483f00323ec5cdd79300f3464",
       "specifications": {
         "5b8930c9014ce398ce8252c43a36117f06ecf740f4fbfae30d369b56b7bb8762": "## GNNSection\nActInfPOMDP\n\n## GNNVersionAndFlags\nGNN v1\n\n## ModelName\nBinary sensor reliability revision\n\n## ModelAnnotation\nSingle categorical hidden state factor and observation modality; tensors define the dynamics.\nA[outcome,state]; B[next,current,action]. C contains preference logits.\nEvidence about sensor reliability changes A, not the inference rule.\n\n## StateSpaceBlock\nA[2,2,type=float]\nB[2,2,1,type=float]\nC[2,type=float]\nD[2,type=float]\ns[2,type=float]\no[1,type=int]\nu[1,type=int]\n\n## Connections\nD>s\ns>A\nA>o\ns>B\nu>B\nB>s\n\n## InitialParameterization\nA=[[0.55, 0.44999999999999996], [0.44999999999999996, 0.55]]\nB=[[[1.0], [0.0]], [[0.0], [1.0]]]\nC=[0.0, 0.0]\nD=[0.5, 0.5]\n\n## Equations\n# q(s|o) is proportional to A[o,s] D[s].\n# Normalized G = KL(q(o)||softmax(C)) + expected likelihood entropy.\n\n## Time\nStatic\n\n## ActInfOntologyAnnotation\nA=LikelihoodMatrix\nB=TransitionMatrix\nC=PreferenceVector\nD=PriorBelief\n\n## ModelParameters\nnum_hidden_states: 2\nnum_obs: 2\nnum_actions: 1\n\n## Footer\nExecutable scientific profile: categorical-single-factor-v1.\n\n## Signature\nAuthor: Daniel Friedman research repository\n",
         "16c432f29506a2d0f490054d2ffa43dfbc101bbd782c06a703bb6a659b811db9": "## GNNSection\nActInfPOMDP\n\n## GNNVersionAndFlags\nGNN v1\n\n## ModelName\nBinary sensor reliability revision\n\n## ModelAnnotation\nSingle categorical hidden state factor and observation modality; tensors define the dynamics.\nA[outcome,state]; B[next,current,action]. C contains preference logits.\nEvidence about sensor reliability changes A, not the inference rule.\n\n## StateSpaceBlock\nA[2,2,type=float]\nB[2,2,1,type=float]\nC[2,type=float]\nD[2,type=float]\ns[2,type=float]\no[1,type=int]\nu[1,type=int]\n\n## Connections\nD>s\ns>A\nA>o\ns>B\nu>B\nB>s\n\n## InitialParameterization\nA=[[0.65, 0.35], [0.35, 0.65]]\nB=[[[1.0], [0.0]], [[0.0], [1.0]]]\nC=[0.0, 0.0]\nD=[0.5, 0.5]\n\n## Equations\n# q(s|o) is proportional to A[o,s] D[s].\n# Normalized G = KL(q(o)||softmax(C)) + expected likelihood entropy.\n\n## Time\nStatic\n\n## ActInfOntologyAnnotation\nA=LikelihoodMatrix\nB=TransitionMatrix\nC=PreferenceVector\nD=PriorBelief\n\n## ModelParameters\nnum_hidden_states: 2\nnum_obs: 2\nnum_actions: 1\n\n## Footer\nExecutable scientific profile: categorical-single-factor-v1.\n\n## Signature\nAuthor: Daniel Friedman research repository\n",
@@ -774,7 +774,7 @@
       "safe_logit": 0.15,
       "policy_precision": 4,
       "bootstrap_resamples": 5000,
-      "upstream_revision": "46459949944e3217f8a6a804d4ff8c52829ef275",
+      "upstream_revision": "4a7cccce6d4d7cb483f00323ec5cdd79300f3464",
       "simulation_model_sha256": "f2ac5fa5feed26db5dc93b09a75c55609da9b24e73ee78a149c71859469bdbd3",
       "status": "Exploratory synthetic action task; separate from H1-H3"
     },

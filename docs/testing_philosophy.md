@@ -14,6 +14,6 @@ uv build
 
 The coverage gate is 90%, with 95% a target. Coverage is a software exercise metric, not a theoretical-correctness percentage. The research pipeline tests multiple random models and policies, while deterministic regressions check edge cases. Package smoke checks install the wheel outside the checkout to catch src-layout import failures.
 
-CI is configured to validate the research package on Python 3.11, 3.12 and 3.13, including reproduction, manuscript/documentation validation and package building. Both jobs check out the pinned GNN source and set `GNN_ROOT`. A separate job checks out the pinned public template, installs its rendering requirements and generates the publication editions. Local PDF/HTML review additionally checks readable equations, citations, tables, figures, internal links and layout.
+CI validates the research package on Python 3.11 through 3.14, including reproduction, manuscript and documentation validation, and package building. Each job resolves the exact GNN revision for its interpreter and sets `GNN_ROOT` to that checkout. The rendering job also checks out the pinned public template, installs its rendering requirements and generates the publication editions. Local PDF and HTML review checks readable equations, citations, tables, figures, internal links and layout.
 
 The declared Python minimum concerns the research package; the external template may require a newer interpreter. Keep its environment separate. Numerical validation and CI do not independently replicate the science or certify biological/security claims.

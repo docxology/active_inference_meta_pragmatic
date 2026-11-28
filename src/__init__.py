@@ -12,7 +12,7 @@ Subpackages:
 - utils: Logging, exceptions, figure management, markdown integration
 """
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 __author__ = "Daniel Ari Friedman"
 __description__ = "Active Inference as a Meta-Pragmatic Framework"
 
