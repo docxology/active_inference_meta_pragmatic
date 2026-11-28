@@ -6,14 +6,14 @@ A working research implementation of categorical active inference and a data/met
 
 ## Reproduce the research
 
-Version **1.0.0**: [GitHub release](https://github.com/docxology/active_inference_meta_pragmatic/releases/tag/v1.0.0), [Zenodo preprint](https://zenodo.org/records/23397453), DOI **10.5281/zenodo.23397453**. See [release notes](docs/changelog.md) and [publication information](docs/release_v1.0.0.md).
+Software version **1.0.1** updates the upstream GNN checkout used for reproduction. The [v1.0.0 GitHub release](https://github.com/docxology/active_inference_meta_pragmatic/releases/tag/v1.0.0) and [Zenodo preprint](https://zenodo.org/records/23397453) document the original research archive, DOI **10.5281/zenodo.23397453**. See [release notes](docs/changelog.md) and [publication information](docs/release_v1.0.0.md).
 
-Python 3.12 is the recorded environment; package support starts at Python 3.11, matching the pinned GNN parser's supported minimum. Set `GNN_ROOT` to the real Generalized_Notation_Notation checkout at the revision in `src/core/gnn_models/upstream.lock.json`; canonical GitVault placement is detected automatically.
+Python 3.12 is the recorded environment. Python 3.12 through 3.14 use GNN v5.2.0, and Python 3.11 uses the original GNN 4.1.0 checkout. Set `GNN_ROOT` to the real Generalized_Notation_Notation checkout at the revision selected by `src/core/gnn_models/upstream.lock.json`. The adapter also recognizes canonical GitVault placement.
 
 ```bash
-uv sync --locked --extra dev --extra research
-MPLBACKEND=Agg uv run pytest --cov=src --cov-report=term-missing
-uv run python scripts/07_analysis_pipeline.py
+uv sync --locked --python 3.12 --extra dev --extra research
+MPLBACKEND=Agg uv run --locked --python 3.12 pytest --cov=src --cov-report=term-missing
+uv run --locked --python 3.12 python scripts/07_analysis_pipeline.py
 ```
 
 For pip users: `python -m pip install -e '.[dev,research]'`, followed by `python scripts/07_analysis_pipeline.py`.
