@@ -1,0 +1,400 @@
+# Appendix paired contrasts H1–H3. The claim IDs are fields in the published summary.
+# Scale each source value and round it to the listed decimal places for display.
+# The shared interval confidence is identical for all three contrasts.
+source_sha256: 9637ce8eabc6e48b0c30f85112d2e7012a70c27463add5a93dbedf48a7f1b3c7
+claims:
+  - claim_id: experiment.comparisons.H1.accuracy_difference.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "8.325"
+    units: percentage points
+    scale: 100
+    decimal_places: 3
+  - claim_id: experiment.comparisons.H1.accuracy_difference.lower_bound
+    artifact_path: results/summary.json
+    kind: number
+    value: "7.442"
+    units: percentage points
+    scale: 100
+    decimal_places: 3
+  - claim_id: experiment.comparisons.H1.accuracy_difference.upper_bound
+    artifact_path: results/summary.json
+    kind: number
+    value: "9.217"
+    units: percentage points
+    scale: 100
+    decimal_places: 3
+  - claim_id: experiment.comparisons.H1.paired_t_test.paired_d_z
+    artifact_path: results/summary.json
+    kind: number
+    value: "3.439"
+    units: dimensionless
+    scale: 1
+    decimal_places: 3
+  - claim_id: experiment.comparisons.H1.p_sign_flip_holm
+    artifact_path: results/summary.json
+    kind: number
+    value: "0.00030"
+    units: probability
+    scale: 1
+    decimal_places: 5
+  - claim_id: experiment.comparisons.H2.accuracy_difference.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "5.658"
+    units: percentage points
+    scale: 100
+    decimal_places: 3
+  - claim_id: experiment.comparisons.H2.accuracy_difference.lower_bound
+    artifact_path: results/summary.json
+    kind: number
+    value: "5.058"
+    units: percentage points
+    scale: 100
+    decimal_places: 3
+  - claim_id: experiment.comparisons.H2.accuracy_difference.upper_bound
+    artifact_path: results/summary.json
+    kind: number
+    value: "6.267"
+    units: percentage points
+    scale: 100
+    decimal_places: 3
+  - claim_id: experiment.comparisons.H2.paired_t_test.paired_d_z
+    artifact_path: results/summary.json
+    kind: number
+    value: "3.275"
+    units: dimensionless
+    scale: 1
+    decimal_places: 3
+  - claim_id: experiment.comparisons.H2.p_sign_flip_holm
+    artifact_path: results/summary.json
+    kind: number
+    value: "0.00030"
+    units: probability
+    scale: 1
+    decimal_places: 5
+  - claim_id: experiment.comparisons.H3.accuracy_difference.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "8.325"
+    units: percentage points
+    scale: 100
+    decimal_places: 3
+  - claim_id: experiment.comparisons.H3.accuracy_difference.lower_bound
+    artifact_path: results/summary.json
+    kind: number
+    value: "7.442"
+    units: percentage points
+    scale: 100
+    decimal_places: 3
+  - claim_id: experiment.comparisons.H3.accuracy_difference.upper_bound
+    artifact_path: results/summary.json
+    kind: number
+    value: "9.217"
+    units: percentage points
+    scale: 100
+    decimal_places: 3
+  - claim_id: experiment.comparisons.H3.paired_t_test.paired_d_z
+    artifact_path: results/summary.json
+    kind: number
+    value: "3.439"
+    units: dimensionless
+    scale: 1
+    decimal_places: 3
+  - claim_id: experiment.comparisons.H3.p_sign_flip_holm
+    artifact_path: results/summary.json
+    kind: number
+    value: "0.00030"
+    units: probability
+    scale: 1
+    decimal_places: 5
+  - claim_id: experiment.comparisons.H1.accuracy_difference.confidence_level
+    artifact_path: results/summary.json
+    kind: number
+    value: "95"
+    units: percent
+    scale: 100
+    decimal_places: 0
+
+# Appendix condition and action estimates from the same signed summary.
+# Numeric field components select rows in the active-sensing estimates array.
+  - claim_id: experiment.summary.Q1_fixed.accuracy.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "76.36"
+    units: percent
+    scale: 100
+    decimal_places: 2
+  - claim_id: experiment.summary.Q1_fixed.brier.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "0.1781"
+    units: dimensionless
+    scale: 1
+    decimal_places: 4
+  - claim_id: experiment.summary.Q1_fixed.log_loss.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "0.5519"
+    units: nats
+    scale: 1
+    decimal_places: 4
+  - claim_id: experiment.summary.Q1_fixed.mean_observations.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "3.000"
+    units: observations per trial
+    scale: 1
+    decimal_places: 3
+  - claim_id: experiment.summary.Q2_metadata.accuracy.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "84.68"
+    units: percent
+    scale: 100
+    decimal_places: 2
+  - claim_id: experiment.summary.Q2_metadata.brier.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "0.1235"
+    units: dimensionless
+    scale: 1
+    decimal_places: 4
+  - claim_id: experiment.summary.Q2_metadata.log_loss.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "0.4051"
+    units: nats
+    scale: 1
+    decimal_places: 4
+  - claim_id: experiment.summary.Q2_metadata.mean_observations.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "3.000"
+    units: observations per trial
+    scale: 1
+    decimal_places: 3
+  - claim_id: experiment.summary.Q3_adaptive.accuracy.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "90.34"
+    units: percent
+    scale: 100
+    decimal_places: 2
+  - claim_id: experiment.summary.Q3_adaptive.brier.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "0.0812"
+    units: dimensionless
+    scale: 1
+    decimal_places: 4
+  - claim_id: experiment.summary.Q3_adaptive.log_loss.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "0.2896"
+    units: nats
+    scale: 1
+    decimal_places: 4
+  - claim_id: experiment.summary.Q3_adaptive.mean_observations.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "3.892"
+    units: observations per trial
+    scale: 1
+    decimal_places: 3
+  - claim_id: experiment.summary.Q4_learned.accuracy.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "84.68"
+    units: percent
+    scale: 100
+    decimal_places: 2
+  - claim_id: experiment.summary.Q4_learned.brier.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "0.1258"
+    units: dimensionless
+    scale: 1
+    decimal_places: 4
+  - claim_id: experiment.summary.Q4_learned.log_loss.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "0.4114"
+    units: nats
+    scale: 1
+    decimal_places: 4
+  - claim_id: experiment.summary.Q4_learned.mean_observations.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "3.000"
+    units: observations per trial
+    scale: 1
+    decimal_places: 3
+  - claim_id: experiment.summary.Q2_misleading.accuracy.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "54.12"
+    units: percent
+    scale: 100
+    decimal_places: 2
+  - claim_id: experiment.summary.Q2_misleading.brier.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "0.3306"
+    units: dimensionless
+    scale: 1
+    decimal_places: 4
+  - claim_id: experiment.summary.Q2_misleading.log_loss.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "1.1861"
+    units: nats
+    scale: 1
+    decimal_places: 4
+  - claim_id: experiment.summary.Q2_misleading.mean_observations.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "3.000"
+    units: observations per trial
+    scale: 1
+    decimal_places: 3
+  - claim_id: experiment.summary.Fixed_four.accuracy.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "86.75"
+    units: percent
+    scale: 100
+    decimal_places: 2
+  - claim_id: experiment.summary.Fixed_four.brier.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "0.0924"
+    units: dimensionless
+    scale: 1
+    decimal_places: 4
+  - claim_id: experiment.summary.Fixed_four.log_loss.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "0.3017"
+    units: nats
+    scale: 1
+    decimal_places: 4
+  - claim_id: experiment.summary.Fixed_four.mean_observations.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "4.000"
+    units: observations per trial
+    scale: 1
+    decimal_places: 3
+  - claim_id: experiment.summary.Fixed_five.accuracy.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "90.74"
+    units: percent
+    scale: 100
+    decimal_places: 2
+  - claim_id: experiment.summary.Fixed_five.brier.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "0.0708"
+    units: dimensionless
+    scale: 1
+    decimal_places: 4
+  - claim_id: experiment.summary.Fixed_five.log_loss.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "0.2361"
+    units: nats
+    scale: 1
+    decimal_places: 4
+  - claim_id: experiment.summary.Fixed_five.mean_observations.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "5.000"
+    units: observations per trial
+    scale: 1
+    decimal_places: 3
+  - claim_id: active_sensing.estimates.0.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "71.23"
+    units: percent
+    scale: 100
+    decimal_places: 2
+  - claim_id: active_sensing.estimates.1.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "0.1747"
+    units: dimensionless
+    scale: 1
+    decimal_places: 4
+  - claim_id: active_sensing.estimates.2.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "0.5270"
+    units: nats
+    scale: 1
+    decimal_places: 4
+  - claim_id: active_sensing.estimates.3.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "0.617"
+    units: inspections per trial
+    scale: 1
+    decimal_places: 3
+  - claim_id: active_sensing.estimates.7.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "84.90"
+    units: percent
+    scale: 100
+    decimal_places: 2
+  - claim_id: active_sensing.estimates.8.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "0.1282"
+    units: dimensionless
+    scale: 1
+    decimal_places: 4
+  - claim_id: active_sensing.estimates.9.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "0.4244"
+    units: nats
+    scale: 1
+    decimal_places: 4
+  - claim_id: active_sensing.estimates.10.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "1.000"
+    units: inspections per trial
+    scale: 1
+    decimal_places: 3
+  - claim_id: active_sensing.estimates.14.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "49.97"
+    units: percent
+    scale: 100
+    decimal_places: 2
+  - claim_id: active_sensing.estimates.15.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "0.2500"
+    units: dimensionless
+    scale: 1
+    decimal_places: 4
+  - claim_id: active_sensing.estimates.16.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "0.6931"
+    units: nats
+    scale: 1
+    decimal_places: 4
+  - claim_id: active_sensing.estimates.17.mean
+    artifact_path: results/summary.json
+    kind: number
+    value: "0.000"
+    units: inspections per trial
+    scale: 1
+    decimal_places: 3
