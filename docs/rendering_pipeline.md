@@ -21,6 +21,8 @@ The [manuscript source](manuscript/README.md) lives in `docs/manuscript/`. Its `
 
 The rendering adapter prepares `output/data/summary.json` from the retained synthetic study and derives `primary_accuracy_percentage_points.json` for the appendix comparison table. This lets Template validate the table in its printed units while preserving the original proportions in the archive.
 
+The [Appendix claim ledger](../data/claim_ledger.yaml) binds the three Appendix tables to the signed [retained synthetic summary](../results/summary.json). It records the source file SHA-256, field paths, units, scale and display precision for 56 values. Template's evidence registry reads the ledger from `data/` during Stage 04 validation. When retained summary values change, check the displayed Appendix values and update the ledger against the same summary bytes before validating the editions.
+
 The HTML input is a recorded format projection under ignored `output/manuscript/`: citations become Pandoc citations; references and displayed equation tags use the actual compiled PDF AUX numbers; figures become semantic Markdown images. Authored source is preserved. The renderer receipt records the projection algorithm, AUX digest, reference mapping and consumed hydrated-source hashes. Both editions therefore retain citations, linked references, mathematics and research figures.
 
 After changing scientific sources: reproduce the research, render with the template, inspect the latest PDF/HTML and figures, then refresh the research manifest. The renderer receipt records the actual template revision, tool versions, consumed manuscript hashes and publication artifact hashes. Changing the template pin requires a reviewed rerender and updated receipt.
