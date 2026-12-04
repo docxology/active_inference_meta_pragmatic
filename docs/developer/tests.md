@@ -17,6 +17,15 @@ uv run --locked --no-sync --python 3.15.2 python scripts/09_validate_documentati
 
 ## Research validation
 
-Use `MPLBACKEND=Agg uv run pytest --cov=src --cov-report=term-missing` in the selected locked environment with its matching `GNN_ROOT`. The repository coverage gate is 90%. Tests exercise real computations and temporary files, including exact support, soft evidence, asymmetric transitions, paired statistics, and manuscript inputs. The testing guide lists the reproduction, manuscript, and package checks required alongside coverage. [Testing and validation](../testing_philosophy.md)
+The full local run on stock Linux x86-64 CPython 3.15.2 passed 633 tests with 94.25% coverage against the 90% gate. All six standalone stages passed, including the default synthetic runs, MathML manuscript generation, and provenance verification. The sdist and wheel built offline, and the unpacked wheel passed an import and GNN model smoke test.
 
-Use the separate pinned Template environment to check publication PDF and HTML outputs. [Rendering pipeline](../rendering_pipeline.md)
+Use the locked development and research extras from the focused setup above, including Linux wheels compatible with CPython 3.15. The local run verified all 26 applicable dependency versions from `uv.lock`, including pandas 3.0.6 and FontTools 4.66.1, and used the GNN v4.1.0 source pin. Run the full suite and standalone pipeline from the repository root with the same `GNN_ROOT`. Choose a fresh output directory for the standalone run.
+
+```bash
+GNN_ROOT=/path/to/pinned/gnn MPLBACKEND=Agg uv run --locked --no-sync --python 3.15.2 \
+  pytest --cov=src --cov-report=term-missing
+GNN_ROOT=/path/to/pinned/gnn MPLBACKEND=Agg uv run --locked --no-sync --python 3.15.2 \
+  python scripts/07_analysis_pipeline.py --output-dir /path/to/fresh-results
+```
+
+The testing guide lists the manuscript and package checks. Publication PDF and HTML validation uses the separate pinned Template environment. [Testing and validation](../testing_philosophy.md) · [Rendering pipeline](../rendering_pipeline.md)
