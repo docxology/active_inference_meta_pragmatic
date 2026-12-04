@@ -32,11 +32,12 @@ Components include `epistemic` (negative information gain), `pragmatic` (negativ
 
 `analysis.statistical_analysis.StatisticalAnalyzer(alpha=0.05)` requires one-dimensional finite samples. Confidence intervals require at least two observations and a level in (0,1).
 
-- `calculate_descriptive_stats(data)`, `calculate_correlation(x, y, method="pearson")`, `calculate_confidence_interval(data, confidence_level=None, confidence=None)`.
+- `calculate_descriptive_stats(data)` returns skewness and excess kurtosis as `float | None`. Both are unavailable for two observations or a constant sample. An estimate that raises a calculation error, emits a runtime warning, or is nonfinite is also unavailable. The module-level function returns the same fields.
+- `calculate_correlation(x, y, method="pearson")`, `calculate_confidence_interval(data, confidence_level=None, confidence=None)`.
 - `perform_t_test(group1, group2, test_type="independent")`: Welch or paired test. Returns pooled-SD absolute and signed Cohen d, approximate Hedges g, and paired d_z separately. Undefined tests/effects are declared, not reported as a zero effect.
 - `holm_adjust(p_values)`: family-wise correction.
 - `bootstrap_mean_interval(data, confidence=0.95, n_resamples=5000, seed=42)`: percentile interval across the supplied independent units.
-- `analyze_algorithm_performance(results, paired=False, higher_is_better=True)`: descriptive ranking, pairwise tests and Holm correction. Independent one-way ANOVA is omitted for paired data. Paired samples must refer to matched units in the same order.
+- `analyze_algorithm_performance(results, paired=False, higher_is_better=True)` returns mean-based rankings, pairwise tests, Holm correction, and per-algorithm descriptive statistics with the same `None` convention. Independent one-way ANOVA is omitted for paired data. Paired samples must refer to matched units in the same order.
 
 ## Research workflow
 
