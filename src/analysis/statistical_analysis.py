@@ -8,15 +8,55 @@ and confidence interval calculations.
 from __future__ import annotations
 
 import logging
-from typing import Dict, List, Optional, Tuple, Union
+import warnings
+from typing import Callable, Dict, List, Optional, Tuple, TypedDict, Union
 
 import numpy as np
-from numpy.typing import NDArray
+from numpy.typing import ArrayLike, NDArray
 from scipy import stats
 from utils.exceptions import ValidationError
 from utils.logging import get_logger
 
 logger = get_logger(__name__)
+
+
+class DescriptiveStatistics(TypedDict):
+    """Descriptive statistics with optional higher moments."""
+
+    count: int
+    mean: float
+    std: float
+    var: float
+    median: float
+    min: float
+    max: float
+    range: float
+    q25: float
+    q75: float
+    iqr: float
+    skewness: float | None
+    kurtosis: float | None
+
+
+class AlgorithmPerformanceAnalysis(TypedDict):
+    """Ranking, comparisons, and descriptive statistics by algorithm."""
+
+    algorithm_statistics: dict[str, DescriptiveStatistics]
+    comparison: dict[str, object]
+    best_performing: str
+    ranking: list[str]
+    sample_sizes: dict[str, int]
+
+
+def _finite_moment(estimate: Callable[[NDArray], float], data: NDArray) -> float | None:
+    """Return a moment only if the estimator produces a usable value."""
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", RuntimeWarning)
+            result = float(estimate(data))
+    except (FloatingPointError, RuntimeWarning, ValueError):
+        return None
+    return result if np.isfinite(result) else None
 
 
 class StatisticalAnalyzer:
@@ -38,7 +78,7 @@ class StatisticalAnalyzer:
         logger.info(f"Initialized statistical analyzer with alpha={alpha}")
 
     @staticmethod
-    def _sample(data: NDArray, name: str = "data", minimum: int = 2) -> NDArray:
+    def _sample(data: ArrayLike, name: str = "data", minimum: int = 2) -> NDArray:
         """Require independent units in a one-dimensional finite sample."""
         data = np.asarray(data, dtype=float)
         if data.ndim != 1 or data.size < minimum or not np.all(np.isfinite(data)):
@@ -47,16 +87,15 @@ class StatisticalAnalyzer:
             )
         return data
 
-    def calculate_descriptive_stats(
-        self, data: NDArray
-    ) -> Dict[str, Union[float, int]]:
+    def calculate_descriptive_stats(self, data: ArrayLike) -> DescriptiveStatistics:
         """Calculate comprehensive descriptive statistics.
 
         Args:
             data: Input data array
 
         Returns:
-            Dictionary containing descriptive statistics
+            Descriptive statistics. Skewness and excess kurtosis are None for
+            two observations, a constant sample, or an unusable estimate.
         """
         try:
             data = self._sample(data)
@@ -72,7 +111,7 @@ class StatisticalAnalyzer:
             # Use ddof=1 for sample statistics, but only if we have enough data
             ddof = 1 if data.size > 1 else 0
 
-            stats_dict = {
+            stats_dict: DescriptiveStatistics = {
                 "count": int(data.size),
                 "mean": float(np.mean(data)),
                 "std": float(np.std(data, ddof=ddof)),  # Sample standard deviation
@@ -84,20 +123,13 @@ class StatisticalAnalyzer:
                 "q25": float(np.percentile(data, 25)),  # 25th percentile
                 "q75": float(np.percentile(data, 75)),  # 75th percentile
                 "iqr": float(np.subtract(*np.percentile(data, [75, 25]))),  # IQR
+                "skewness": None,
+                "kurtosis": None,
             }
 
-            # Only calculate higher-order statistics if we have enough data to be meaningful
-            if data.size >= 3 and np.ptp(data) > 0:
-                try:
-                    stats_dict["skewness"] = float(stats.skew(data))
-                    stats_dict["kurtosis"] = float(stats.kurtosis(data))
-                except (ValueError, RuntimeWarning):
-                    # Handle cases where skewness/kurtosis calculation fails
-                    stats_dict["skewness"] = 0.0
-                    stats_dict["kurtosis"] = 0.0
-            else:
-                stats_dict["skewness"] = 0.0
-                stats_dict["kurtosis"] = 0.0
+            if data.size >= 3 and np.any(data != data[0]):
+                stats_dict["skewness"] = _finite_moment(stats.skew, data)
+                stats_dict["kurtosis"] = _finite_moment(stats.kurtosis, data)
 
             logger.debug(
                 f"Calculated descriptive statistics for {data.size} data points"
@@ -487,14 +519,15 @@ class StatisticalAnalyzer:
         algorithm_results: Dict[str, List[float]],
         paired: bool = False,
         higher_is_better: bool = True,
-    ) -> Dict[str, Union[Dict, List]]:
+    ) -> AlgorithmPerformanceAnalysis:
         """Analyze performance of multiple algorithms.
 
         Args:
             algorithm_results: Dictionary mapping algorithm names to performance scores
 
         Returns:
-            Dictionary containing comparative performance analysis
+            Ranking, comparisons, and descriptive statistics for each algorithm.
+            Descriptive statistics may contain unavailable higher moments.
         """
         try:
             if not algorithm_results:
@@ -542,7 +575,7 @@ class StatisticalAnalyzer:
                         "anova", None
                     )  # Independent-groups ANOVA does not fit matched runs.
 
-            analysis = {
+            analysis: AlgorithmPerformanceAnalysis = {
                 "algorithm_statistics": algorithm_stats,
                 "comparison": comparison,
                 "best_performing": (max if higher_is_better else min)(
@@ -567,8 +600,8 @@ class StatisticalAnalyzer:
 
 
 # Convenience functions for direct use
-def calculate_descriptive_stats(data: NDArray) -> Dict[str, Union[float, int]]:
-    """Convenience function for descriptive statistics."""
+def calculate_descriptive_stats(data: ArrayLike) -> DescriptiveStatistics:
+    """Return descriptive statistics, with None for unavailable higher moments."""
     analyzer = StatisticalAnalyzer()
     return analyzer.calculate_descriptive_stats(data)
 

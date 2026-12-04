@@ -40,6 +40,8 @@ class TestStatisticalAnalyzer:
         assert stats["min"] == 1.0
         assert stats["max"] == 5.0
         assert stats["range"] == 4.0
+        assert stats["skewness"] == 0.0
+        assert stats["kurtosis"] == pytest.approx(-1.3)
 
     def test_calculate_descriptive_stats_comprehensive(self):
         """Test all descriptive statistics with comprehensive data."""
@@ -293,12 +295,17 @@ class TestStatisticalAnalyzer:
         """Test algorithm performance analysis with single algorithm."""
         analyzer = StatisticalAnalyzer()
 
-        results = {"algorithm_a": np.array([0.8, 0.85, 0.82])}
+        results = {"algorithm_a": [0.8, 0.85]}
 
         analysis = analyzer.analyze_algorithm_performance(results)
 
         assert isinstance(analysis, dict)
-        assert "algorithm_a" in analysis["algorithm_statistics"]
+        algorithm_stats = analysis["algorithm_statistics"]["algorithm_a"]
+        assert algorithm_stats["skewness"] is None
+        assert algorithm_stats["kurtosis"] is None
+        assert analysis["best_performing"] == "algorithm_a"
+        assert analysis["ranking"] == ["algorithm_a"]
+        assert analysis["sample_sizes"] == {"algorithm_a": 2}
 
     def test_error_handling_all_methods(self):
         """Test error handling across all methods."""
@@ -367,6 +374,8 @@ class TestStatisticalAnalyzer:
         stats = analyzer.calculate_descriptive_stats(same_values)
         assert stats["std"] == 0.0
         assert stats["var"] == 0.0
+        assert stats["skewness"] is None
+        assert stats["kurtosis"] is None
 
         # Negative values
         negative_data = np.array([-5, -3, -1, 1, 3, 5])
@@ -384,13 +393,29 @@ class TestStatisticalAnalyzerCoverage:
     """Additional tests to increase coverage of uncovered branches."""
 
     def test_descriptive_stats_fewer_than_3_points(self):
-        """Test descriptive stats with fewer than 3 data points (skewness/kurtosis fallback)."""
+        """A two-point sample has no reported higher moments."""
         analyzer = StatisticalAnalyzer()
         data = np.array([1.0, 2.0])
         result = analyzer.calculate_descriptive_stats(data)
-        assert result["skewness"] == 0.0
-        assert result["kurtosis"] == 0.0
+        assert result["skewness"] is None
+        assert result["kurtosis"] is None
         assert result["count"] == 2
+
+    def test_descriptive_stats_precision_loss(self):
+        """Represent unusable moments from adjacent floating-point values."""
+        data = [1.0, 1.0, np.nextafter(1.0, 2.0)]
+        result = StatisticalAnalyzer().calculate_descriptive_stats(data)
+        assert result["range"] > 0.0
+        assert result["skewness"] is None
+        assert result["kurtosis"] is None
+
+    @pytest.mark.parametrize("overflow", ["warn", "raise"])
+    def test_descriptive_stats_keeps_a_finite_moment(self, overflow):
+        """Overflow of the fourth moment leaves the third moment usable."""
+        with np.errstate(over=overflow):
+            result = StatisticalAnalyzer().calculate_descriptive_stats([0.0, 0.0, 1e80])
+        assert result["skewness"] == pytest.approx(1 / np.sqrt(2))
+        assert result["kurtosis"] is None
 
     def test_correlation_moderate_strength(self):
         """Test correlation interpretation for moderate strength."""
@@ -471,6 +496,7 @@ class TestStatisticalAnalyzerCoverage:
         data = np.array([1.0, 2.0, 3.0, 4.0, 5.0])
         stats = calculate_descriptive_stats(data)
         assert stats["mean"] == 3.0
+        assert calculate_descriptive_stats([1.0, 2.0])["skewness"] is None
 
         corr = calculate_correlation(data, data)
         assert np.isclose(corr["correlation"], 1.0)
