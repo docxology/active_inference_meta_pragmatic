@@ -1,6 +1,6 @@
 # Tests
 
-CI exercises the locked research package on Python 3.11 through 3.14. The retained reproduction uses Python 3.12. The repository's `.python-version` selects 3.15 for local work. The GNN source pin selects v5.2.0 for Python 3.12 through 3.14 and v4.1.0 for Python 3.11 and 3.15. [GNN model contract](../gnn_models.md) · [Research quickstart](../quickstart.md)
+The checked-in CI matrix lists Python 3.11 through 3.14. GitHub currently marks the workflow disabled. The retained reproduction uses Python 3.12. The repository's `.python-version` selects 3.15.2 for local work. The GNN source pin selects v5.2.0 for Python 3.12 through 3.14 and v4.1.0 for Python 3.11 and 3.15. [GNN model contract](../gnn_models.md) · [Research quickstart](../quickstart.md) · [CI workflow](../../.github/workflows/ci.yml)
 
 ## Focused check on Python 3.15
 
