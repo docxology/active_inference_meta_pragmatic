@@ -1,6 +1,6 @@
 # Quickstart
 
-Run from this repository with Python 3.12 to reproduce the retained research. Set `GNN_ROOT` to the actual `Generalized_Notation_Notation` checkout at the revision selected for your interpreter by `src/core/gnn_models/upstream.lock.json`. The package also detects canonical GitVault placement. Publication rendering uses the separately configured, pinned docxology/template checkout.
+Run from this repository with Python 3.12 to reproduce the retained research. Set `GNN_ROOT` to the actual `Generalized_Notation_Notation` checkout at the revision selected for your interpreter by `src/core/gnn_models/upstream.lock.json`. The package also detects a neighboring Institute checkout. Publication rendering uses the separately configured, pinned docxology/template checkout.
 
 ```bash
 uv sync --locked --python 3.12 --extra dev --extra research
