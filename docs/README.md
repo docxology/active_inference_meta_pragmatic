@@ -39,6 +39,7 @@ These guides describe the implemented repository and its retained synthetic evid
 | [Maintenance](maintenance.md) | Open technical work |
 | [Developer guides](developer/README.md) | Source, scripts, utilities and tests |
 | [Manuscript](manuscript/README.md) | Authored sections, assets and references |
+| [Manuscript assets](manuscript/assets/README.md) | Cover files, provenance and publication link styling |
 | [Scoped guidance](AGENTS.md) | Documentation maintenance contract |
 
 [Source records](scholarship_sources.json) support citation qualification. The numbered files under [manuscript](manuscript/) are the authored paper.
