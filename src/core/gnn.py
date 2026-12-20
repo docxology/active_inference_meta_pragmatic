@@ -91,14 +91,14 @@ def _git(root: Path, *arguments: str) -> str:
 
 
 def upstream_root() -> Path:
-    """Resolve an explicit GNN_ROOT or the canonical sibling GitVault repository."""
+    """Resolve an explicit GNN_ROOT or the neighboring Institute repository."""
     configured = os.environ.get("GNN_ROOT")
     if configured:
         return Path(configured).resolve()
     for parent in Path(__file__).resolve().parents:
         candidate = (
             parent
-            / "Username/ActiveInferenceInstitute/Public/Generalized_Notation_Notation"
+            / "ActiveInferenceInstitute/Generalized_Notation_Notation"
         )
         if candidate.is_dir():
             return candidate
