@@ -30,9 +30,9 @@
     "status": "Exploratory synthetic action task; separate from H1-H3"
   },
   "assets_sha256": {
-    "scientific_graphical_abstract.png": "53bf4e586c1a0d5023591e8078ff1aa0dff55be192546e0f593dcc83f66aab2a",
-    "scientific_graphical_abstract.pdf": "6a6e9ab2993eff133a8efefece17138b9f2f03075c9e32177cb21027114b6293",
-    "scientific_graphical_abstract.svg": "b36d9bf180a98d1fdeee61e7c174cf0755f3460f92aa8ce8ee1eb4d6b066da55"
+    "scientific_graphical_abstract.png": "80290396d89926309f644589c474b8fa6a29c36dbdda9ece6b45efe94b863f3a",
+    "scientific_graphical_abstract.pdf": "148631dd94e1f842bbc6ccb4a7a5af0c0f575bb057d065c61723ed8d1b6d4bc2",
+    "scientific_graphical_abstract.svg": "dee3cb6f84503e4d1634878be239fcd3407bd31573a462913435212bb8ab5559"
   },
   "data_sources": [
     "results/summary.json",

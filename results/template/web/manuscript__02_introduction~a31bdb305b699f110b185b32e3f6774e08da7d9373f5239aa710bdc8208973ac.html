@@ -2,15 +2,21 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="Executable Models, Evidence, and the Discipline of Revision" />
   <title>Active Inference as a Meta-Pragmatic Framework</title>
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     html {
       color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
       background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
     }
     body {
       margin: 0 auto;
@@ -33,31 +39,11 @@
         font-size: 1.8em;
       }
     }
-    @media print {
-      html {
-        background-color: white;
-      }
-      body {
-        background-color: transparent;
-        color: black;
-        font-size: 12pt;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
     p {
       margin: 1em 0;
     }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
+    a, a:visited {
+      color: inherit;
     }
     img {
       max-width: 100%;
@@ -86,10 +72,14 @@
     blockquote {
       margin: 1em 0 1em 1.7em;
       padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
       color: #606060;
+      color: light-dark(#606060, #b6b6b6);
     }
     code {
+      white-space: pre-wrap;
       font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
       font-size: 85%;
       margin: 0;
@@ -109,8 +99,8 @@
      overflow: visible;
     }
     hr {
-      background-color: #1a1a1a;
       border: none;
+      border-top: 1px solid currentColor;
       height: 1px;
       margin: 1em 0;
     }
@@ -127,11 +117,11 @@
     }
     tbody {
       margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
     }
     th {
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       padding: 0.25em 0.5em 0.25em 0.5em;
     }
     td {
@@ -153,10 +143,40 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
-    code{white-space: pre-wrap;}
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -168,8 +188,9 @@
       vertical-align: middle;
     }
     /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
     pre > code.sourceCode { white-space: pre; position: relative; }
-    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
     pre > code.sourceCode > span:empty { height: 1.2em; }
     .sourceCode { overflow: visible; }
     code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -180,7 +201,7 @@
     }
     @media print {
     pre > code.sourceCode { white-space: pre-wrap; }
-    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
     }
     pre.numberSource code
       { counter-reset: source-line 0; }
@@ -197,7 +218,7 @@
         color: #aaaaaa;
       }
     pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
-    div.sourceCode
+    div.sourceCode, :not(pre) > code.sourceCode
       {   }
     @media screen {
     pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
@@ -235,7 +256,6 @@
     div.csl-bib-body { }
     div.csl-entry {
       clear: both;
-      margin-bottom: 0em;
     }
     .hanging-indent div.csl-entry {
       margin-left:2em;
@@ -252,7 +272,6 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
 window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
@@ -379,7 +398,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""
+  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -810,7 +830,7 @@ estimation is impossible or that an agent’s initial ontology is
 irrevocable. Observation and transition models can be learned; the
 selection of representations, update rules, and constraints remains a
 modeling decision.</p>
-<p>Figure <a href="manuscript__01_abstract~0eace93e7ae2654718bbd128ad0f0f24c3ddf6e37351e20db7348d63a2e44a3e.html#fig:quadrant_orientation">1</a> gives the four roles
+<p>Figure <a href="manuscript__01_abstract~5a3369614213c397a380f17cd4804fc2cba6b4c2c1cb59d36f444f623f45cbec.html#fig:quadrant_orientation">1</a> gives the four roles
 a shared visual reference before their formal development. Our
 contribution is a taxonomy connecting these activities to inspectable
 computational mechanisms. We distinguish data from information about its
@@ -873,15 +893,15 @@ model inspectable and portable within a supported profile; it does not
 establish that the model is true or its preferences legitimate. The
 present implementation imports real upstream code rather than treating a
 diagram or a notation label as an executed model.</p>
-<p>Section <a href="manuscript__03_related_work~ce333b9ee8a2b9aa69763bb3aad339c85ea4d28f6d4692ed82dc4ad2ffc4c835.html#sec:related_work">3</a> places the interpretation
-in its research context. Section <a href="manuscript__04_background~039f2efe5bb5db1bced4f7c933bd8ab67e0a873749539a0f6394e4ee3d55442c.html#sec:background">4</a> makes
-the executed models visible. Sections <a href="manuscript__05_methodology~287337b2d9efb8ec4b78ed63e7eff975da46a0708c5ae2772362bedf3eedbeef.html#sec:methodology">5</a>
-and <a href="manuscript__06_quadrant_model~97e00f291d9069f6529d514952361b341d4bfc638f8f91dd8f37d841a040df72.html#sec:quadrant_model">6</a> give the experimental design and
-operational taxonomy. Sections <a href="manuscript__07_security_implications~575bffbdf43a648d5c522d4d2ed12b3ca174c985d6ce7e8b3e60e1ddd007fd93.html#sec:security">7</a>, <a
-href="manuscript__08_discussion~2b6023f83430f5670d83efbce3f84e9a8f777b9828730729ccfd03522cad17e8.html#sec:discussion">8</a>, and <a href="manuscript__09_conclusion~bc24ff0d26bbd0427df27e0f82325c5b33d4b7026ed505111bb30ca9e22bbdad.html#sec:conclusions">9</a>
+<p>Section <a href="manuscript__03_related_work~189501415cd5582ff7ad01e772a1f0b907e7a0a93d940c049e225c919d0de708.html#sec:related_work">3</a> places the interpretation
+in its research context. Section <a href="manuscript__04_background~6b1ae84ddc0548547912bd46891f11759143686e196821f112c3a224872af16a.html#sec:background">4</a> makes
+the executed models visible. Sections <a href="manuscript__05_methodology~16d3043e84cd45a3c5a2ebca77711a63b4673b467d34b630d668b7aaf2ad66de.html#sec:methodology">5</a>
+and <a href="manuscript__06_quadrant_model~eaa26938909e0cc26d05ceef770ce5825525784fc14037c5a71ba75cf6e36197.html#sec:quadrant_model">6</a> give the experimental design and
+operational taxonomy. Sections <a href="manuscript__07_security_implications~2011eeeba24c6ddfac5107ef347548dc4d724c6b1066851ee04814a802c7b8b9.html#sec:security">7</a>, <a
+href="manuscript__08_discussion~851991eb94cf941841620db631671b9e52bf5c0c71a26ff85e51fb727ba3caad.html#sec:discussion">8</a>, and <a href="manuscript__09_conclusion~3d97e6f1ddad3b8612bc3169dbbcd5074783bbd5a81b3ac12c75a00e080b6b47.html#sec:conclusions">9</a>
 delimit the implications. The technical supplement retains derivations,
 full protocols, sensitivity analyses and reproducibility details;
-Supplement <a href="manuscript__98_symbols_glossary~d10613d20b299f6faee816a64eb48d007260440e4c106967f4e558e6289ad5fa.html#sec:symbols">12</a> gathers the notation. Retained
+Supplement <a href="manuscript__98_symbols_glossary~05f2ed594b5f451083974fe7a736f34e07270c76a216b1a74f43e49c2c280ff7.html#sec:symbols">12</a> gathers the notation. Retained
 artifacts provide the audit trail.</p>
 </main>
 </body>

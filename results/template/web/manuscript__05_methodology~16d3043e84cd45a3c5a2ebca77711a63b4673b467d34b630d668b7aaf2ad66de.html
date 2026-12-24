@@ -2,15 +2,21 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="Executable Models, Evidence, and the Discipline of Revision" />
   <title>Active Inference as a Meta-Pragmatic Framework</title>
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     html {
       color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
       background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
     }
     body {
       margin: 0 auto;
@@ -33,31 +39,11 @@
         font-size: 1.8em;
       }
     }
-    @media print {
-      html {
-        background-color: white;
-      }
-      body {
-        background-color: transparent;
-        color: black;
-        font-size: 12pt;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
     p {
       margin: 1em 0;
     }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
+    a, a:visited {
+      color: inherit;
     }
     img {
       max-width: 100%;
@@ -86,10 +72,14 @@
     blockquote {
       margin: 1em 0 1em 1.7em;
       padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
       color: #606060;
+      color: light-dark(#606060, #b6b6b6);
     }
     code {
+      white-space: pre-wrap;
       font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
       font-size: 85%;
       margin: 0;
@@ -109,8 +99,8 @@
      overflow: visible;
     }
     hr {
-      background-color: #1a1a1a;
       border: none;
+      border-top: 1px solid currentColor;
       height: 1px;
       margin: 1em 0;
     }
@@ -127,11 +117,11 @@
     }
     tbody {
       margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
     }
     th {
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       padding: 0.25em 0.5em 0.25em 0.5em;
     }
     td {
@@ -153,10 +143,40 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
-    code{white-space: pre-wrap;}
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -168,8 +188,9 @@
       vertical-align: middle;
     }
     /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
     pre > code.sourceCode { white-space: pre; position: relative; }
-    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
     pre > code.sourceCode > span:empty { height: 1.2em; }
     .sourceCode { overflow: visible; }
     code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -180,7 +201,7 @@
     }
     @media print {
     pre > code.sourceCode { white-space: pre-wrap; }
-    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
     }
     pre.numberSource code
       { counter-reset: source-line 0; }
@@ -197,7 +218,7 @@
         color: #aaaaaa;
       }
     pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
-    div.sourceCode
+    div.sourceCode, :not(pre) > code.sourceCode
       {   }
     @media screen {
     pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
@@ -235,7 +256,6 @@
     div.csl-bib-body { }
     div.csl-entry {
       clear: both;
-      margin-bottom: 0em;
     }
     .hanging-indent div.csl-entry {
       margin-left:2em;
@@ -252,7 +272,6 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
 window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
@@ -379,7 +398,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""
+  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -794,383 +814,97 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="12" id="sec:symbols"><span
-class="header-section-number">12</span> Supplemental Notation for
-Models, Objectives, and Statistics</h1>
-<p>This is the common notation reference for the main paper and
-technical supplement. Symbols denote quantities within a specified
-model; they do not by themselves identify a biological mechanism or
-justify a normative objective. The tensor atlas in Figure <a
-href="manuscript__11_appendix~0d84302e7761982c0aa4bcbaafc07198bf5784a4a667522a28350427dc62c09e.html#fig:canonical_model_atlas">7</a> shows the concrete conventions
-used by the packaged models.</p>
-<h2 data-number="12.1"
-id="states-observations-and-executable-model-components"><span
-class="header-section-number">12.1</span> States, observations, and
-executable model components</h2>
-<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Symbol</th>
-<th>Meaning and convention</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><span class="math inline">\(s,s&#39;\)</span></td>
-<td>Current and next hidden-state indices; the first transition axis is
-the destination</td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(o\)</span></td>
-<td>Categorical observation or outcome index</td>
-</tr>
-<tr class="odd">
-<td><span class="math inline">\(a\)</span></td>
-<td>Action index; action 0 is blind and action 1 is inspect in the
-action study</td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(j\)</span></td>
-<td>Dummy summation index over the state or outcome set indicated by the
-expression</td>
-</tr>
-<tr class="odd">
-<td><span class="math inline">\(m\)</span></td>
-<td>Metadata about an observation’s source, reliability, context or
-provenance</td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(A,\ A_{o,s}\)</span></td>
-<td>Observation likelihood <span class="math inline">\(p(o\mid
-s)\)</span>; columns sum to one</td>
-</tr>
-<tr class="odd">
-<td><span class="math inline">\(A_{:,s}\)</span></td>
-<td>Full outcome distribution conditional on state <span
-class="math inline">\(s\)</span>; colon selects all outcomes</td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(B,\ B_{s&#39;,s,a}\)</span></td>
-<td>Transition likelihood <span class="math inline">\(p(s&#39;\mid
-s,a)\)</span>; each action slice is column stochastic</td>
-</tr>
-<tr class="odd">
-<td><span class="math inline">\(B(a)\)</span></td>
-<td>Matrix slice of <span class="math inline">\(B\)</span> for action
-<span class="math inline">\(a\)</span>; multiplying a state column
-vector predicts its successor</td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(C,\ C_o\)</span></td>
-<td>Finite outcome preference logits, not probabilities or measured
-rewards</td>
-</tr>
-<tr class="odd">
-<td><span class="math inline">\(D,\ D_s\)</span></td>
-<td>Normalized initial state prior</td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(p_C(o)\)</span></td>
-<td>Softmax-normalized outcome preference induced by <span
-class="math inline">\(C\)</span></td>
-</tr>
-<tr class="odd">
-<td><span class="math inline">\(p(o,s),\ p(o),\ p(s\mid o)\)</span></td>
-<td>Joint model probability, evidence and exact conditional
-posterior</td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(p(o\mid s,m)\)</span></td>
-<td>Observation likelihood conditioned on metadata</td>
-</tr>
-<tr class="odd">
-<td><span class="math inline">\(q,\ q(s),\ q_s\)</span></td>
-<td>Candidate, posterior or predictive state distribution, specified by
-context</td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(q_o\)</span></td>
-<td>Predictive outcome distribution</td>
-</tr>
-<tr class="odd">
-<td><span class="math inline">\(e(o)\)</span></td>
-<td>Normalized nonnegative virtual-evidence weights over possible
-observations</td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(L_e(s)\)</span></td>
-<td>Evidence likelihood induced by the weighted sum of observation
-likelihoods</td>
-</tr>
-<tr class="odd">
-<td><span class="math inline">\(r\)</span></td>
-<td>Actual informative-observation reliability; <span
-class="math inline">\(r_i\)</span> is the reliability of sensor <span
-class="math inline">\(i\)</span></td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(\rho\)</span></td>
-<td>Agent-assumed informative-observation reliability in the mismatch
-analysis</td>
-</tr>
-<tr class="odd">
-<td><span class="math inline">\(c\)</span></td>
-<td>Blind/null-outcome preference logit in the action task</td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(w\)</span></td>
-<td>World subscript; distinguishes world probabilities/tensors from
-agent assumptions</td>
-</tr>
-<tr class="odd">
-<td><span class="math inline">\(p_w(s&#39;,o\mid a)\)</span></td>
-<td>World joint distribution of next state and outcome given action</td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(y(s&#39;)\)</span></td>
-<td>Binary context label given by next-state parity in the four-state
-action model</td>
-</tr>
-<tr class="odd">
-<td><span class="math inline">\(\hat p_a(o)\)</span></td>
-<td>Agent forecast of context 1 after outcome <span
-class="math inline">\(o\)</span> under action <span
-class="math inline">\(a\)</span></td>
-</tr>
-</tbody>
-</table></div>
-<p>The action model orders states as blind context 0, blind context 1,
-informative context 0, informative context 1. Outcomes are null,
-indication of context 0, indication of context 1. The diagram’s labels
-s0–s3 denote those state indices, not four state factors. The
-single-factor GNN profile admits a categorical state variable; the
-product interpretation is an authored meaning for its categories.</p>
-<h2 data-number="12.2"
-id="information-measures-evaluative-objectives-and-policy-selection"><span
-class="header-section-number">12.2</span> Information measures,
-evaluative objectives, and policy selection</h2>
-<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Symbol</th>
-<th>Meaning and convention</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><span class="math inline">\(F(q,o)\)</span></td>
-<td>Exact variational free energy for a candidate posterior and explicit
-joint model</td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(G,\ G_\tau\)</span></td>
-<td>Normalized expected free energy, or its contribution at policy step
-<span class="math inline">\(\tau\)</span></td>
-</tr>
-<tr class="odd">
-<td><span
-class="math inline">\(G_{\mathrm{inspect}},G_{\mathrm{blind}}\)</span></td>
-<td>Normalized EFE for the two one-step sensing policies</td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(\pi\)</span></td>
-<td>An open-loop action sequence when used as a policy; <span
-class="math inline">\(\pi(a)\)</span> denotes a one-step action
-distribution in the world-risk expression</td>
-</tr>
-<tr class="odd">
-<td><span class="math inline">\(\tau,\ q_\tau,\ a_\tau\)</span></td>
-<td>Policy step, predicted state distribution and prescribed action at
-that step</td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(\gamma\)</span></td>
-<td>Positive policy precision multiplying negative EFE before
-normalization</td>
-</tr>
-<tr class="odd">
-<td><span class="math inline">\(H(\cdot)\)</span></td>
-<td>Shannon entropy; distinct from the horizon notation used in some
-external literature</td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(h(r)\)</span></td>
-<td>Binary entropy at reliability <span
-class="math inline">\(r\)</span></td>
-</tr>
-<tr class="odd">
-<td><span class="math inline">\(I,\ I(s;o\mid\pi)\)</span></td>
-<td>Expected state information gain under the specified policy</td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(D_{\mathrm{KL}}[q\Vert p]\)</span></td>
-<td>KL divergence; infinite when <span class="math inline">\(q\)</span>
-gives positive mass where <span class="math inline">\(p\)</span> is
-zero</td>
-</tr>
-<tr class="odd">
-<td><span class="math inline">\(\mathbb E_q[\cdot]\)</span></td>
-<td>Expectation under distribution <span
-class="math inline">\(q\)</span>; omitted subscripts are specified
-locally</td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(\log,\exp\)</span></td>
-<td>Natural logarithm and exponential; information quantities use
-nats</td>
-</tr>
-<tr class="odd">
-<td><span class="math inline">\(\ell(\hat p,y)\)</span></td>
-<td>Binary scoring loss applied to a forecast and realized context
-label</td>
-</tr>
-<tr class="even">
-<td><span
-class="math inline">\(R_\ell(\pi;w,\mathrm{agent})\)</span></td>
-<td>Exact expected scoring loss under world probabilities and an agent’s
-forecasts</td>
-</tr>
-<tr class="odd">
-<td><span
-class="math inline">\(R_{\mathrm{Brier}},R_{\log}\)</span></td>
-<td>Exact Brier and logarithmic risks</td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(r(o),\beta\)</span></td>
-<td>Reward function and positive scale in the related-work mapping from
-reward to preference; <span class="math inline">\(r(o)\)</span> is not
-sensor reliability</td>
-</tr>
-<tr class="odd">
-<td><span class="math inline">\(\widetilde G\)</span></td>
-<td>Illustrative weighted decision score, not the executed normalized
-EFE</td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(w_e,w_p,w_m\)</span></td>
-<td>Authored heuristic weights for information, preference and metadata
-terms</td>
-</tr>
-<tr class="odd">
-<td><span class="math inline">\(K(m)\)</span></td>
-<td>Authored metadata penalty in that illustrative weighted score</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>total</strong> is the API’s raw-logit score;
-<strong>normalized_total</strong> is its normalized counterpart. Their
-fixed-model relationship and horizon conventions are stated in
-Supplement <a href="manuscript__11_appendix~0d84302e7761982c0aa4bcbaafc07198bf5784a4a667522a28350427dc62c09e.html#sec:formal_contracts">11.2</a>. Adding a constant
-to all preference logits leaves normalized preferences unchanged. These
-API fields are not interchangeable when comparing models with different
-preference normalizers.</p>
-<h2 data-number="12.3"
-id="statistical-estimands-uncertainty-and-computational-notation"><span
-class="header-section-number">12.3</span> Statistical estimands,
-uncertainty, and computational notation</h2>
-<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Symbol or term</th>
-<th>Meaning and convention</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><span
-class="math inline">\(\Delta,\overline{\Delta},s_\Delta\)</span></td>
-<td>Paired seed-level difference, its mean and its sample standard
-deviation</td>
-</tr>
-<tr class="even">
-<td><span
-class="math inline">\(d_z=\overline{\Delta}/s_\Delta\)</span></td>
-<td>Standardized within-pair difference; undefined for zero variation
-unless explicitly handled</td>
-</tr>
-<tr class="odd">
-<td>H1–H3</td>
-<td>The three primary paired accuracy comparisons; their exact contrasts
-are in the protocol</td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(p\)</span>-value</td>
-<td>Tail evidence from the named test; distinct from model probabilities
-written as <span class="math inline">\(p(\cdot)\)</span></td>
-</tr>
-<tr class="odd">
-<td>Beta(1,1)</td>
-<td>Uniform prior over a sensor reliability in the supervised fitting
-procedure</td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(N_s,N_o,N_a\)</span></td>
-<td>Counts of hidden states, outcomes and available actions</td>
-</tr>
-<tr class="odd">
-<td><span class="math inline">\(N_\pi,T\)</span></td>
-<td>Number of evaluated candidate policies and number of steps in each
-policy</td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(\mathcal O(\cdot)\)</span></td>
-<td>Asymptotic dense arithmetic cost, not an observed runtime
-benchmark</td>
-</tr>
-<tr class="odd">
-<td>Seed</td>
-<td>Independent generated-dataset unit for paired uncertainty
-estimation</td>
-</tr>
-<tr class="even">
-<td>Trial</td>
-<td>A held-out context and potential observations within a seed</td>
-</tr>
-<tr class="odd">
-<td>Marginal interval</td>
-<td>An interval for one stated quantity, without simultaneous familywise
-coverage</td>
-</tr>
-<tr class="even">
-<td>Sign flip</td>
-<td>Paired resampling test requiring the stated sign-exchangeability
-assumption</td>
-</tr>
-</tbody>
-</table></div>
-<h2 data-number="12.4"
-id="conceptual-terms-and-epistemic-boundaries"><span
-class="header-section-number">12.4</span> Conceptual terms and epistemic
-boundaries</h2>
-<p><strong>Q1–Q4</strong> name inferential, contextual, monitoring and
-revision roles in Figure <a href="manuscript__01_abstract~0eace93e7ae2654718bbd128ad0f0f24c3ddf6e37351e20db7348d63a2e44a3e.html#fig:quadrant_orientation">1</a>; they
-are not measured natural cognitive kinds. <strong>Metadata</strong> is
-information about the source, production or reliability of task-level
-evidence. Its role depends on the task relation.</p>
-<p><strong>Monitoring</strong> evaluates a property of inference;
-<strong>control</strong> changes processing on that basis.
-<strong>Calibration</strong> concerns agreement between probabilistic
-forecasts and observed frequencies, rather than posterior concentration.
-Proper losses measure forecast quality and need not be pure calibration
-statistics.</p>
-<p><strong>Meta-epistemic practice</strong> examines the representation,
-acquisition and reliability of evidence. <strong>Meta-pragmatic
-practice</strong> examines action, preferred consequences, budgets and
-the criteria authorizing revision. <strong>Structural integrity</strong>
-denotes validity of numerical contracts; it does not establish truthful
-metadata, absence of tampering or legitimacy of preferences.</p>
+<h1 data-number="5" id="sec:methodology"><span
+class="header-section-number">5</span> Testing Model Commitments Through
+Controlled Synthetic Studies</h1>
+<p>The framework becomes scientifically useful when its roles identify
+interventions with observable consequences. The studies therefore
+compare concrete mechanisms rather than treating the quadrant names as
+algorithms. Their design is synthetic, fixed in code and not
+preregistered. No participant data or deployment outcomes are analyzed.
+Complete task parameters, randomization, statistical procedures and
+retained-file definitions are in Supplement <a
+href="manuscript__11_appendix~5fe6e7a32e21b02017bcbdbb93198560b8da7d153dcc238855c07c33cfd170fd.html#sec:protocol">11.3</a>.</p>
+<h2 data-number="5.1"
+id="source-reliability-evidence-acquisition-and-supervised-learning"><span
+class="header-section-number">5.1</span> Source reliability, evidence
+acquisition, and supervised learning</h2>
+<p>The sensor study compares a fixed reliability assumption with
+source-specific metadata, confidence-triggered acquisition and
+reliability learned from separate labeled training. Every strategy
+shares the same held-out contexts and potential sensor observations
+within each seed. A misleading-metadata control tests whether contextual
+information can make inference worse. Fixed sensing budgets distinguish
+the effects of additional evidence from those of a stopping rule.</p>
+<p>Figure <a href="#fig:quadrant_experiment">3</a> shows why a single
+ranking would obscure the argument. Reliable metadata improves a
+misspecified baseline in this environment; further evidence can improve
+predictions while consuming more observations. Fitting reliability is an
+externally supervised intervention and carries a training cost. Falsely
+reported metadata can undermine a mathematically valid update. These are
+consequences of explicit model choices, not evidence that higher-order
+processing is intrinsically superior.</p>
+<figure id="fig:quadrant_experiment">
+<a class="figure-full-size-link" href="../figures/quadrant_experiment.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 3, Predictive performance and observation use under seven explicit sensor strategies."><img src="../figures/quadrant_experiment.png" style="width:95.0%"
+alt="Four panels show percentage accuracy, Brier loss, logarithmic loss and observations under seven sensor strategies. Distinct symbols and colors identify conditions. Small symbols are independent seed means; large symbols and capped bars show averages and marginal seed-bootstrap intervals. A key expands the Q codes into roles and implemented mechanisms. Observation use excludes separate fitting data." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 3: Predictive performance and
+observation use under seven explicit sensor strategies. Small symbols
+show 30 independent seed means; large symbols and capped dark bars show
+means and marginal 95 percent seed-bootstrap intervals. (a) Higher
+accuracy is better; (b,c) lower Brier and logarithmic loss is better;
+(d) acquired observations expose resource differences. Q1–Q4 refer to
+the implemented fixed-model, true-metadata, adaptive-sensing and
+fitted-model conditions, respectively; they do not test the full
+philosophical roles. Misled uses false metadata; F4/F5 use four/five
+reports. Counts exclude separate training. Paired contrasts, rather than
+overlap of these marginal intervals, address strategy
+differences.</figcaption>
+</figure>
+<h2 data-number="5.2"
+id="action-selection-under-explicit-preferences-and-model-assumptions"><span
+class="header-section-number">5.2</span> Action selection under explicit
+preferences and model assumptions</h2>
+<p>The separate action task samples the policy probabilities actually
+returned by EFE evaluation. Always-inspect and always-blind baselines
+share the generated contexts and potential informative outcomes.
+Preferences can make an uninformative action attractive; a policy can
+therefore sacrifice classification accuracy without violating its
+declared objective. The mechanism is inspected as an example of how
+information and value enter action, rather than as a universal
+prescription for sensing.</p>
+<p>An exact comparison then fixes the agent’s assumptions while varying
+the world’s actual reliability. Each side has a separately imported GNN
+specification. Forecasts are evaluated using world probabilities, so a
+confident but mistaken likelihood becomes visible without attributing
+Monte Carlo noise to the discrepancy. This separation is essential to
+model criticism: the model’s own expectations cannot be its only
+tribunal.</p>
+<h2 data-number="5.3"
+id="experimental-units-uncertainty-and-the-scope-of-the-evidence"><span
+class="header-section-number">5.3</span> Experimental units,
+uncertainty, and the scope of the evidence</h2>
+<p>Independent generated seeds are the unit of uncertainty. Paired seed
+estimates, proper scoring losses, observation counts and prespecified
+adverse controls provide complementary views of each mechanism. Training
+data remain separate from held-out evaluation. Bootstrap intervals are
+marginal; the primary sign-flip tests retain their stated
+exchangeability assumption and three-comparison Holm family <span
+class="citation" data-cites="efron1993bootstrap holm1979sequential">(<a
+href="index.html#ref-efron1993bootstrap" role="doc-biblioref">Efron and Tibshirani
+1993</a>; <a href="index.html#ref-holm1979sequential" role="doc-biblioref">Holm
+1979</a>)</span>. Exploratory sensitivity analyses introduce no new
+confirmatory rejection claims.</p>
+<p>The exact reliability grid is finite enumeration, not a collection of
+empirical replications. Its curves receive neither sampling intervals
+nor p-values. Probabilistic scores assess forecast quality, while
+calibration examines agreement between forecasts and outcomes <span
+class="citation"
+data-cites="gneiting2007scoring dawid1982calibrated">(<a
+href="index.html#ref-gneiting2007scoring" role="doc-biblioref">Gneiting and
+Raftery 2007</a>; <a href="index.html#ref-dawid1982calibrated"
+role="doc-biblioref">Dawid 1982</a>)</span>. Computational checks,
+synthetic behavior and philosophical interpretation support different
+conclusions; none substitutes for the others.</p>
 </main>
 </body>
 </html>

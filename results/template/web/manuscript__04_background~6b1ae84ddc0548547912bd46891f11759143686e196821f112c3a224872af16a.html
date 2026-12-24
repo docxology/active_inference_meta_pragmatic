@@ -2,15 +2,21 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="Executable Models, Evidence, and the Discipline of Revision" />
   <title>Active Inference as a Meta-Pragmatic Framework</title>
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     html {
       color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
       background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
     }
     body {
       margin: 0 auto;
@@ -33,31 +39,11 @@
         font-size: 1.8em;
       }
     }
-    @media print {
-      html {
-        background-color: white;
-      }
-      body {
-        background-color: transparent;
-        color: black;
-        font-size: 12pt;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
     p {
       margin: 1em 0;
     }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
+    a, a:visited {
+      color: inherit;
     }
     img {
       max-width: 100%;
@@ -86,10 +72,14 @@
     blockquote {
       margin: 1em 0 1em 1.7em;
       padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
       color: #606060;
+      color: light-dark(#606060, #b6b6b6);
     }
     code {
+      white-space: pre-wrap;
       font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
       font-size: 85%;
       margin: 0;
@@ -109,8 +99,8 @@
      overflow: visible;
     }
     hr {
-      background-color: #1a1a1a;
       border: none;
+      border-top: 1px solid currentColor;
       height: 1px;
       margin: 1em 0;
     }
@@ -127,11 +117,11 @@
     }
     tbody {
       margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
     }
     th {
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       padding: 0.25em 0.5em 0.25em 0.5em;
     }
     td {
@@ -153,10 +143,40 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
-    code{white-space: pre-wrap;}
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -168,8 +188,9 @@
       vertical-align: middle;
     }
     /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
     pre > code.sourceCode { white-space: pre; position: relative; }
-    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
     pre > code.sourceCode > span:empty { height: 1.2em; }
     .sourceCode { overflow: visible; }
     code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -180,7 +201,7 @@
     }
     @media print {
     pre > code.sourceCode { white-space: pre-wrap; }
-    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
     }
     pre.numberSource code
       { counter-reset: source-line 0; }
@@ -197,7 +218,7 @@
         color: #aaaaaa;
       }
     pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
-    div.sourceCode
+    div.sourceCode, :not(pre) > code.sourceCode
       {   }
     @media screen {
     pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
@@ -235,7 +256,6 @@
     div.csl-bib-body { }
     div.csl-entry {
       clear: both;
-      margin-bottom: 0em;
     }
     .hanging-indent div.csl-entry {
       margin-left:2em;
@@ -252,7 +272,6 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
 window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
@@ -379,7 +398,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""
+  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -794,129 +814,81 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="6" id="sec:quadrant_model"><span
-class="header-section-number">6</span> Four Complementary Roles in
-Meta-Pragmatic Inquiry</h1>
-<h2 data-number="6.1"
-id="the-two-conceptual-axes-and-four-operational-responsibilities"><span
-class="header-section-number">6.1</span> The two conceptual axes and
-four operational responsibilities</h2>
-<p>The horizontal axis distinguishes observations from information about
-their production, reliability, or provenance. The vertical axis
-distinguishes performing inference from monitoring, evaluating, or
-revising inference. A datum can be metadata relative to one task and
-ordinary data relative to another; classification must therefore specify
-the object-level task and monitored process.</p>
-<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th></th>
-<th>Data</th>
-<th>Metadata</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Object-level cognition</td>
-<td>Q1: infer states and evaluate actions</td>
-<td>Q2: condition inference on source reliability or context</td>
-</tr>
-<tr class="even">
-<td>Meta-cognitive regulation</td>
-<td>Q3: monitor uncertainty and alter processing or acquisition</td>
-<td>Q4: evaluate or revise the reliability model, strategy, or
-representation</td>
-</tr>
-</tbody>
-</table></div>
-<p>The axes are analytically distinguishable, but we do not assert
-statistical independence or universal neural separability. One
-implementation can contain operations assigned to several quadrants.
-Neither a timestamp nor a confidence value alone makes a system
-meta-cognitive; there must be a specified monitoring/control relation.
-The OODA comparison in Section <a href="manuscript__03_related_work~ce333b9ee8a2b9aa69763bb3aad339c85ea4d28f6d4692ed82dc4ad2ffc4c835.html#sec:ooda">3.8</a> makes the
-same distinction: these responsibilities cut across a perception–action
-loop rather than naming four successive stages.</p>
-<p>The early map in Figure <a href="manuscript__01_abstract~0eace93e7ae2654718bbd128ad0f0f24c3ddf6e37351e20db7348d63a2e44a3e.html#fig:quadrant_orientation">1</a>
-provides the shared orientation for these roles. A complementary
-revision-cycle diagram appears in Supplement <a
-href="manuscript__11_appendix~0d84302e7761982c0aa4bcbaafc07198bf5784a4a667522a28350427dc62c09e.html#sec:revision_mechanics">11.5</a>, Figure <a
-href="manuscript__11_appendix~0d84302e7761982c0aa4bcbaafc07198bf5784a4a667522a28350427dc62c09e.html#fig:model_revision_map">12</a>.</p>
-<h2 data-number="6.2"
-id="q1-infer-hidden-states-and-evaluate-actions-within-a-model"><span
-class="header-section-number">6.2</span> Q1: infer hidden states and
-evaluate actions within a model</h2>
-<p>Q1 includes Equation <a href="manuscript__11_appendix~0d84302e7761982c0aa4bcbaafc07198bf5784a4a667522a28350427dc62c09e.html#eq:bayes">(1)</a> and policy
-evaluation in Equation <a href="manuscript__11_appendix~0d84302e7761982c0aa4bcbaafc07198bf5784a4a667522a28350427dc62c09e.html#eq:efe">(3)</a> under a fixed model.
-The experimental Q1 baseline uses the same inference rule as the other
-conditions, with a homogeneous reliability assumption. Its weakness is
-model misspecification, rather than the absence of any Bayesian
-operation. Correctly specified Q1 inference can match a metadata-aware
-strategy when metadata carries no additional information.</p>
-<h2 data-number="6.3"
-id="q2-contextualize-evidence-through-source-reliability"><span
-class="header-section-number">6.3</span> Q2: contextualize evidence
-through source reliability</h2>
-<p>Q2 uses metadata <span class="math inline">\(m\)</span> by
-conditioning the likelihood, <span class="math inline">\(p(o\mid
-s,m)\)</span>. In the sensor example, <span
-class="math inline">\(m\)</span> identifies sensor-specific reliability.
-This changes the evidence supplied to the same Bayesian update. The gain
-is conditional on the metadata being informative and trustworthy. If
-metadata is irrelevant, unavailable, or false, it may yield no gain or
-cause harm.</p>
-<p>Alternative weighted decision objectives require their own derivation
-and justification; the supplementary discussion distinguishes such
-heuristics from normalized EFE.</p>
-<h2 data-number="6.4"
-id="q3-monitor-uncertainty-and-regulate-evidence-acquisition"><span
-class="header-section-number">6.4</span> Q3: monitor uncertainty and
-regulate evidence acquisition</h2>
-<p>Q3 observes a property of the inference process and changes what the
-system does next. Here, maximum posterior probability determines whether
-another observation is acquired. The monitoring rule is bounded by an
-explicit sensing budget. The mechanism improves accuracy when new
-observations are sufficiently informative, but incurs cost and can fail
-under miscalibrated beliefs.</p>
-<p>Posterior entropy and maximum posterior probability describe belief
-concentration. Calibration requires comparison with realized outcomes.
-The package’s composite confidence and attention examples are
-illustrative control rules; their weights are not fitted psychological
-parameters or calibrated probabilities of correctness.</p>
-<h2 data-number="6.5"
-id="q4-evaluate-model-assumptions-and-justify-their-revision"><span
-class="header-section-number">6.5</span> Q4: evaluate model assumptions
-and justify their revision</h2>
-<p>Q4 evaluates the reliability model and changes its parameters. The
-implemented mechanism estimates likelihood reliabilities on a separate
-labeled training set and freezes them before test. This is model-level
-adaptation under external supervision. It is not unrestricted
-self-modification, a learned ontology, or evidence that an agent can
-independently choose appropriate goals.</p>
-<p>A general framework-revision objective may combine predictive fit,
-resource cost, and constraints on permissible changes. The choice of
-those terms requires justification; lowering an in-sample objective is
-not enough. Held-out evaluation and bounded update rules distinguish
-improved fit from overfitting or drift. Revising preferences also
-requires an external criterion for whether the revision is
-desirable.</p>
-<h2 data-number="6.6"
-id="overlapping-roles-comparative-predictions-and-falsifiability"><span
-class="header-section-number">6.6</span> Overlapping roles, comparative
-predictions, and falsifiability</h2>
-<p>The framework suggests testable contrasts: informative versus
-uninformative metadata, matched versus mismatched models, fixed versus
-adaptive sensing under comparable cost, and training-based revision
-versus held-out controls. A useful taxonomy should help define these
-contrasts without predetermining their outcomes. Evidence against a
-particular mechanism should remain possible. The current study gives one
-tractable example; broader tasks, correlated sensors, nonstationarity,
-and representation learning are future tests.</p>
+<h1 data-number="4" id="sec:background"><span
+class="header-section-number">4</span> Executable Generative Models of
+Evidence, Decisions, and Action</h1>
+<p>A generative model expresses how hidden conditions could produce
+observations and how actions could change what happens next. Active
+inference uses that model both to interpret evidence and to evaluate
+possible action. The crucial distinction is between a world that
+generates an observation and an agent’s assumptions about that world. An
+agent can execute its assumptions precisely while misunderstanding the
+reliability of what it observes.</p>
+<h2 data-number="4.1"
+id="two-experimental-models-and-their-distinct-explanatory-questions"><span
+class="header-section-number">4.1</span> Two experimental models and
+their distinct explanatory questions</h2>
+<p>Figure <a href="#fig:executed_models">2</a> separates the two
+experimental settings. The sensor study asks how beliefs change when the
+reliability of an observation is ignored, correctly supplied, learned or
+falsely reported. Its hidden context remains fixed during a trial.
+Several sensors offer conditionally independent views of that context;
+acquiring another view consumes an explicit resource. A
+confidence-triggered acquisition rule is a monitoring mechanism, not an
+EFE policy.</p>
+<p>The action study asks a different question: when does an agent choose
+an informative observation? Its hidden state combines context with
+observation mode. Actions preserve context while choosing between a
+blind mode, which returns a null observation, and an informative mode,
+which provides a noisy indication of context. Expected free energy
+evaluates the consequences of these actions under declared preferences
+as well as their information value. Neither the preference specification
+nor a successful calculation establishes which ends should be
+adopted.</p>
+<figure id="fig:executed_models">
+<a class="figure-full-size-link" href="../figures/executed_models.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 2, Two executable models and the evidence each can supply."><img src="../figures/executed_models.png" style="width:95.0%"
+alt="A binary context feeds five potential sensor reports; percentage labels give the probability of reporting the true context. Brackets distinguish shared initial evidence from optional additional observations. A separate panel shows the four imported action states and mode-changing transitions that preserve context. Likelihoods, dynamics, preferences, prior beliefs and external scoring are explicitly distinguished." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 2: Two executable models and the
+evidence each can supply. (a) A shared binary context generates five
+potential sensor reports; percentages give each sensor’s probability of
+reporting the true context. All strategies begin with sensors 1–3.
+Additional observations follow a fixed budget or a confidence rule;
+fitted reliability uses separate labeled training. (b) The imported GNN
+action model preserves context while choosing blind or informative
+observation mode. Arrows show nonself transitions, with self transitions
+implicit. Likelihood A, transitions B, preference logits C and initial
+beliefs D define the agent; external context labels assess forecasts
+rather than supplying the agent’s confidence.</figcaption>
+</figure>
+<h2 data-number="4.2"
+id="executable-declarations-make-modeling-commitments-inspectable"><span
+class="header-section-number">4.2</span> Executable declarations make
+modeling commitments inspectable</h2>
+<p>The models declare observation likelihoods, action-dependent
+transitions, preferences and initial beliefs in real GNN specifications.
+The upstream reference parser supplies the tensors consumed by the local
+categorical runtime. This connects a readable declaration to the
+calculation actually performed; it does not certify the declaration’s
+truth. The supplementary tensor atlas, Figure <a
+href="manuscript__11_appendix~5fe6e7a32e21b02017bcbdbb93198560b8da7d153dcc238855c07c33cfd170fd.html#fig:canonical_model_atlas">7</a>, also shows the packaged
+stay/switch control model used for numerical checks. It is distinct from
+the two retained experimental tasks.</p>
+<p>Bayesian updating revises beliefs conditional on a model. Expected
+free energy evaluates prospective information and preferred outcomes
+within that model <span class="citation"
+data-cites="dacosta2020active friston2015epistemic">(<a
+href="index.html#ref-dacosta2020active" role="doc-biblioref">Da Costa et al.
+2020</a>; <a href="index.html#ref-friston2015epistemic"
+role="doc-biblioref">Friston et al. 2015</a>)</span>. Criticism asks
+whether the model deserves continued use <span class="citation"
+data-cites="gelman2013philosophy">(<a href="index.html#ref-gelman2013philosophy"
+role="doc-biblioref">Gelman and Shalizi 2013</a>)</span>. Keeping these
+activities distinct prevents an exact posterior from becoming a
+certificate of adequate representation. The equations, probability
+conventions, numerical contracts and implementation boundaries are
+collected in Supplement <a href="manuscript__11_appendix~5fe6e7a32e21b02017bcbdbb93198560b8da7d153dcc238855c07c33cfd170fd.html#sec:formal_contracts">11.2</a>; the
+complete notation guide is in Supplement <a
+href="manuscript__98_symbols_glossary~05f2ed594b5f451083974fe7a736f34e07270c76a216b1a74f43e49c2c280ff7.html#sec:symbols">12</a>.</p>
 </main>
 </body>
 </html>

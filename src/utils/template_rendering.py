@@ -131,8 +131,14 @@ def prepare_web_sources(
             Path(project_root) / "docs/manuscript" / filename, destination / filename
         )
     assets = Path(project_root) / "docs/manuscript/assets"
+    target_assets = destination / "assets"
+    if target_assets.is_dir():
+        shutil.rmtree(target_assets)
     if assets.is_dir():
-        shutil.copytree(assets, destination / "assets", dirs_exist_ok=True)
+        target_assets.mkdir(parents=True, exist_ok=True)
+        for asset in sorted(assets.iterdir()):
+            if asset.is_file() and asset.suffix != ".md":
+                shutil.copy2(asset, target_assets / asset.name)
     projected = []
     for source in sources:
         text = source.read_text()
@@ -293,7 +299,11 @@ def template_worker(project_root: Path, template_root: Path, output_dir: Path) -
     if not pdf.is_file() or not web.is_file():
         raise ValidationError("Both template PDF and HTML editions are required")
     output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "pdf").mkdir(exist_ok=True)
+    for name in ("pdf", "web", "manuscript", "figures"):
+        directory = output_dir / name
+        if directory.is_dir():
+            shutil.rmtree(directory)
+    (output_dir / "pdf").mkdir()
     shutil.copy2(pdf, output_dir / "pdf" / pdf.name)
     shutil.copytree(runtime / "web", output_dir / "web", dirs_exist_ok=True)
     shutil.copytree(
@@ -342,6 +352,7 @@ def template_worker(project_root: Path, template_root: Path, output_dir: Path) -
                 manuscript / "references.bib",
                 project_root / "template.lock.json",
                 *sorted((manuscript / "assets").glob("*")),
+                *sorted((project_root / "results/figures").rglob("*")),
             ]
         },
         "output_sha256": {

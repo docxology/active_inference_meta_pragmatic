@@ -2,15 +2,21 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="Executable Models, Evidence, and the Discipline of Revision" />
   <title>Active Inference as a Meta-Pragmatic Framework</title>
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     html {
       color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
       background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
     }
     body {
       margin: 0 auto;
@@ -33,31 +39,11 @@
         font-size: 1.8em;
       }
     }
-    @media print {
-      html {
-        background-color: white;
-      }
-      body {
-        background-color: transparent;
-        color: black;
-        font-size: 12pt;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
     p {
       margin: 1em 0;
     }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
+    a, a:visited {
+      color: inherit;
     }
     img {
       max-width: 100%;
@@ -86,10 +72,14 @@
     blockquote {
       margin: 1em 0 1em 1.7em;
       padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
       color: #606060;
+      color: light-dark(#606060, #b6b6b6);
     }
     code {
+      white-space: pre-wrap;
       font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
       font-size: 85%;
       margin: 0;
@@ -109,8 +99,8 @@
      overflow: visible;
     }
     hr {
-      background-color: #1a1a1a;
       border: none;
+      border-top: 1px solid currentColor;
       height: 1px;
       margin: 1em 0;
     }
@@ -127,11 +117,11 @@
     }
     tbody {
       margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
     }
     th {
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       padding: 0.25em 0.5em 0.25em 0.5em;
     }
     td {
@@ -153,10 +143,40 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
-    code{white-space: pre-wrap;}
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -168,8 +188,9 @@
       vertical-align: middle;
     }
     /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
     pre > code.sourceCode { white-space: pre; position: relative; }
-    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
     pre > code.sourceCode > span:empty { height: 1.2em; }
     .sourceCode { overflow: visible; }
     code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -180,7 +201,7 @@
     }
     @media print {
     pre > code.sourceCode { white-space: pre-wrap; }
-    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
     }
     pre.numberSource code
       { counter-reset: source-line 0; }
@@ -197,7 +218,7 @@
         color: #aaaaaa;
       }
     pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
-    div.sourceCode
+    div.sourceCode, :not(pre) > code.sourceCode
       {   }
     @media screen {
     pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
@@ -235,7 +256,6 @@
     div.csl-bib-body { }
     div.csl-entry {
       clear: both;
-      margin-bottom: 0em;
     }
     .hanging-indent div.csl-entry {
       margin-left:2em;
@@ -252,7 +272,6 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
 window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
@@ -379,7 +398,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""
+  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -884,10 +904,10 @@ id="comparing-prediction-quality-sensing-resources-and-calibration"><span
 class="header-section-number">8.5</span> Comparing prediction quality,
 sensing resources, and calibration</h2>
 <figure id="fig:resource_calibration">
-<a class="figure-full-size-link" href="../figures/resource_calibration.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Prediction, sensing resources and descriptive calibration answer distinct questions."><img src="../figures/resource_calibration.png" style="width:95.0%"
+<a class="figure-full-size-link" href="../figures/resource_calibration.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 4, Prediction, sensing resources and descriptive calibration answer distinct questions."><img src="../figures/resource_calibration.png" style="width:95.0%"
 alt="Aligned rows compare percentage accuracy and observations using means, distinct symbols and marginal seed intervals. The fitted-model row is shaded to flag separate training. Two lower calibration panels use line styles as well as color; point area scales with bin population. Dashed diagonals denote agreement. These pooled curves have no calibration uncertainty bands." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Prediction, sensing resources and
-descriptive calibration answer distinct questions. (a,b) Aligned
+<figcaption>Figure 4: Prediction, sensing resources
+and descriptive calibration answer distinct questions. (a,b) Aligned
 strategy rows show percentage accuracy and observations per trial, with
 numeric means, distinct symbols and marginal 95 percent intervals over
 30 paired seeds. Shading marks the fitted model’s separate labeled
@@ -954,9 +974,9 @@ href="index.html#ref-simon1955behavioral" role="doc-biblioref">Simon 1955</a>; <
 href="index.html#ref-lieder2020resource" role="doc-biblioref">Lieder and Griffiths
 2020</a>)</span>.</p>
 <p>The detailed paired contrasts and threshold sweep remain in
-Supplement <a href="manuscript__11_appendix~0d84302e7761982c0aa4bcbaafc07198bf5784a4a667522a28350427dc62c09e.html#sec:sensitivity_supplement">11.4</a>, Figures <a
-href="manuscript__11_appendix~0d84302e7761982c0aa4bcbaafc07198bf5784a4a667522a28350427dc62c09e.html#fig:paired_diagnostics">9</a> and <a
-href="manuscript__11_appendix~0d84302e7761982c0aa4bcbaafc07198bf5784a4a667522a28350427dc62c09e.html#fig:stopping_sensitivity">10</a>. They expose analytical choices
+Supplement <a href="manuscript__11_appendix~5fe6e7a32e21b02017bcbdbb93198560b8da7d153dcc238855c07c33cfd170fd.html#sec:sensitivity_supplement">11.4</a>, Figures <a
+href="manuscript__11_appendix~5fe6e7a32e21b02017bcbdbb93198560b8da7d153dcc238855c07c33cfd170fd.html#fig:paired_diagnostics">9</a> and <a
+href="manuscript__11_appendix~5fe6e7a32e21b02017bcbdbb93198560b8da7d153dcc238855c07c33cfd170fd.html#fig:stopping_sensitivity">10</a>. They expose analytical choices
 without selecting and validating a new policy on the same trials.</p>
 <h2 data-number="8.7"
 id="action-selection-reveals-the-preferences-and-assumptions-of-a-model"><span
@@ -971,23 +991,24 @@ limiting case. These comparisons explain what the selected mechanism
 does under its stated commitments; they do not establish that accuracy
 alone is the appropriate end.</p>
 <figure id="fig:active_sensing_outcomes">
-<a class="figure-full-size-link" href="../figures/active_sensing_outcomes.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Sampled action policies compared with exact expectations under the declared world."><img src="../figures/active_sensing_outcomes.png" style="width:95.0%"
+<a class="figure-full-size-link" href="../figures/active_sensing_outcomes.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 5, Sampled action policies compared with exact expectations under the declared world."><img src="../figures/active_sensing_outcomes.png" style="width:95.0%"
 alt="Four panels compare sampled expected-free-energy policies with always-inspect and always-blind baselines on accuracy, proper losses and inspection counts. Strategy-specific small symbols are independent seed means, capped dark bars give marginal seed intervals and displaced open diamonds show exact expectations. The three strategies share the same generated trials." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Sampled action policies compared with
-exact expectations under the declared world. Small strategy-specific
-symbols show the 30 paired seed means, larger symbols show their
-averages, and capped dark bars give marginal 95 percent seed-bootstrap
-intervals. Open diamonds are exact expectations displaced slightly to
-the right for visibility. (a) Context accuracy favors larger values;
-(b,c) proper losses favor smaller values; (d) inspection counts expose
-informative-observation use. All three strategies share 6,000 generated
-world trials, yielding 18,000 scored rows rather than independent
-replications. EFE means expected free energy; its preference-sensitive
-action objective is distinct from maximizing accuracy.</figcaption>
+<figcaption>Figure 5: Sampled action policies
+compared with exact expectations under the declared world. Small
+strategy-specific symbols show the 30 paired seed means, larger symbols
+show their averages, and capped dark bars give marginal 95 percent
+seed-bootstrap intervals. Open diamonds are exact expectations displaced
+slightly to the right for visibility. (a) Context accuracy favors larger
+values; (b,c) proper losses favor smaller values; (d) inspection counts
+expose informative-observation use. All three strategies share 6,000
+generated world trials, yielding 18,000 scored rows rather than
+independent replications. EFE means expected free energy; its
+preference-sensitive action objective is distinct from maximizing
+accuracy.</figcaption>
 </figure>
 <p>The exact policy surface in Supplement <a
-href="manuscript__11_appendix~0d84302e7761982c0aa4bcbaafc07198bf5784a4a667522a28350427dc62c09e.html#sec:sensitivity_supplement">11.4</a>, Figure <a
-href="manuscript__11_appendix~0d84302e7761982c0aa4bcbaafc07198bf5784a4a667522a28350427dc62c09e.html#fig:active_sensing_landscape">11</a>, shows how changing
+href="manuscript__11_appendix~5fe6e7a32e21b02017bcbdbb93198560b8da7d153dcc238855c07c33cfd170fd.html#sec:sensitivity_supplement">11.4</a>, Figure <a
+href="manuscript__11_appendix~5fe6e7a32e21b02017bcbdbb93198560b8da7d153dcc238855c07c33cfd170fd.html#fig:active_sensing_landscape">11</a>, shows how changing
 information quality or the preference for the blind outcome changes
 action probabilities. This is a designed consequence of the model, not
 the discovery of an independently justified preference. The distinction
@@ -1008,9 +1029,9 @@ by equal accuracy. The case establishes a consequence of the specified
 mismatch, not a universal argument against information-seeking
 action.</p>
 <figure id="fig:model_robustness">
-<a class="figure-full-size-link" href="../figures/model_robustness.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Correct computation can produce inaccurate predictions under an incorrect world model."><img src="../figures/model_robustness.png" style="width:95.0%"
+<a class="figure-full-size-link" href="../figures/model_robustness.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 6, Correct computation can produce inaccurate predictions under an incorrect world model."><img src="../figures/model_robustness.png" style="width:95.0%"
 alt="Three exact score panels vary actual reliability while the agent assumes 0.85; arrows indicate favorable score directions and a vertical reference marks the matched world. Distinct line styles identify policies. A fourth panel uses different symbols and line styles for exact calibration at three world reliabilities. The model remains fixed throughout." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Correct computation can produce
+<figcaption>Figure 6: Correct computation can produce
 inaccurate predictions under an incorrect world model. (a–c) The agent
 holds its assumed reliability at 0.85, with preferences and policy
 precision fixed, while actual reliability varies. Line styles identify
