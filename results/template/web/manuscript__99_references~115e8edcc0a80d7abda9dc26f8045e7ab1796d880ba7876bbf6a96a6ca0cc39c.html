@@ -2,15 +2,21 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="Executable Models, Evidence, and the Discipline of Revision" />
   <title>Active Inference as a Meta-Pragmatic Framework</title>
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     html {
       color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
       background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
     }
     body {
       margin: 0 auto;
@@ -33,31 +39,11 @@
         font-size: 1.8em;
       }
     }
-    @media print {
-      html {
-        background-color: white;
-      }
-      body {
-        background-color: transparent;
-        color: black;
-        font-size: 12pt;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
     p {
       margin: 1em 0;
     }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
+    a, a:visited {
+      color: inherit;
     }
     img {
       max-width: 100%;
@@ -86,10 +72,14 @@
     blockquote {
       margin: 1em 0 1em 1.7em;
       padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
       color: #606060;
+      color: light-dark(#606060, #b6b6b6);
     }
     code {
+      white-space: pre-wrap;
       font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
       font-size: 85%;
       margin: 0;
@@ -109,8 +99,8 @@
      overflow: visible;
     }
     hr {
-      background-color: #1a1a1a;
       border: none;
+      border-top: 1px solid currentColor;
       height: 1px;
       margin: 1em 0;
     }
@@ -127,11 +117,11 @@
     }
     tbody {
       margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
     }
     th {
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       padding: 0.25em 0.5em 0.25em 0.5em;
     }
     td {
@@ -153,10 +143,40 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
-    code{white-space: pre-wrap;}
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -168,8 +188,9 @@
       vertical-align: middle;
     }
     /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
     pre > code.sourceCode { white-space: pre; position: relative; }
-    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
     pre > code.sourceCode > span:empty { height: 1.2em; }
     .sourceCode { overflow: visible; }
     code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -180,7 +201,7 @@
     }
     @media print {
     pre > code.sourceCode { white-space: pre-wrap; }
-    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
     }
     pre.numberSource code
       { counter-reset: source-line 0; }
@@ -197,7 +218,7 @@
         color: #aaaaaa;
       }
     pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
-    div.sourceCode
+    div.sourceCode, :not(pre) > code.sourceCode
       {   }
     @media screen {
     pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
@@ -235,7 +256,6 @@
     div.csl-bib-body { }
     div.csl-entry {
       clear: both;
-      margin-bottom: 0em;
     }
     .hanging-indent div.csl-entry {
       margin-left:2em;
@@ -252,7 +272,6 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
 window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
@@ -379,7 +398,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""
+  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -794,96 +814,11 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="5" id="sec:methodology"><span
-class="header-section-number">5</span> Testing Model Commitments Through
-Controlled Synthetic Studies</h1>
-<p>The framework becomes scientifically useful when its roles identify
-interventions with observable consequences. The studies therefore
-compare concrete mechanisms rather than treating the quadrant names as
-algorithms. Their design is synthetic, fixed in code and not
-preregistered. No participant data or deployment outcomes are analyzed.
-Complete task parameters, randomization, statistical procedures and
-retained-file definitions are in Supplement <a
-href="manuscript__11_appendix~0d84302e7761982c0aa4bcbaafc07198bf5784a4a667522a28350427dc62c09e.html#sec:protocol">11.3</a>.</p>
-<h2 data-number="5.1"
-id="source-reliability-evidence-acquisition-and-supervised-learning"><span
-class="header-section-number">5.1</span> Source reliability, evidence
-acquisition, and supervised learning</h2>
-<p>The sensor study compares a fixed reliability assumption with
-source-specific metadata, confidence-triggered acquisition and
-reliability learned from separate labeled training. Every strategy
-shares the same held-out contexts and potential sensor observations
-within each seed. A misleading-metadata control tests whether contextual
-information can make inference worse. Fixed sensing budgets distinguish
-the effects of additional evidence from those of a stopping rule.</p>
-<p>Figure <a href="#fig:quadrant_experiment">3</a> shows why a single
-ranking would obscure the argument. Reliable metadata improves a
-misspecified baseline in this environment; further evidence can improve
-predictions while consuming more observations. Fitting reliability is an
-externally supervised intervention and carries a training cost. Falsely
-reported metadata can undermine a mathematically valid update. These are
-consequences of explicit model choices, not evidence that higher-order
-processing is intrinsically superior.</p>
-<figure id="fig:quadrant_experiment">
-<a class="figure-full-size-link" href="../figures/quadrant_experiment.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Predictive performance and observation use under seven explicit sensor strategies."><img src="../figures/quadrant_experiment.png" style="width:95.0%"
-alt="Four panels show percentage accuracy, Brier loss, logarithmic loss and observations under seven sensor strategies. Distinct symbols and colors identify conditions. Small symbols are independent seed means; large symbols and capped bars show averages and marginal seed-bootstrap intervals. A key expands the Q codes into roles and implemented mechanisms. Observation use excludes separate fitting data." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Predictive performance and observation
-use under seven explicit sensor strategies. Small symbols show 30
-independent seed means; large symbols and capped dark bars show means
-and marginal 95 percent seed-bootstrap intervals. (a) Higher accuracy is
-better; (b,c) lower Brier and logarithmic loss is better; (d) acquired
-observations expose resource differences. Q1–Q4 refer to the implemented
-fixed-model, true-metadata, adaptive-sensing and fitted-model
-conditions, respectively; they do not test the full philosophical roles.
-Misled uses false metadata; F4/F5 use four/five reports. Counts exclude
-separate training. Paired contrasts, rather than overlap of these
-marginal intervals, address strategy differences.</figcaption>
-</figure>
-<h2 data-number="5.2"
-id="action-selection-under-explicit-preferences-and-model-assumptions"><span
-class="header-section-number">5.2</span> Action selection under explicit
-preferences and model assumptions</h2>
-<p>The separate action task samples the policy probabilities actually
-returned by EFE evaluation. Always-inspect and always-blind baselines
-share the generated contexts and potential informative outcomes.
-Preferences can make an uninformative action attractive; a policy can
-therefore sacrifice classification accuracy without violating its
-declared objective. The mechanism is inspected as an example of how
-information and value enter action, rather than as a universal
-prescription for sensing.</p>
-<p>An exact comparison then fixes the agent’s assumptions while varying
-the world’s actual reliability. Each side has a separately imported GNN
-specification. Forecasts are evaluated using world probabilities, so a
-confident but mistaken likelihood becomes visible without attributing
-Monte Carlo noise to the discrepancy. This separation is essential to
-model criticism: the model’s own expectations cannot be its only
-tribunal.</p>
-<h2 data-number="5.3"
-id="experimental-units-uncertainty-and-the-scope-of-the-evidence"><span
-class="header-section-number">5.3</span> Experimental units,
-uncertainty, and the scope of the evidence</h2>
-<p>Independent generated seeds are the unit of uncertainty. Paired seed
-estimates, proper scoring losses, observation counts and prespecified
-adverse controls provide complementary views of each mechanism. Training
-data remain separate from held-out evaluation. Bootstrap intervals are
-marginal; the primary sign-flip tests retain their stated
-exchangeability assumption and three-comparison Holm family <span
-class="citation" data-cites="efron1993bootstrap holm1979sequential">(<a
-href="index.html#ref-efron1993bootstrap" role="doc-biblioref">Efron and Tibshirani
-1993</a>; <a href="index.html#ref-holm1979sequential" role="doc-biblioref">Holm
-1979</a>)</span>. Exploratory sensitivity analyses introduce no new
-confirmatory rejection claims.</p>
-<p>The exact reliability grid is finite enumeration, not a collection of
-empirical replications. Its curves receive neither sampling intervals
-nor p-values. Probabilistic scores assess forecast quality, while
-calibration examines agreement between forecasts and outcomes <span
-class="citation"
-data-cites="gneiting2007scoring dawid1982calibrated">(<a
-href="index.html#ref-gneiting2007scoring" role="doc-biblioref">Gneiting and
-Raftery 2007</a>; <a href="index.html#ref-dawid1982calibrated"
-role="doc-biblioref">Dawid 1982</a>)</span>. Computational checks,
-synthetic behavior and philosophical interpretation support different
-conclusions; none substitutes for the others.</p>
+<h1 data-number="13" id="sec:references"><span
+class="header-section-number">13</span> References</h1>
+<p>Publication records and preprints are identified separately below.
+The scholarship register records source identities, reading scope, and
+which interpretations each added reference supports.</p>
 </main>
 </body>
 </html>

@@ -2,11 +2,14 @@
 
 import csv
 import json
+import subprocess
+import tarfile
 from pathlib import Path
 from dataclasses import replace
 
 import numpy as np
 import pytest
+import yaml
 
 from analysis.experiments import (
     ExperimentConfig,
@@ -172,6 +175,48 @@ def test_full_pipeline_and_hash_integrity(tmp_path):
     ] == [1]
     with pytest.raises(ValidationError):
         run_pipeline(tmp_path, tmp_path / "bad", config, [7])
+
+
+def test_claim_ledger_binds_retained_summary():
+    project_root = Path(__file__).resolve().parent.parent
+    ledger = yaml.safe_load((project_root / "data/claim_ledger.yaml").read_text())
+    summary = json.loads((project_root / "results/summary.json").read_text())
+    assert ledger["source_sha256"] == sha256(project_root / "results/summary.json")
+    assert len(ledger["claims"]) == 56
+
+    def resolve(field_path):
+        value = summary
+        for part in field_path.split("."):
+            value = value[int(part)] if isinstance(value, list) else value[part]
+        return value
+
+    for claim in ledger["claims"]:
+        value = resolve(claim["claim_id"]) * claim["scale"]
+        rendered = f"{value:.{claim['decimal_places']}f}"
+        assert rendered == claim["value"], claim["claim_id"]
+
+
+@pytest.mark.timeout(120)
+def test_sdist_includes_scientific_data(tmp_path):
+    project_root = Path(__file__).resolve().parent.parent
+    output = tmp_path / "dist"
+    subprocess.run(
+        ["uv", "build", "--sdist", "--out-dir", str(output), "--no-build-logs"],
+        cwd=project_root,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    archives = list(output.glob("*.tar.gz"))
+    assert len(archives) == 1
+    with tarfile.open(archives[0]) as archive:
+        members = {
+            member.name.split("/", 1)[1]: member
+            for member in archive.getmembers()
+            if "/" in member.name
+        }
+        ledger = archive.extractfile(members["data/claim_ledger.yaml"]).read()
+    assert ledger == (project_root / "data/claim_ledger.yaml").read_bytes()
 
 
 def test_manifest_covers_scientific_data_and_metadata(tmp_path):

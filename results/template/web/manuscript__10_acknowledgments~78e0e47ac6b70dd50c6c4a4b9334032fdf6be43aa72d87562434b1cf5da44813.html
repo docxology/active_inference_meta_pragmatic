@@ -2,15 +2,21 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="Executable Models, Evidence, and the Discipline of Revision" />
   <title>Active Inference as a Meta-Pragmatic Framework</title>
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     html {
       color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
       background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
     }
     body {
       margin: 0 auto;
@@ -33,31 +39,11 @@
         font-size: 1.8em;
       }
     }
-    @media print {
-      html {
-        background-color: white;
-      }
-      body {
-        background-color: transparent;
-        color: black;
-        font-size: 12pt;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
     p {
       margin: 1em 0;
     }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
+    a, a:visited {
+      color: inherit;
     }
     img {
       max-width: 100%;
@@ -86,10 +72,14 @@
     blockquote {
       margin: 1em 0 1em 1.7em;
       padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
       color: #606060;
+      color: light-dark(#606060, #b6b6b6);
     }
     code {
+      white-space: pre-wrap;
       font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
       font-size: 85%;
       margin: 0;
@@ -109,8 +99,8 @@
      overflow: visible;
     }
     hr {
-      background-color: #1a1a1a;
       border: none;
+      border-top: 1px solid currentColor;
       height: 1px;
       margin: 1em 0;
     }
@@ -127,11 +117,11 @@
     }
     tbody {
       margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
     }
     th {
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       padding: 0.25em 0.5em 0.25em 0.5em;
     }
     td {
@@ -153,10 +143,40 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
-    code{white-space: pre-wrap;}
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -168,8 +188,9 @@
       vertical-align: middle;
     }
     /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
     pre > code.sourceCode { white-space: pre; position: relative; }
-    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
     pre > code.sourceCode > span:empty { height: 1.2em; }
     .sourceCode { overflow: visible; }
     code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -180,7 +201,7 @@
     }
     @media print {
     pre > code.sourceCode { white-space: pre-wrap; }
-    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
     }
     pre.numberSource code
       { counter-reset: source-line 0; }
@@ -197,7 +218,7 @@
         color: #aaaaaa;
       }
     pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
-    div.sourceCode
+    div.sourceCode, :not(pre) > code.sourceCode
       {   }
     @media screen {
     pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
@@ -235,7 +256,6 @@
     div.csl-bib-body { }
     div.csl-entry {
       clear: both;
-      margin-bottom: 0em;
     }
     .hanging-indent div.csl-entry {
       margin-left:2em;
@@ -252,7 +272,6 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
 window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
@@ -379,7 +398,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""
+  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -794,53 +814,64 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="9" id="sec:conclusions"><span
-class="header-section-number">9</span> Toward Accountable Active
-Inference Through Public Criticism</h1>
-<p>Active inference makes observation likelihoods, dynamics,
-preferences, and priors explicit modeling objects. We interpret
-decisions about these objects as meta-epistemic and meta-pragmatic
-activities and organize examples with a data/metadata by
-cognition/meta-cognition taxonomy. The taxonomy is useful when it
-clarifies a mechanism, a comparison, and a possible failure, rather than
-when it merely assigns a higher-order label.</p>
-<p>The implementation exposes explicit probability conventions,
-categorical and virtual-evidence inference, normalized EFE
-decompositions, exact variational bounds and reproducible experiment
-artifacts. In the specified binary sensor task, reliability-aware
-inference improves accuracy over a homogeneous-reliability baseline,
-adaptive sensing improves accuracy with additional observations, and
-supervised reliability fitting approximates an oracle model. Misleading
-metadata causes a substantial failure. These outcomes delimit the claim:
-better-specified or better-informed models can help, but monitoring and
-revision require resources, evidence and constraints.</p>
-<p>The next research step is to test those mechanisms under richer
-environments and matched budgets. The present revision contributes
-executable GNN sources, an actual upstream parser import, fixed-budget
-comparators, and separate views of forecast quality and sensing
-resources. It supplies an inspectable starting point and an audit trail,
-without claiming universal performance benefits, biological validation,
-or security guarantees.</p>
-<p>The separate GNN action task directly connects the declared state
-dynamics and likelihood to EFE policy sampling and Bayesian context
-inference. Its exact preference/information crossover and retained
-baseline comparisons show why an active inference policy need not
-maximize classification accuracy alone. This is a bounded demonstration
-of an executed mechanism; known model parameters, one-step policies and
-researcher-specified preferences remain substantive limitations.</p>
-<p>The exact mismatch analysis adds a further requirement: distinguish
-the model’s expected consequences from consequences in a separately
-specified world. Fixed beliefs can yield mathematically correct EFE
-choices and poor probabilistic predictions when the likelihood is wrong.
-The retained calibration cells and independent score identities make
-that limitation inspectable.</p>
-<p>Active inference serves as a meta-pragmatic framework when a declared
-model, executable action procedure, external evaluation reference, and
-accountable revision process are brought together. The central practical
-commitment is to expose what can be challenged: the representation of
-evidence, the authority of metadata, the cost of acquisition, and the
-criterion for model revision. The terminology alone does not provide
-that discipline.</p>
+<h1 data-number="10" id="sec:acknowledgments"><span
+class="header-section-number">10</span> Acknowledgments, Author
+Identity, and Research Integrity</h1>
+<p>This work builds on the active inference, Bayesian modeling, and
+metacognition literature cited throughout. Citation does not imply
+endorsement by the cited researchers.</p>
+<h2 data-number="10.1"
+id="author-identity-and-the-versioned-preprint-archive"><span
+class="header-section-number">10.1</span> Author identity and the
+versioned preprint archive</h2>
+<p>The author’s affiliations are Active Inference Institute and
+FractiAI. The author’s ORCID is <a
+href="https://orcid.org/0000-0001-6232-9096">0000-0001-6232-9096</a>.
+The version 1.0.0 manuscript and reproducibility archive are identified
+by DOI <a
+href="https://doi.org/10.5281/zenodo.23397453">10.5281/zenodo.23397453</a>.
+This is a preprint; archival release does not imply peer review.</p>
+<h2 data-number="10.2"
+id="synthetic-intelligence-assistance-and-human-accountability"><span
+class="header-section-number">10.2</span> Synthetic intelligence
+assistance and human accountability</h2>
+<p>Synthetic intelligence, including generative artificial intelligence
+(AI) assistance through OpenAI Codex, supported prose drafting and
+revision, code development and refactoring, source-metadata checks,
+programmatic visualization and rendering workflows. The numerical
+evidence comes from retained seeded simulations and exact categorical
+calculations, rather than language-model responses. Source identities
+and access limits, executable tests and artifact hashes are documented
+in the accompanying repository. These checks support inspection and
+reproduction; they do not constitute independent scientific review. The
+human author retains responsibility for the claims, interpretations,
+citations and final approval of the manuscript. AI tools are not
+credited as authors, consistent with COPE’s distinction between
+assistance and accountable authorship <span class="citation"
+data-cites="cope2024authorship">(<a href="index.html#ref-cope2024authorship"
+role="doc-biblioref">COPE Council 2024</a>)</span>.</p>
+<h2 data-number="10.3"
+id="synthetic-data-retained-artifacts-and-research-declarations"><span
+class="header-section-number">10.3</span> Synthetic data, retained
+artifacts, and research declarations</h2>
+<p>The numerical studies use synthetic data only and involve no human or
+animal participants. Funding and competing-interest declarations have
+not been supplied for this draft; the author should complete the
+declarations required by the eventual submission venue.</p>
+<p>The manuscript, implementation, generated data and figure sources are
+retained with configuration and source hashes in the accompanying <a
+href="https://github.com/docxology/active_inference_meta_pragmatic">source
+repository</a>. The versioned archive includes the manuscript, source
+and computational evidence; release checksums bind its downloadable
+files. The repository carries an Apache-2.0 license.</p>
+<p>The cover is a scientific graphical abstract generated
+programmatically from retained synthetic estimates and exact GNN/EFE
+evaluations. Its source data, generator and asset digests are recorded
+with the manuscript assets. The model-revision diagram is an authored
+conceptual illustration; the empirical figures and policy surfaces use
+retained synthetic trials or exact model evaluations. The upstream GNN
+and template implementations are separately attributed and are consumed
+without modifying their tracked source.</p>
 </main>
 </body>
 </html>

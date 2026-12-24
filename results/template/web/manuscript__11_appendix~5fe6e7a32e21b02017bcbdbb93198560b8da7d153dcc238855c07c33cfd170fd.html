@@ -2,15 +2,21 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="Executable Models, Evidence, and the Discipline of Revision" />
   <title>Active Inference as a Meta-Pragmatic Framework</title>
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     html {
       color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
       background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
     }
     body {
       margin: 0 auto;
@@ -33,31 +39,11 @@
         font-size: 1.8em;
       }
     }
-    @media print {
-      html {
-        background-color: white;
-      }
-      body {
-        background-color: transparent;
-        color: black;
-        font-size: 12pt;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
     p {
       margin: 1em 0;
     }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
+    a, a:visited {
+      color: inherit;
     }
     img {
       max-width: 100%;
@@ -86,10 +72,14 @@
     blockquote {
       margin: 1em 0 1em 1.7em;
       padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
       color: #606060;
+      color: light-dark(#606060, #b6b6b6);
     }
     code {
+      white-space: pre-wrap;
       font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
       font-size: 85%;
       margin: 0;
@@ -109,8 +99,8 @@
      overflow: visible;
     }
     hr {
-      background-color: #1a1a1a;
       border: none;
+      border-top: 1px solid currentColor;
       height: 1px;
       margin: 1em 0;
     }
@@ -127,11 +117,11 @@
     }
     tbody {
       margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
     }
     th {
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       padding: 0.25em 0.5em 0.25em 0.5em;
     }
     td {
@@ -153,10 +143,40 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
-    code{white-space: pre-wrap;}
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -168,8 +188,9 @@
       vertical-align: middle;
     }
     /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
     pre > code.sourceCode { white-space: pre; position: relative; }
-    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
     pre > code.sourceCode > span:empty { height: 1.2em; }
     .sourceCode { overflow: visible; }
     code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -180,7 +201,7 @@
     }
     @media print {
     pre > code.sourceCode { white-space: pre-wrap; }
-    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
     }
     pre.numberSource code
       { counter-reset: source-line 0; }
@@ -197,7 +218,7 @@
         color: #aaaaaa;
       }
     pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
-    div.sourceCode
+    div.sourceCode, :not(pre) > code.sourceCode
       {   }
     @media screen {
     pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
@@ -235,7 +256,6 @@
     div.csl-bib-body { }
     div.csl-entry {
       clear: both;
-      margin-bottom: 0em;
     }
     .hanging-indent div.csl-entry {
       margin-left:2em;
@@ -252,7 +272,6 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
 window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
@@ -379,7 +398,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""
+  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -800,19 +820,19 @@ Models and Statistical Protocols</h1>
 <p>This supplement retains the mathematical and experimental detail
 behind the main argument. The model atlas makes executable assumptions
 inspectable; the full protocol preserves parameters, inferential units,
-controls and qualifications. Supplement <a href="manuscript__98_symbols_glossary~d10613d20b299f6faee816a64eb48d007260440e4c106967f4e558e6289ad5fa.html#sec:symbols">12</a>
+controls and qualifications. Supplement <a href="manuscript__98_symbols_glossary~05f2ed594b5f451083974fe7a736f34e07270c76a216b1a74f43e49c2c280ff7.html#sec:symbols">12</a>
 consolidates notation for the main paper and this companion.</p>
 <h2 data-number="11.1" id="sec:model_atlas"><span
 class="header-section-number">11.1</span> Imported GNN tensors behind
 the experimental model diagrams</h2>
 <figure id="fig:canonical_model_atlas">
-<a class="figure-full-size-link" href="../figures/canonical_model_atlas.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Actual imported GNN tensors make the model declarations inspectable."><img src="../figures/canonical_model_atlas.png" style="width:95.0%"
+<a class="figure-full-size-link" href="../figures/canonical_model_atlas.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 7, Actual imported GNN tensors make the model declarations inspectable."><img src="../figures/canonical_model_atlas.png" style="width:95.0%"
 alt="Three imported GNN models display likelihood A and two action-specific B slices, with cell boundaries and every probability printed. Columns in A are hidden states; B maps before-action columns to after-action rows. White marks zero support and dark blue probability one. Preference logits and prior probabilities are printed below. The single binary transition slice is repeated." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Actual imported GNN tensors make the
-model declarations inspectable. Each group prints likelihood A and
-action-specific transition B probabilities, with cell boundaries and all
-zero entries retained. A has outcome rows and hidden-state columns; B
-has after-action rows and before-action columns. Actions are named
+<figcaption>Figure 7: Actual imported GNN tensors
+make the model declarations inspectable. Each group prints likelihood A
+and action-specific transition B probabilities, with cell boundaries and
+all zero entries retained. A has outcome rows and hidden-state columns;
+B has after-action rows and before-action columns. Actions are named
 stay/switch or blind/inspect; the binary sensor’s single B slice is
 repeated for layout. White means zero support and dark blue means
 probability one. Signed preference logits C and normalized initial
@@ -960,13 +980,13 @@ precision concentrates this distribution; it does not change an exact
 argmin. Equal scores retain a uniform distribution. All entropy and KL
 quantities use natural logarithms and are measured in nats.</p>
 <figure id="fig:efe_sensitivity">
-<a class="figure-full-size-link" href="../figures/efe_sensitivity.png" target="_blank" rel="noopener" aria-label="Open full-size figure, An exact one-step decomposition separates information, ambiguity and outcome risk."><img src="../figures/efe_sensitivity.png" style="width:95.0%"
+<a class="figure-full-size-link" href="../figures/efe_sensitivity.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 8, An exact one-step decomposition separates information, ambiguity and outcome risk."><img src="../figures/efe_sensitivity.png" style="width:95.0%"
 alt="Two exact line plots decompose one-step expected free energy under uniform state beliefs. Information gain rises from zero to ln 2 as ambiguity falls; their sum stays ln 2. Outcome risk remains constant, while normalized expected free energy equals risk plus ambiguity. Distinct line styles identify terms. No empirical uncertainty is implied." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>An exact one-step decomposition separates
-information, ambiguity and outcome risk. For a binary symmetric
-likelihood, uniform state beliefs, identity transitions and C=(1,-1),
-(a) information gain rises toward the binary maximum ln 2 while
-ambiguity falls, and their sum stays ln 2. (b) Uniform predicted
+<figcaption>Figure 8: An exact one-step decomposition
+separates information, ambiguity and outcome risk. For a binary
+symmetric likelihood, uniform state beliefs, identity transitions and
+C=(1,-1), (a) information gain rises toward the binary maximum ln 2
+while ambiguity falls, and their sum stays ln 2. (b) Uniform predicted
 outcomes keep risk constant, so normalized expected free energy equals
 risk plus ambiguity throughout. Axis units are nats per policy step;
 distinct line styles identify the terms. The figure evaluates declared
@@ -1247,7 +1267,7 @@ observations per trial. The oracle conditions receive true reliability
 as privileged information. The cost figure measures observations, not an
 unmeasured monetary or energy cost.</p>
 <p>The retained sensor outcomes are displayed in the main paper, Figure
-<a href="manuscript__05_methodology~287337b2d9efb8ec4b78ed63e7eff975da46a0708c5ae2772362bedf3eedbeef.html#fig:quadrant_experiment">3</a>.</p>
+<a href="manuscript__05_methodology~16d3043e84cd45a3c5a2ebca77711a63b4673b467d34b630d668b7aaf2ad66de.html#fig:quadrant_experiment">3</a>.</p>
 <h2 data-number="11.4" id="sec:sensitivity_supplement"><span
 class="header-section-number">11.4</span> Paired contrasts, stopping
 rules, and policy surfaces</h2>
@@ -1266,16 +1286,16 @@ Their unadjusted binomial sign tests concern the balance of positive and
 negative nonzero seed differences; they are not tests of the mean effect
 and do not join the original Holm family.</p>
 <figure id="fig:paired_diagnostics">
-<a class="figure-full-size-link" href="../figures/paired_diagnostics.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Paired differences preserve the common experimental units."><img src="../figures/paired_diagnostics.png" style="width:95.0%"
+<a class="figure-full-size-link" href="../figures/paired_diagnostics.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 9, Paired differences preserve the common experimental units."><img src="../figures/paired_diagnostics.png" style="width:95.0%"
 alt="Six matched strategy comparisons are shown in three aligned panels. Points are mean paired seed differences and bars are marginal 95 percent bootstrap intervals. Accuracy favors positive differences; proper losses favor negative differences. No simultaneous coverage is claimed." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Paired differences preserve the common
-experimental units. Each row is the first named strategy minus the
-second on the same 30 seeds; points estimate the mean paired difference
-and capped dark bars show marginal 95 percent percentile-bootstrap
-intervals. (a) Positive accuracy differences favor the first strategy;
-(b,c) negative Brier or logarithmic-loss differences favor it. The
-dashed zero reference denotes equal scores. Accuracy uses percentage
-points and log loss uses nats; panel scales differ. These six
+<figcaption>Figure 9: Paired differences preserve the
+common experimental units. Each row is the first named strategy minus
+the second on the same 30 seeds; points estimate the mean paired
+difference and capped dark bars show marginal 95 percent
+percentile-bootstrap intervals. (a) Positive accuracy differences favor
+the first strategy; (b,c) negative Brier or logarithmic-loss differences
+favor it. The dashed zero reference denotes equal scores. Accuracy uses
+percentage points and log loss uses nats; panel scales differ. These six
 exploratory comparisons do not have simultaneous interval coverage and
 do not expand the prespecified primary Holm testing family.</figcaption>
 </figure>
@@ -1297,19 +1317,19 @@ confidence alone cannot justify the model that produces it. A model
 revision practice therefore needs checks directed at the likelihood and
 data source as well as checks directed at posterior uncertainty.</p>
 <figure id="fig:stopping_sensitivity">
-<a class="figure-full-size-link" href="../figures/stopping_sensitivity.png" target="_blank" rel="noopener" aria-label="Open full-size figure, The stopping threshold jointly changes prediction and sensing resources."><img src="../figures/stopping_sensitivity.png" style="width:95.0%"
+<a class="figure-full-size-link" href="../figures/stopping_sensitivity.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 10, The stopping threshold jointly changes prediction and sensing resources."><img src="../figures/stopping_sensitivity.png" style="width:95.0%"
 alt="Two line plots show held-out accuracy and mean observations across eleven confidence thresholds from 0.5 to 1. Capped bars at the evaluated thresholds show marginal seed-bootstrap intervals; connecting lines guide the eye. A vertical line marks the original threshold 0.9. These reused test trials do not validate an optimized threshold." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>The stopping threshold jointly changes
-prediction and sensing resources. Eleven required posterior-confidence
-thresholds are evaluated using the same retained states and potential
-reports. (a) Accuracy and (b) observation count show seed means with
-capped marginal 95 percent bootstrap intervals; markers denote evaluated
-thresholds, and connecting lines only guide the eye. The dashed
-reference identifies the original 0.90 rule. Higher thresholds can
-acquire additional reports up to the five-observation budget. This
-reused-data sensitivity analysis neither independently validates a
-selected threshold nor assigns a price to predictive errors or
-observation cost.</figcaption>
+<figcaption>Figure 10: The stopping threshold jointly
+changes prediction and sensing resources. Eleven required
+posterior-confidence thresholds are evaluated using the same retained
+states and potential reports. (a) Accuracy and (b) observation count
+show seed means with capped marginal 95 percent bootstrap intervals;
+markers denote evaluated thresholds, and connecting lines only guide the
+eye. The dashed reference identifies the original 0.90 rule. Higher
+thresholds can acquire additional reports up to the five-observation
+budget. This reused-data sensitivity analysis neither independently
+validates a selected threshold nor assigns a price to predictive errors
+or observation cost.</figcaption>
 </figure>
 <p>There is no application-independent exchange rate between an accurate
 decision and an additional observation. A deployment loss could price
@@ -1341,12 +1361,12 @@ through <span class="math inline">\(B\)</span>. This avoids attributing
 action-dependent sensing to a likelihood matrix whose meaning changes
 outside the declared model.</p>
 <figure id="fig:active_sensing_landscape">
-<a class="figure-full-size-link" href="../figures/active_sensing_landscape.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Exact EFE policy consequences of changing information quality and outcome preference."><img src="../figures/active_sensing_landscape.png" style="width:95.0%"
+<a class="figure-full-size-link" href="../figures/active_sensing_landscape.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 11, Exact EFE policy consequences of changing information quality and outcome preference."><img src="../figures/active_sensing_landscape.png" style="width:95.0%"
 alt="Two heatmaps show inspection-minus-blind normalized expected free energy and inspection probability across reliability and preference logits. Negative score differences favor inspection. The outlined contour marks equal scores and inspection probability one half; a cross identifies the retained sampled design. These are exact GNN evaluations, not measured performance." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Exact EFE policy consequences of changing
-information quality and outcome preference. The 187 cells represent
-separately materialized GNN reliability/logit combinations. (a)
-Inspection minus blind normalized expected free energy is in nats;
+<figcaption>Figure 11: Exact EFE policy consequences
+of changing information quality and outcome preference. The 187 cells
+represent separately materialized GNN reliability/logit combinations.
+(a) Inspection minus blind normalized expected free energy is in nats;
 negative values favor inspection. (b) The corresponding inspection
 probability uses policy precision 4. The outlined white contour denotes
 equal EFE and hence probability one half for these two policies. The
@@ -1355,7 +1375,7 @@ mode while preserving context. These are model evaluations, not
 independent experimental replicates; they have no sampling
 intervals.</figcaption>
 </figure>
-<p>Figure <a href="manuscript__08_discussion~2b6023f83430f5670d83efbce3f84e9a8f777b9828730729ccfd03522cad17e8.html#fig:active_sensing_outcomes">5</a> compares the
+<p>Figure <a href="manuscript__08_discussion~851991eb94cf941841620db631671b9e52bf5c0c71a26ff85e51fb727ba3caad.html#fig:active_sensing_outcomes">5</a> compares the
 sampled policy with its fixed baselines and analytical expectations. A
 policy that sometimes chooses the preferred null observation can obtain
 fewer informative observations and lower context accuracy than always
@@ -1364,7 +1384,7 @@ alone. The preference vector and policy precision help explain that
 behavior; they are substantive commitments, not estimated facts about a
 biological agent.</p>
 <p>The sampled action outcomes are displayed in the main paper, Figure
-<a href="manuscript__08_discussion~2b6023f83430f5670d83efbce3f84e9a8f777b9828730729ccfd03522cad17e8.html#fig:active_sensing_outcomes">5</a>.</p>
+<a href="manuscript__08_discussion~851991eb94cf941841620db631671b9e52bf5c0c71a26ff85e51fb727ba3caad.html#fig:active_sensing_outcomes">5</a>.</p>
 <p>The exact reference expectations separate Monte Carlo variability
 from a change in the theoretical prediction. They are conditional on the
 same known generative model, so agreement supports computational
@@ -1384,18 +1404,19 @@ superiority of one policy for every objective.</p>
 class="header-section-number">11.5</span> Model revision mechanics and
 the limits of integrity diagnostics</h2>
 <figure id="fig:model_revision_map">
-<a class="figure-full-size-link" href="../figures/model_revision_map.png" target="_blank" rel="noopener" aria-label="Open full-size figure, Inquiry roles and research procedures provide complementary descriptions of model work."><img src="../figures/model_revision_map.png" style="width:95.0%"
+<a class="figure-full-size-link" href="../figures/model_revision_map.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 12, Inquiry roles and research procedures provide complementary descriptions of model work."><img src="../figures/model_revision_map.png" style="width:95.0%"
 alt="Four boxes repeat the full inquiry-role names and concrete operations. Below, arrows connect specification, exact execution, external evaluation and justified revision. These are overlapping conceptual responsibilities and a proposed procedural workflow, not a causal neural diagram or a demonstration of autonomous revision." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Inquiry roles and research procedures
-provide complementary descriptions of model work. (a) Q1 infers and
-acts; Q2 contextualizes evidence; Q3 monitors inquiry; Q4 evaluates and
-revises assumptions. Their responsibilities overlap. (b) Specification,
-execution, held-out evaluation and justified criticism form a proposed
-workflow. Arrows indicate procedural relations, not measured neural or
-causal connections. The experiments implement a bounded computational
-evaluation cycle and a supervised fitted-model comparison. Public
-participation, the authority to alter ends and open-ended autonomous
-revision remain outside the implemented mechanism.</figcaption>
+<figcaption>Figure 12: Inquiry roles and research
+procedures provide complementary descriptions of model work. (a) Q1
+infers and acts; Q2 contextualizes evidence; Q3 monitors inquiry; Q4
+evaluates and revises assumptions. Their responsibilities overlap. (b)
+Specification, execution, held-out evaluation and justified criticism
+form a proposed workflow. Arrows indicate procedural relations, not
+measured neural or causal connections. The experiments implement a
+bounded computational evaluation cycle and a supervised fitted-model
+comparison. Public participation, the authority to alter ends and
+open-ended autonomous revision remain outside the implemented
+mechanism.</figcaption>
 </figure>
 <p>An alternative weighted score <span class="math inline">\(\widetilde
 G=w_e(-I)+w_p(-\mathbb E[C])+w_m K(m)\)</span> can be useful as a
@@ -1463,7 +1484,7 @@ estimates and primary paired contrasts</h3>
 <col style="width: 21%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Condition</th>
 <th style="text-align: right;">Accuracy (%)</th>
 <th style="text-align: right;">Brier loss</th>
@@ -1472,49 +1493,49 @@ estimates and primary paired contrasts</h3>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Q1_fixed</td>
 <td style="text-align: right;">76.36</td>
 <td style="text-align: right;">0.1781</td>
 <td style="text-align: right;">0.5519</td>
 <td style="text-align: right;">3.000</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Q2_metadata</td>
 <td style="text-align: right;">84.68</td>
 <td style="text-align: right;">0.1235</td>
 <td style="text-align: right;">0.4051</td>
 <td style="text-align: right;">3.000</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Q3_adaptive</td>
 <td style="text-align: right;">90.34</td>
 <td style="text-align: right;">0.0812</td>
 <td style="text-align: right;">0.2896</td>
 <td style="text-align: right;">3.892</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Q4_learned</td>
 <td style="text-align: right;">84.68</td>
 <td style="text-align: right;">0.1258</td>
 <td style="text-align: right;">0.4114</td>
 <td style="text-align: right;">3.000</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Q2_misleading</td>
 <td style="text-align: right;">54.12</td>
 <td style="text-align: right;">0.3306</td>
 <td style="text-align: right;">1.1861</td>
 <td style="text-align: right;">3.000</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Fixed_four</td>
 <td style="text-align: right;">86.75</td>
 <td style="text-align: right;">0.0924</td>
 <td style="text-align: right;">0.3017</td>
 <td style="text-align: right;">4.000</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Fixed_five</td>
 <td style="text-align: right;">90.74</td>
 <td style="text-align: right;">0.0708</td>
@@ -1525,7 +1546,7 @@ estimates and primary paired contrasts</h3>
 </table></div>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <thead>
-<tr class="header">
+<tr>
 <th>Contrast</th>
 <th style="text-align: right;">Difference (points)</th>
 <th>95% interval</th>
@@ -1536,21 +1557,21 @@ class="math inline">\(p\)</span></th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>H1</td>
 <td style="text-align: right;">8.325</td>
 <td>[7.442, 9.217]</td>
 <td style="text-align: right;">3.439</td>
 <td style="text-align: right;">0.00030</td>
 </tr>
-<tr class="even">
+<tr>
 <td>H2</td>
 <td style="text-align: right;">5.658</td>
 <td>[5.058, 6.267]</td>
 <td style="text-align: right;">3.275</td>
 <td style="text-align: right;">0.00030</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>H3</td>
 <td style="text-align: right;">8.325</td>
 <td>[7.442, 9.217]</td>
@@ -1579,7 +1600,7 @@ the distinction between scores and preferences</h3>
 <col style="width: 21%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Action strategy</th>
 <th style="text-align: right;">Accuracy (%)</th>
 <th style="text-align: right;">Brier loss</th>
@@ -1588,21 +1609,21 @@ the distinction between scores and preferences</h3>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Sampled EFE</td>
 <td style="text-align: right;">71.23</td>
 <td style="text-align: right;">0.1747</td>
 <td style="text-align: right;">0.5270</td>
 <td style="text-align: right;">0.617</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Always inspect</td>
 <td style="text-align: right;">84.90</td>
 <td style="text-align: right;">0.1282</td>
 <td style="text-align: right;">0.4244</td>
 <td style="text-align: right;">1.000</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Always blind</td>
 <td style="text-align: right;">49.97</td>
 <td style="text-align: right;">0.2500</td>

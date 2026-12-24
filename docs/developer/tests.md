@@ -17,7 +17,7 @@ uv run --locked --no-sync --python 3.15.2 python scripts/09_validate_documentati
 
 ## Research validation
 
-The full local run on stock Linux x86-64 CPython 3.15.2 passed 633 tests with 94.25% coverage against the 90% gate. All six standalone stages passed, including the default synthetic runs, MathML manuscript generation, and provenance verification. The sdist and wheel built offline, and the unpacked wheel passed an import and GNN model smoke test.
+The full local run on CPython 3.15.2 passed 626 tests with 94.24% coverage against the 90% gate. All six standalone stages passed, including the default synthetic runs, MathML manuscript generation, and provenance verification. The sdist and wheel built offline, and the unpacked wheel passed an import and GNN model smoke test.
 
 Use the locked development and research extras from the focused setup above, including Linux wheels compatible with CPython 3.15. The local run verified all 26 applicable dependency versions from `uv.lock`, including pandas 3.0.6 and FontTools 4.66.1, and used the GNN v4.1.0 source pin. Run the full suite and standalone pipeline from the repository root with the same `GNN_ROOT`. Choose a fresh output directory for the standalone run.
 

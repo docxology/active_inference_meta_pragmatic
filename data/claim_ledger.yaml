@@ -1,7 +1,7 @@
 # Appendix paired contrasts H1–H3. The claim IDs are fields in the published summary.
 # Scale each source value and round it to the listed decimal places for display.
 # The shared interval confidence is identical for all three contrasts.
-source_sha256: 9637ce8eabc6e48b0c30f85112d2e7012a70c27463add5a93dbedf48a7f1b3c7
+source_sha256: 068171558dddeb55b5297b689c8b9cf275f2f37c4bad95e70fd0f43f16b77bb9
 claims:
   - claim_id: experiment.comparisons.H1.accuracy_difference.mean
     artifact_path: results/summary.json
