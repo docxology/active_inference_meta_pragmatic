@@ -174,6 +174,27 @@ def test_full_pipeline_and_hash_integrity(tmp_path):
         run_pipeline(tmp_path, tmp_path / "bad", config, [7])
 
 
+def test_manifest_covers_scientific_data_and_metadata(tmp_path):
+    project = tmp_path / "project"
+    (project / "src").mkdir(parents=True)
+    (project / "data").mkdir()
+    (project / "src/example.py").write_text("value = 1\n")
+    (project / "data/claim_ledger.yaml").write_text("claims: []\n")
+    (project / "CITATION.cff").write_text("cff-version: 1.2.0\n")
+    (project / ".zenodo.json").write_text('{"title": "Example"}\n')
+    output = tmp_path / "results"
+    output.mkdir()
+
+    manifest = json.loads(write_manifest(project, output, {"n_seeds": 1}).read_text())
+    for relative in (
+        "data/claim_ledger.yaml",
+        "CITATION.cff",
+        ".zenodo.json",
+        "src/example.py",
+    ):
+        assert manifest["source_sha256"][relative] == sha256(project / relative)
+
+
 @pytest.mark.parametrize(
     "extra",
     [

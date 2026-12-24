@@ -43,7 +43,9 @@ class ValidationFramework:
         """Validate that an array represents a valid probability distribution.
 
         Args:
-            distribution: Array to validate (1D for simple distributions, 2D for transition matrices)
+            distribution: Array to validate. A 1D vector must sum to 1. A 2D
+                conditional matrix must be column-stochastic (each column sums to 1),
+                matching the shared A/B probability convention.
             name: Name for error reporting
 
         Returns:
@@ -71,19 +73,19 @@ class ValidationFramework:
                 total = np.sum(distribution)
                 expected_sum = 1.0
             elif distribution.ndim == 2:
-                # 2D transition matrix - each row should sum to 1
-                row_sums = np.sum(distribution, axis=1)
-                if not np.allclose(row_sums, 1.0, atol=self.tolerance):
-                    bad_rows = np.where(
-                        ~np.isclose(row_sums, 1.0, atol=self.tolerance)
+                # 2D conditional matrix - each column should sum to 1
+                column_sums = np.sum(distribution, axis=0)
+                if not np.allclose(column_sums, 1.0, atol=self.tolerance):
+                    bad_columns = np.where(
+                        ~np.isclose(column_sums, 1.0, atol=self.tolerance)
                     )[0]
                     raise ValidationError(
-                        f"{name} rows are not properly normalized: rows {bad_rows} sum to {row_sums[bad_rows]}"  # noqa: E501
+                        f"{name} columns are not properly normalized: columns {bad_columns} sum to {column_sums[bad_columns]}"  # noqa: E501
                     )
                 total = np.sum(distribution)  # Total sum for reporting
                 expected_sum = float(
-                    distribution.shape[0]
-                )  # Should equal number of rows
+                    distribution.shape[1]
+                )  # Should equal number of columns
             else:
                 raise ValidationError(
                     f"{name} has unsupported dimensionality {distribution.ndim}"
@@ -178,18 +180,15 @@ class ValidationFramework:
 
                 # Validate each transition matrix
                 for action in range(B.shape[2]):
-                    transition_matrix = B[:, :, action]
                     self.validate_probability_distribution(
-                        transition_matrix.T, f"B[:, :, {action}] columns"
+                        B[:, :, action], f"B[:, :, {action}]"
                     )
 
             # Validate prior beliefs
             self.validate_probability_distribution(D, "prior beliefs (D)")
 
-            # Validate observation likelihoods (each column should be a distribution)
-            for state in range(n_states):
-                obs_likelihood = A[:, state]
-                self.validate_probability_distribution(obs_likelihood, f"A[:, {state}]")
+            # Validate observation likelihoods (column-stochastic matrix)
+            self.validate_probability_distribution(A, "A")
 
             overall_validation = {
                 "valid": True,

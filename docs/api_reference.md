@@ -39,6 +39,10 @@ Components include `epistemic` (negative information gain), `pragmatic` (negativ
 - `bootstrap_mean_interval(data, confidence=0.95, n_resamples=5000, seed=42)`: percentile interval across the supplied independent units.
 - `analyze_algorithm_performance(results, paired=False, higher_is_better=True)` returns mean-based rankings, pairwise tests, Holm correction, and per-algorithm descriptive statistics with the same `None` convention. Independent one-way ANOVA is omitted for paired data. Paired samples must refer to matched units in the same order.
 
+## Validation
+
+`analysis.validation.ValidationFramework.validate_probability_distribution(value)` validates a 1-D vector by its total sum and a 2-D conditional matrix by column sums, matching the column-stochastic A/B convention. `validate_generative_model(model)` validates shapes, finiteness, column normalization and A/B/C/D compatibility.
+
 ## Research workflow
 
 `analysis.experiments.ExperimentConfig` records seed/trial/training counts, sensor probabilities, confidence threshold and bootstrap count. `run_quadrant_experiment(config)` retains test trials, seed-level metrics, fitted training reliabilities, intervals and primary comparisons. `mathematical_checks()` evaluates exact identities; `reliability_sensitivity()` produces exact curves.

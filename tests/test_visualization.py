@@ -14,6 +14,7 @@ matplotlib.use("Agg")  # Use non-interactive backend for testing
 import matplotlib.pyplot as plt
 import numpy as np
 import pytest
+from utils.exceptions import ValidationError
 from visualization import VisualizationEngine
 
 
@@ -187,6 +188,9 @@ class TestVisualizationEngine:
         # Check that axes contain expected content
         axes = fig.get_axes()
         assert len(axes) > 0
+        labels = "\n".join(item.get_text() for item in axes[0].texts)
+        for value in ("0.80", "0.20", "0.30", "0.90"):
+            assert value in labels
 
         plt.close(fig)
 
@@ -202,7 +206,23 @@ class TestVisualizationEngine:
         fig = engine.create_quadrant_matrix_plot(matrix_data)
 
         assert isinstance(fig, plt.Figure)
+        axes = fig.get_axes()
+        labels = "\n".join(item.get_text() for item in axes[0].texts)
+        assert "1.00" in labels
         plt.close(fig)
+
+    @pytest.mark.parametrize(
+        "matrix",
+        [np.array([[1.0, 0.0]]), np.array([[1.0, np.nan], [0.0, 1.0]])],
+    )
+    def test_create_quadrant_matrix_plot_rejects_invalid_matrix(self, matrix):
+        """Test quadrant matrix plot rejects non-2x2 or nonfinite data."""
+        engine = VisualizationEngine()
+
+        with pytest.raises(ValidationError, match="finite 2x2 array"):
+            engine.create_quadrant_matrix_plot(
+                {"matrix": matrix, "labels": ["A", "B", "C", "D"]}
+            )
 
     def test_create_generative_model_diagram(self):
         """Test generative model diagram creation."""

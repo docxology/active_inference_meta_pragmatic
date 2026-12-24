@@ -9,7 +9,7 @@ Subpackages:
 - framework: Quadrant Framework, Meta-Cognition, Modeler Perspective, Cognitive Security
 - analysis: Data Generation, Statistical Analysis, Validation
 - visualization: Publication-quality plotting and figure generation
-- utils: Logging, exceptions, figure management, markdown integration
+- utils: Logging, exceptions, figure management
 """
 
 __version__ = "1.0.1"

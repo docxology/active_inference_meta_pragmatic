@@ -34,7 +34,7 @@ def write_manifest(project_root: Path, output_dir: Path, config: dict) -> Path:
     except (subprocess.CalledProcessError, FileNotFoundError):
         revision = None
     sources = {}
-    for folder in ("src", "scripts", "docs", "tests"):
+    for folder in ("src", "scripts", "docs", "tests", "data"):
         for path in sorted((project_root / folder).rglob("*")):
             if path.is_file() and path.suffix in (
                 ".py",
@@ -44,7 +44,14 @@ def write_manifest(project_root: Path, output_dir: Path, config: dict) -> Path:
                 ".json",
             ):
                 sources[str(path.relative_to(project_root))] = sha256(path)
-    for filename in ("pyproject.toml", "uv.lock", "README.md", "template.lock.json"):
+    for filename in (
+        "pyproject.toml",
+        "uv.lock",
+        "README.md",
+        "template.lock.json",
+        "CITATION.cff",
+        ".zenodo.json",
+    ):
         path = project_root / filename
         if path.exists():
             sources[filename] = sha256(path)

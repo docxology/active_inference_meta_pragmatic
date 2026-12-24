@@ -1,6 +1,6 @@
 # Utilities
 
-Logging and exceptions are local. `FigureManager` registers and atomically persists figure metadata; corrupt registries are preserved before replacement. `MarkdownIntegration` detects headings and inserts explicit LaTeX figure blocks.
+Logging and exceptions are local. `FigureManager` registers and atomically persists figure metadata; corrupt registries are preserved before replacement. Figure placement is authored explicitly in the numbered Markdown sources.
 
 `manuscript.py` validates numbered sections and renders a standalone MathML HTML document. `provenance.py` hashes scientific sources, configuration, environment versions and outputs. See the repository API reference for supported contracts.
 

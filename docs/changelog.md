@@ -1,5 +1,10 @@
 # Release notes
 
+## Unreleased
+
+- Refresh retained results and provenance against the current tree; include `data/` and citation/release metadata in source digests.
+- Align 2-D `ValidationFramework` validation with the column-stochastic contract, render supplied quadrant matrix values, and remove the superseded `MarkdownIntegration` path.
+
 ## 1.0.1
 
 - Pin the GNN v5.2.0 reference parser for Python 3.12 through 3.14. Python 3.11 uses the original GNN 4.1.0 checkout.
