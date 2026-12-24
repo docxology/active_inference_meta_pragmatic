@@ -225,7 +225,12 @@ class VisualizationEngine:
             )
         elif "matrix" in matrix_data and "labels" in matrix_data:
             # New format from tests - convert to quadrants format
-            matrix = matrix_data["matrix"]
+            try:
+                matrix = np.asarray(matrix_data["matrix"], dtype=float)
+            except (TypeError, ValueError) as exc:
+                raise ValidationError("matrix must be a finite 2x2 array") from exc
+            if matrix.shape != (2, 2) or not np.all(np.isfinite(matrix)):
+                raise ValidationError("matrix must be a finite 2x2 array")
             labels = matrix_data["labels"]
 
             # Create quadrants dict from matrix and labels
@@ -234,21 +239,25 @@ class VisualizationEngine:
                     "id": "Q1",
                     "name": labels[0] if len(labels) > 0 else "Q1",
                     "color": "#1f77b4",
+                    "value": matrix[1, 0],
                 },
                 "bottom_right": {
                     "id": "Q2",
                     "name": labels[1] if len(labels) > 1 else "Q2",
                     "color": "#ff7f0e",
+                    "value": matrix[1, 1],
                 },
                 "top_left": {
                     "id": "Q3",
                     "name": labels[2] if len(labels) > 2 else "Q3",
                     "color": "#2ca02c",
+                    "value": matrix[0, 0],
                 },
                 "top_right": {
                     "id": "Q4",
                     "name": labels[3] if len(labels) > 3 else "Q4",
                     "color": "#d62728",
+                    "value": matrix[0, 1],
                 },
             }
             title = matrix_data.get("title", "Quadrant Matrix")
@@ -259,6 +268,12 @@ class VisualizationEngine:
             raise ValidationError(
                 "matrix_data must contain either 'quadrants' or 'matrix' and 'labels' keys"
             )
+
+        def quadrant_text(quadrant: Dict) -> str:
+            text = f"{quadrant['id']}\n{quadrant['name']}"
+            if "value" in quadrant:
+                text += f"\n{quadrant['value']:.2f}"
+            return text
 
         # Bottom-left (Q1)
         ax.add_patch(
@@ -274,7 +289,7 @@ class VisualizationEngine:
         ax.text(
             0.5,
             0.5,
-            f"{quadrants['bottom_left']['id']}\n{quadrants['bottom_left']['name']}",
+            quadrant_text(quadrants["bottom_left"]),
             ha="center",
             va="center",
             fontsize=16,
@@ -295,7 +310,7 @@ class VisualizationEngine:
         ax.text(
             1.5,
             0.5,
-            f"{quadrants['bottom_right']['id']}\n{quadrants['bottom_right']['name']}",
+            quadrant_text(quadrants["bottom_right"]),
             ha="center",
             va="center",
             fontsize=16,
@@ -311,7 +326,7 @@ class VisualizationEngine:
         ax.text(
             0.5,
             1.5,
-            f"{quadrants['top_left']['id']}\n{quadrants['top_left']['name']}",
+            quadrant_text(quadrants["top_left"]),
             ha="center",
             va="center",
             fontsize=16,
@@ -332,7 +347,7 @@ class VisualizationEngine:
         ax.text(
             1.5,
             1.5,
-            f"{quadrants['top_right']['id']}\n{quadrants['top_right']['name']}",
+            quadrant_text(quadrants["top_right"]),
             ha="center",
             va="center",
             fontsize=16,

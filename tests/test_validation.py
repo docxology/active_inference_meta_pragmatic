@@ -48,10 +48,10 @@ class TestValidationFramework:
         assert result["valid"] is True
 
     def test_validate_probability_distribution_2d_valid(self):
-        """Test validation of valid 2D transition matrix."""
+        """Test validation of valid 2D column-stochastic transition matrix."""
         framework = ValidationFramework()
-        # Each row should sum to 1.0
-        transition_matrix = np.array([[0.9, 0.1], [0.2, 0.8]])
+        # Columns sum to 1.0; rows are intentionally asymmetric.
+        transition_matrix = np.array([[0.9, 0.2], [0.1, 0.8]])
 
         result = framework.validate_probability_distribution(
             transition_matrix, "transition"
@@ -62,10 +62,10 @@ class TestValidationFramework:
         assert result["contains_nans"] is False
 
     def test_validate_probability_distribution_2d_multiple_rows(self):
-        """Test validation of larger 2D transition matrix."""
+        """Test validation of larger 2D column-stochastic transition matrix."""
         framework = ValidationFramework()
         transition_matrix = np.array(
-            [[0.7, 0.2, 0.1], [0.1, 0.8, 0.1], [0.2, 0.3, 0.5]]
+            [[0.7, 0.1, 0.2], [0.2, 0.8, 0.3], [0.1, 0.1, 0.5]]
         )
 
         result = framework.validate_probability_distribution(
@@ -114,17 +114,17 @@ class TestValidationFramework:
 
         assert "contains negative values" in str(exc_info.value)
 
-    def test_validate_probability_distribution_2d_invalid_rows(self):
-        """Test validation fails for 2D matrix with rows not summing to 1."""
+    def test_validate_probability_distribution_2d_invalid_columns(self):
+        """Test validation rejects a row-stochastic-only 2D matrix."""
         framework = ValidationFramework()
-        transition_matrix = np.array([[0.9, 0.2], [0.2, 0.8]])  # Sums to 1.1
+        transition_matrix = np.array([[0.9, 0.1], [0.2, 0.8]])  # Columns differ from 1
 
         with pytest.raises(ValidationError) as exc_info:
             framework.validate_probability_distribution(
                 transition_matrix, "invalid_transition"
             )
 
-        assert "rows are not properly normalized" in str(exc_info.value)
+        assert "columns are not properly normalized" in str(exc_info.value)
 
     def test_validate_probability_distribution_unsupported_dimension(self):
         """Test validation fails for unsupported dimensionality."""
@@ -147,12 +147,12 @@ class TestValidationFramework:
         assert result["valid"] is True
 
     def test_validate_generative_model_valid(self):
-        """Test validation of valid generative model."""
+        """Test validation of valid generative model with column-stochastic A/B."""
         framework = ValidationFramework()
         # B matrix shape should be (n_states, n_states, n_actions) = (2, 2, 1)
-        B = np.array([[[0.9, 0.1], [0.1, 0.9]]]).transpose(1, 2, 0)
+        B = np.array([[[0.9, 0.2], [0.1, 0.8]]]).transpose(1, 2, 0)
         model = {
-            "A": np.array([[0.8, 0.2], [0.2, 0.8]]),
+            "A": np.array([[0.9, 0.2], [0.1, 0.8]]),
             "B": B,
             "C": np.array([1.0, -1.0]),
             "D": np.array([0.5, 0.5]),
