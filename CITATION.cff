@@ -23,7 +23,9 @@ preferred-citation:
     affiliation: Active Inference Institute; FractiAI
     orcid: https://orcid.org/0000-0001-6232-9096
   year: 2026
+  version: "1.0.0"
+  date-released: "2026-10-15"
   doi: 10.5281/zenodo.23397453
   url: https://zenodo.org/records/23397453
-  notes: Version 1.0.0 preprint and reproducibility archive; no peer review is claimed.
+  notes: Version 1.0.0 preprint and reproducibility archive (2026-10-15); no peer review is claimed. The current software release is 1.0.1; this preferred citation identifies the archived preprint.
 date-released: '2026-12-26'
