@@ -91,6 +91,6 @@ The paper, *Active Inference as a Meta-Pragmatic Framework: Executable Models, E
 
 ## Citation and license
 
-Cite Daniel Ari Friedman, *Active Inference as a Meta-Pragmatic Framework: Executable Models, Evidence, and the Discipline of Revision*, version 1.0.0, DOI [10.5281/zenodo.23397453](https://doi.org/10.5281/zenodo.23397453). [CITATION.cff](CITATION.cff) supplies machine-readable author, affiliation, ORCID and release metadata. This is a preprint; public availability and DOI registration do not imply peer review. Funding and competing-interest declarations remain unspecified.
+Cite Daniel Ari Friedman, *Active Inference as a Meta-Pragmatic Framework: Executable Models, Evidence, and the Discipline of Revision*. The current software release is version 1.0.1. The archived version 1.0.0 preprint and reproducibility archive is available at DOI [10.5281/zenodo.23397453](https://doi.org/10.5281/zenodo.23397453) ([Zenodo record](https://zenodo.org/records/23397453)); cite the 1.0.0 preprint for the research archive or version 1.0.1 for the current software. [CITATION.cff](CITATION.cff) supplies machine-readable author, affiliation, ORCID and release metadata: its top-level metadata describes software version 1.0.1, and `preferred-citation` identifies the archived 1.0.0 preprint with its DOI and date. This is a preprint; public availability and DOI registration do not imply peer review. Funding and competing-interest declarations remain unspecified.
 
 Software license: [Apache-2.0](LICENSE).

@@ -36,6 +36,9 @@ These guides describe the implemented repository and its retained synthetic evid
 | [Agent workflow](agent_instructions.md) | Safe maintenance and completion checks |
 | [Pragmatic Active Inference](pragmatic-active-inference.md) | Background and reading notes |
 | [Changelog](changelog.md) | Release history |
+| [Repository standard](repository-standard.md) | Public-repository standard this repository follows |
+| [Documentation index](documentation-index.md) | Complete documentation index |
+| [Verification](verification.md) | Verification commands and evidence |
 | [Maintenance](maintenance.md) | Open technical work |
 | [Developer guides](developer/README.md) | Source, scripts, utilities and tests |
 | [Manuscript](manuscript/README.md) | Authored sections, assets and references |
