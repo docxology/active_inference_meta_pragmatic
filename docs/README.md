@@ -7,6 +7,7 @@ These guides describe the implemented repository and its retained synthetic evid
 | [Quickstart](quickstart.md) | Install, reproduce, validate and render |
 | [Architecture](architecture.md) | Package boundaries and workflow |
 | [API reference](api_reference.md) | Public numerical and framework interfaces |
+| [API directory](api/README.md) | Public package surfaces, script entry points and API index |
 | [Theory and interpretation](theoretical_primer.md) | Mathematical conventions and limits |
 | [Methods](methods.md) | Synthetic task, controls, randomness and resources |
 | [Executable GNN models](gnn_models.md) | Upstream import, supported profile and model provenance |
@@ -36,6 +37,9 @@ These guides describe the implemented repository and its retained synthetic evid
 | [Agent workflow](agent_instructions.md) | Safe maintenance and completion checks |
 | [Pragmatic Active Inference](pragmatic-active-inference.md) | Background and reading notes |
 | [Changelog](changelog.md) | Release history |
+| [Repository standard](repository-standard.md) | Public-repository standard this repository follows |
+| [Documentation index](documentation-index.md) | Complete documentation index |
+| [Verification](verification.md) | Verification commands and evidence |
 | [Maintenance](maintenance.md) | Open technical work |
 | [Developer guides](developer/README.md) | Source, scripts, utilities and tests |
 | [Manuscript](manuscript/README.md) | Authored sections, assets and references |
