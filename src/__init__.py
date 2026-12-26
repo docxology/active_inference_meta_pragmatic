@@ -12,7 +12,8 @@ Subpackages:
 - utils: Logging, exceptions, figure management
 """
 
-__version__ = "1.0.1"
+from core import __version__
+
 __author__ = "Daniel Ari Friedman"
 __description__ = "Active Inference as a Meta-Pragmatic Framework"
 
