@@ -1,60 +1,53 @@
-# Paper Metadata Configuration
-# This file contains all configurable metadata for the Active Inference manuscript
-# Edit this file to customize your paper's metadata
-
 paper:
-  title: "Active Inference as a Meta-Pragmatic Framework"
-  subtitle: "Executable Models, Evidence, and the Discipline of Revision"
-  version: "1.0.1"
+  title: Active Inference as a Meta-Pragmatic Framework
+  subtitle: Executable Models, Evidence, and the Discipline of Revision
+  version: 1.0.1
   cover:
-    image: "assets/scientific_graphical_abstract.png"
-    alt: "Four defined inquiry roles: Q1 infer and act, Q2 contextualize evidence, Q3 monitor inquiry, and Q4 evaluate and revise. Each card explains its operation; Q means quadrant and the roles overlap rather than forming stages. GNN means Generalized Notation Notation. Lower panels show sensor accuracy with marginal seed intervals and exact action probabilities from expected free energy. The two demonstrations are synthetic; model revision remains subject to researcher evaluation."
-  date: "" # Auto-generated if empty (uses current date)
-
-# Author information
+    image: assets/scientific_graphical_abstract.png
+    alt: 'Four defined inquiry roles: Q1 infer and act, Q2 contextualize evidence,
+      Q3 monitor inquiry, and Q4 evaluate and revise. Each card explains its operation;
+      Q means quadrant and the roles overlap rather than forming stages. GNN means
+      Generalized Notation Notation. Lower panels show sensor accuracy with marginal
+      seed intervals and exact action probabilities from expected free energy. The
+      two demonstrations are synthetic; model revision remains subject to researcher
+      evaluation.'
+  date: ''
 authors:
-  - name: "Daniel Ari Friedman"
-    orcid: "0000-0001-6232-9096"
-    email: "" # Not supplied
-    affiliations:
-      - "Active Inference Institute"
-      - "FractiAI"
-    orcid_status: "Verified against the public ORCID registry"
-    corresponding: true
-
-# Publication information (optional)
+- name: Daniel Ari Friedman
+  orcid: 0000-0001-6232-9096
+  email: ''
+  affiliations:
+  - Active Inference Institute
+  - FractiAI
+  orcid_status: Verified against the public ORCID registry
+  corresponding: true
 publication:
-  journal: "" # For future publication
-  volume: "" # For future publication
-  pages: "" # For future publication
-  year: "2026"
-  repository_url: "https://github.com/docxology/active_inference_meta_pragmatic"
-  repository_label: "Source repository"
-
-# Keywords for metadata
+  journal: ''
+  volume: ''
+  pages: ''
+  year: '2026'
+  repository_url: https://github.com/docxology/active_inference_meta_pragmatic
+  repository_label: Source repository
+  github_repository: docxology/active_inference_meta_pragmatic
 keywords:
-  - "active inference"
-  - "free energy principle"
-  - "meta-cognition"
-  - "meta-pragmatic"
-  - "meta-epistemic"
-  - "cognitive science"
-  - "cognitive security"
-  - "generative models"
-  - "expected free energy"
-  - "predictive processing"
-  - "AI safety"
-  - "value alignment"
-  - "framework specification"
-
-# Additional metadata
+- active inference
+- free energy principle
+- meta-cognition
+- meta-pragmatic
+- meta-epistemic
+- cognitive science
+- cognitive security
+- generative models
+- expected free energy
+- predictive processing
+- AI safety
+- value alignment
+- framework specification
 metadata:
-  abstract: "" # Can reference abstract section or leave empty
-  acknowledgments: "" # Funding info, etc. (can reference acknowledgments section)
-  license: "Apache-2.0"
-  language: "en"
-
-# Publication rendering uses docxology/template via script 08.
+  abstract: ''
+  acknowledgments: ''
+  license: Apache-2.0
+  language: en
 render:
   formats:
     pdf: true
@@ -64,14 +57,25 @@ render:
     epub: false
   html:
     asset_mode: cdn
-
-# Let sections flow rather than leaving isolated continuation pages.
 rendering:
   section_breaks: false
   cover_height_fraction: 0.58
-
-# Testing Configuration
 testing:
-  max_test_failures: 0 # General maximum (default: 0 = strict, no failures allowed)
-  max_infra_test_failures: 0 # Infrastructure test suite maximum (default: 0)
-  max_project_test_failures: 0 # Project test suite maximum (default: 0)
+  max_test_failures: 0
+  max_infra_test_failures: 0
+  max_project_test_failures: 0
+files:
+- 01_abstract.md
+- 02_introduction.md
+- 03_related_work.md
+- 04_background.md
+- 05_methodology.md
+- 06_quadrant_model.md
+- 07_security_implications.md
+- 08_discussion.md
+- 09_conclusion.md
+- 10_acknowledgments.md
+- 11_appendix.md
+- 98_symbols_glossary.md
+- 99_references.md
+- preamble.md
