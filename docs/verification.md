@@ -11,7 +11,7 @@ python -m pytest -q
 | Tests | `python -m pytest -q` |
 | Manuscript sources | files listed in `docs/manuscript/config.yaml` exist, are non-empty, and contain no unresolved placeholders |
 | Documentation | `docs/` pages and local links resolve |
-| Versioning | version `1.0.1` is consistent across metadata files |
+| Versioning | `tests/test_release_metadata.py` compares the planned version across metadata, the lock and the package, and verifies the archive identifiers |
 
 ## Expected results
 

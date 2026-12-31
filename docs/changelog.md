@@ -2,10 +2,14 @@
 
 ## Unreleased
 
+The planned software version is **2026.12.31**. The [version guide](guides/versioning-and-releases.md) distinguishes historical research artifacts from new development.
+
+### Earlier work on main
+
 - Refresh retained results and provenance against the current tree; include `data/` and citation/release metadata in source digests.
 - Align 2-D `ValidationFramework` validation with the column-stochastic contract, render supplied quadrant matrix values, and remove the superseded `MarkdownIntegration` path.
 
-## 1.0.1
+## 1.0.1 — 2026-12-26
 
 - Pin the GNN v5.2.0 reference parser for Python 3.12 through 3.14. Python 3.11 uses the original GNN 4.1.0 checkout.
 - Reproduce the retained synthetic study and Template editions with the updated Python 3.12 checkout profile.

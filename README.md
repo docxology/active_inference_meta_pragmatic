@@ -6,7 +6,9 @@ A working research implementation of categorical active inference and a data/met
 
 ## Reproduce the research
 
-Software version **1.0.1** updates the upstream GNN checkout used for reproduction. The [v1.0.0 GitHub release](https://github.com/docxology/active_inference_meta_pragmatic/releases/tag/v1.0.0) and [Zenodo preprint](https://zenodo.org/records/23397453) document the original research archive, DOI **10.5281/zenodo.23397453**. See [release notes](docs/changelog.md) and [publication information](docs/release_v1.0.0.md).
+Development targets **2026.12.31** (unreleased). Software **1.0.1** updated the upstream GNN checkout. The [1.0.0 release](https://github.com/docxology/active_inference_meta_pragmatic/releases/tag/v1.0.0) and [Zenodo preprint](https://zenodo.org/records/23397453) document the original research archive, DOI **10.5281/zenodo.23397453**. See the [release notes](docs/changelog.md) and [publication information](docs/release_v1.0.0.md).
+
+The tracked `results/` directory preserves a [pre-CalVer snapshot](docs/guides/versioning-and-releases.md#historical-records). Its manifests describe that run. Use a disposable copy for the commands below because they write fresh results and figures to the same paths.
 
 Python 3.12 is the recorded environment. Python 3.12 through 3.14 use GNN v5.2.0, and Python 3.11 uses the original GNN 4.1.0 checkout. Set `GNN_ROOT` to the real Generalized_Notation_Notation checkout at the revision selected by `src/core/gnn_models/upstream.lock.json`. The adapter also recognizes a neighboring Institute checkout.
 
@@ -91,6 +93,6 @@ The paper, *Active Inference as a Meta-Pragmatic Framework: Executable Models, E
 
 ## Citation and license
 
-Cite Daniel Ari Friedman, *Active Inference as a Meta-Pragmatic Framework: Executable Models, Evidence, and the Discipline of Revision*. The current software release is version 1.0.1. The archived version 1.0.0 preprint and reproducibility archive is available at DOI [10.5281/zenodo.23397453](https://doi.org/10.5281/zenodo.23397453) ([Zenodo record](https://zenodo.org/records/23397453)); cite the 1.0.0 preprint for the research archive or version 1.0.1 for the current software. [CITATION.cff](CITATION.cff) supplies machine-readable author, affiliation, ORCID and release metadata: its top-level metadata describes software version 1.0.1, and `preferred-citation` identifies the archived 1.0.0 preprint with its DOI and date. This is a preprint; public availability and DOI registration do not imply peer review. Funding and competing-interest declarations remain unspecified.
+Cite Daniel Ari Friedman, *Active Inference as a Meta-Pragmatic Framework: Executable Models, Evidence, and the Discipline of Revision*. The current software release is version 1.0.1 (2026-12-26). Cite the archived version 1.0.0 preprint and reproducibility archive (2026-10-15) using DOI [10.5281/zenodo.23397453](https://doi.org/10.5281/zenodo.23397453) ([Zenodo record](https://zenodo.org/records/23397453)). The top level of [CITATION.cff](CITATION.cff) describes development version 2026.12.31. Its `preferred-citation` identifies the preprint. Public availability and DOI registration do not imply peer review. Funding and competing-interest declarations remain unspecified.
 
 Software license: [Apache-2.0](LICENSE).
