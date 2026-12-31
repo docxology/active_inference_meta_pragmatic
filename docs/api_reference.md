@@ -37,7 +37,7 @@ Components include `epistemic` (negative information gain), `pragmatic` (negativ
 - `perform_t_test(group1, group2, test_type="independent")`: Welch or paired test. Returns pooled-SD absolute and signed Cohen d, approximate Hedges g, and paired d_z separately. Undefined tests/effects are declared, not reported as a zero effect.
 - `holm_adjust(p_values)`: family-wise correction.
 - `bootstrap_mean_interval(data, confidence=0.95, n_resamples=5000, seed=42)`: percentile interval across the supplied independent units.
-- `analyze_algorithm_performance(results, paired=False, higher_is_better=True)` returns mean-based rankings, pairwise tests, Holm correction, and per-algorithm descriptive statistics with the same `None` convention. Independent one-way ANOVA is omitted for paired data. Paired samples must refer to matched units in the same order.
+- `analyze_algorithm_performance(results, paired=False, higher_is_better=True)` returns mean-based rankings, pairwise tests, Holm correction, and per-algorithm descriptive statistics with the same `None` convention. For independent groups with zero within-group variance across every group, the ANOVA F statistic and p-value are both `None`. Paired data omit independent ANOVA. Paired samples must refer to matched units in the same order. Holm correction retains the full set of planned pairs. An undefined test counts as 1 only during adjustment and reports `p_value=None`, `p_value_holm=None` and `significant_holm=False`.
 
 ## Validation
 

@@ -256,6 +256,35 @@ def test_manuscript_rejects_unresolved_or_duplicate(extra, tmp_path):
         validate_manuscript(directory)
 
 
+def test_standalone_identity_uses_configured_paper_and_authors(tmp_path):
+    directory = make_manuscript(tmp_path)
+    (directory / "config.yaml").write_text(
+        "paper:\n  title: Evidence & uncertainty\n"
+        "authors:\n- name: Ada Example\n- name: 'B <C>'\n"
+        "supplement:\n  title: \"A different title\"\n"
+    )
+    page = render_manuscript(directory, tmp_path / "render/index.html").read_text()
+    assert "<title>Evidence &amp; uncertainty</title>" in page
+    assert "<h1>Evidence &amp; uncertainty</h1><p>Ada Example · B &lt;C&gt;</p>" in page
+
+
+@pytest.mark.parametrize(
+    "content",
+    [
+        "paper: [",
+        "paper: []",
+        "paper: {title: ''}",
+        "title: Example\nauthors: Writer",
+        "paper: {title: Example}\nauthors: [{name: null}]",
+    ],
+)
+def test_standalone_identity_rejects_invalid_metadata(content, tmp_path):
+    directory = make_manuscript(tmp_path)
+    (directory / "config.yaml").write_text(content)
+    with pytest.raises(ValidationError):
+        render_manuscript(directory, tmp_path / "render/index.html")
+
+
 def test_math_and_figure_rendering(tmp_path):
     directory = make_manuscript(tmp_path)
     image = tmp_path / "image.png"

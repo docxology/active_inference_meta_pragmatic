@@ -1,4 +1,50 @@
 {
+  "fig:quadrant_orientation": {
+    "filename": "quadrant_orientation.png",
+    "caption": "Four questions in a meta-pragmatic practice of active inference.",
+    "label": "fig:quadrant_orientation",
+    "section": "abstract",
+    "generated_by": "scripts/07_analysis_pipeline.py",
+    "parameters": null,
+    "alt_text": "A conceptual two-by-two map labels all four roles in full: Q1 infer and act, Q2 contextualize evidence, Q3 monitor inquiry, and Q4 evaluate and revise. Task versus source evidence forms the columns; inference versus regulation forms the rows. Each role has a question, concrete operation and failure case. The responsibilities overlap."
+  },
+  "fig:executed_models": {
+    "filename": "executed_models.png",
+    "caption": "The two retained synthetic models and their evaluation boundary.",
+    "label": "fig:executed_models",
+    "section": "background",
+    "generated_by": "scripts/07_analysis_pipeline.py",
+    "parameters": {
+      "parameters": {
+        "action_model_sha256": "f2ac5fa5feed26db5dc93b09a75c55609da9b24e73ee78a149c71859469bdbd3",
+        "sensor_model_sha256": [
+          "5b8930c9014ce398ce8252c43a36117f06ecf740f4fbfae30d369b56b7bb8762",
+          "16c432f29506a2d0f490054d2ffa43dfbc101bbd782c06a703bb6a659b811db9",
+          "e8c1acd0b2792855f8452a25c521d2f5786bf1187ed116cb1e092f36f04e959c",
+          "66f712d625fc7ade66fb51475902836f93a33ff7c13f09631ea91ce9d01a9108",
+          "66f712d625fc7ade66fb51475902836f93a33ff7c13f09631ea91ce9d01a9108"
+        ]
+      }
+    },
+    "alt_text": "A binary context feeds five potential sensor reports; percentage labels give the probability of reporting the true context. Brackets distinguish shared initial evidence from optional additional observations. A separate panel shows the four imported action states and mode-changing transitions that preserve context. Likelihoods, dynamics, preferences, prior beliefs and external scoring are explicitly distinguished."
+  },
+  "fig:canonical_model_atlas": {
+    "filename": "canonical_model_atlas.png",
+    "caption": "Imported GNN likelihoods and dynamics, with explicit preference and prior vectors.",
+    "label": "fig:canonical_model_atlas",
+    "section": "appendix",
+    "generated_by": "scripts/07_analysis_pipeline.py",
+    "parameters": {
+      "parameters": {
+        "specification_sha256": [
+          "6bbe525adf78e33c0aa31470b3492503a9d3e3b14e92d12b871b030f9bab2d22",
+          "38b87b0b1895f7cb88dcad7d7bbcbf421cbed93408c1aeeb6b37df63efb99f07",
+          "31538a155dcd5dcd1d40b28d0a7bae4c91458c49eec29922fd17e479ac8b5125"
+        ]
+      }
+    },
+    "alt_text": "Three imported GNN models display likelihood A and two action-specific B slices, with cell boundaries and every probability printed. Columns in A are hidden states; B maps before-action columns to after-action rows. White marks zero support and dark blue probability one. Preference logits and prior probabilities are printed below. The single binary transition slice is repeated."
+  },
   "fig:quadrant_experiment": {
     "filename": "quadrant_experiment.png",
     "caption": "Held-out accuracy, calibration losses and sensing cost in a synthetic binary task. Dots show independent seeds; bars show 95% percentile-bootstrap intervals for seed means. Q3 uses extra observations; Q4 uses separate labeled training. Misleading metadata is a prespecified adverse control.",
@@ -79,51 +125,5 @@
     "generated_by": "scripts/07_analysis_pipeline.py",
     "parameters": null,
     "alt_text": "Three exact score panels vary actual reliability while the agent assumes 0.85; arrows indicate favorable score directions and a vertical reference marks the matched world. Distinct line styles identify policies. A fourth panel uses different symbols and line styles for exact calibration at three world reliabilities. The model remains fixed throughout."
-  },
-  "fig:quadrant_orientation": {
-    "filename": "quadrant_orientation.png",
-    "caption": "Four questions in a meta-pragmatic practice of active inference.",
-    "label": "fig:quadrant_orientation",
-    "section": "abstract",
-    "generated_by": "scripts/07_analysis_pipeline.py",
-    "parameters": null,
-    "alt_text": "A conceptual two-by-two map labels all four roles in full: Q1 infer and act, Q2 contextualize evidence, Q3 monitor inquiry, and Q4 evaluate and revise. Task versus source evidence forms the columns; inference versus regulation forms the rows. Each role has a question, concrete operation and failure case. The responsibilities overlap."
-  },
-  "fig:executed_models": {
-    "filename": "executed_models.png",
-    "caption": "The two retained synthetic models and their evaluation boundary.",
-    "label": "fig:executed_models",
-    "section": "background",
-    "generated_by": "scripts/07_analysis_pipeline.py",
-    "parameters": {
-      "parameters": {
-        "action_model_sha256": "f2ac5fa5feed26db5dc93b09a75c55609da9b24e73ee78a149c71859469bdbd3",
-        "sensor_model_sha256": [
-          "5b8930c9014ce398ce8252c43a36117f06ecf740f4fbfae30d369b56b7bb8762",
-          "16c432f29506a2d0f490054d2ffa43dfbc101bbd782c06a703bb6a659b811db9",
-          "e8c1acd0b2792855f8452a25c521d2f5786bf1187ed116cb1e092f36f04e959c",
-          "66f712d625fc7ade66fb51475902836f93a33ff7c13f09631ea91ce9d01a9108",
-          "66f712d625fc7ade66fb51475902836f93a33ff7c13f09631ea91ce9d01a9108"
-        ]
-      }
-    },
-    "alt_text": "A binary context feeds five potential sensor reports; percentage labels give the probability of reporting the true context. Brackets distinguish shared initial evidence from optional additional observations. A separate panel shows the four imported action states and mode-changing transitions that preserve context. Likelihoods, dynamics, preferences, prior beliefs and external scoring are explicitly distinguished."
-  },
-  "fig:canonical_model_atlas": {
-    "filename": "canonical_model_atlas.png",
-    "caption": "Imported GNN likelihoods and dynamics, with explicit preference and prior vectors.",
-    "label": "fig:canonical_model_atlas",
-    "section": "appendix",
-    "generated_by": "scripts/07_analysis_pipeline.py",
-    "parameters": {
-      "parameters": {
-        "specification_sha256": [
-          "6bbe525adf78e33c0aa31470b3492503a9d3e3b14e92d12b871b030f9bab2d22",
-          "38b87b0b1895f7cb88dcad7d7bbcbf421cbed93408c1aeeb6b37df63efb99f07",
-          "31538a155dcd5dcd1d40b28d0a7bae4c91458c49eec29922fd17e479ac8b5125"
-        ]
-      }
-    },
-    "alt_text": "Three imported GNN models display likelihood A and two action-specific B slices, with cell boundaries and every probability printed. Columns in A are hidden states; B maps before-action columns to after-action rows. White marks zero support and dark blue probability one. Preference logits and prior probabilities are printed below. The single binary transition slice is repeated."
   }
 }
