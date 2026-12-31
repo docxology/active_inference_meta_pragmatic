@@ -7,6 +7,8 @@ import os
 import re
 from pathlib import Path
 
+import yaml
+
 from utils.exceptions import ValidationError
 
 
@@ -62,6 +64,32 @@ def validate_manuscript(directory: Path) -> dict:
         "bibliography_entries": len(keys),
         "figures": len(re.findall(r"\\includegraphics", text)),
     }
+
+
+def _publication_identity(directory: Path) -> tuple[str, list[str]]:
+    """Read the configured paper and byline without depending on YAML quoting."""
+    path = directory / "config.yaml"
+    if not path.exists():
+        return "Working manuscript", []
+    try:
+        config = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except yaml.YAMLError as exc:
+        raise ValidationError("Invalid manuscript YAML") from exc
+    if not isinstance(config, dict) or not isinstance(config.get("paper", {}), dict):
+        raise ValidationError("Manuscript configuration and paper must be mappings")
+    title = config.get("paper", {}).get("title", config.get("title"))
+    if not isinstance(title, str) or not title.strip():
+        raise ValidationError("Manuscript title must be nonempty text")
+    authors = config.get("authors", [])
+    if not isinstance(authors, list):
+        raise ValidationError("Manuscript authors must be a list")
+    names = []
+    for author in authors:
+        name = author.get("name") if isinstance(author, dict) else None
+        if not isinstance(name, str) or not name.strip():
+            raise ValidationError("Each manuscript author needs a name")
+        names.append(name.strip())
+    return title.strip(), names
 
 
 def render_manuscript(directory: Path, destination: Path) -> Path:
@@ -180,14 +208,8 @@ def render_manuscript(directory: Path, destination: Path) -> Path:
         + "\n".join(bibliography)
         + "</ol>"
     )
-    configuration = (
-        (directory / "config.yaml").read_text()
-        if (directory / "config.yaml").exists()
-        else ""
-    )
-    names = re.findall(r'^\s*- name:\s*"([^"]+)"', configuration, re.M)
-    titles = re.findall(r'^\s*title:\s*"([^"]+)"', configuration, re.M)
-    title = html.escape(titles[0] if titles else "Active Inference as a Meta-Pragmatic and Meta-Epistemic Method")
+    paper_title, names = _publication_identity(directory)
+    title = html.escape(paper_title)
     author_line = " · ".join(html.escape(name) for name in names)
     body = (
         "<header><h1>" + title + "</h1><p>"

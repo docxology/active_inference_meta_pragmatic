@@ -814,129 +814,97 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="6" id="sec:quadrant_model"><span
-class="header-section-number">6</span> Four Complementary Roles in
-Meta-Pragmatic Inquiry</h1>
-<h2 data-number="6.1"
-id="the-two-conceptual-axes-and-four-operational-responsibilities"><span
-class="header-section-number">6.1</span> The two conceptual axes and
-four operational responsibilities</h2>
-<p>The horizontal axis distinguishes observations from information about
-their production, reliability, or provenance. The vertical axis
-distinguishes performing inference from monitoring, evaluating, or
-revising inference. A datum can be metadata relative to one task and
-ordinary data relative to another; classification must therefore specify
-the object-level task and monitored process.</p>
-<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
-<thead>
-<tr>
-<th></th>
-<th>Data</th>
-<th>Metadata</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Object-level cognition</td>
-<td>Q1: infer states and evaluate actions</td>
-<td>Q2: condition inference on source reliability or context</td>
-</tr>
-<tr>
-<td>Meta-cognitive regulation</td>
-<td>Q3: monitor uncertainty and alter processing or acquisition</td>
-<td>Q4: evaluate or revise the reliability model, strategy, or
-representation</td>
-</tr>
-</tbody>
-</table></div>
-<p>The axes are analytically distinguishable, but we do not assert
-statistical independence or universal neural separability. One
-implementation can contain operations assigned to several quadrants.
-Neither a timestamp nor a confidence value alone makes a system
-meta-cognitive; there must be a specified monitoring/control relation.
-The OODA comparison in Section <a href="manuscript__03_related_work~189501415cd5582ff7ad01e772a1f0b907e7a0a93d940c049e225c919d0de708.html#sec:ooda">3.8</a> makes the
-same distinction: these responsibilities cut across a perception–action
-loop rather than naming four successive stages.</p>
-<p>The early map in Figure <a href="manuscript__01_abstract~5a3369614213c397a380f17cd4804fc2cba6b4c2c1cb59d36f444f623f45cbec.html#fig:quadrant_orientation">1</a>
-provides the shared orientation for these roles. A complementary
-revision-cycle diagram appears in Supplement <a
-href="manuscript__11_appendix~5fe6e7a32e21b02017bcbdbb93198560b8da7d153dcc238855c07c33cfd170fd.html#sec:revision_mechanics">11.5</a>, Figure <a
-href="manuscript__11_appendix~5fe6e7a32e21b02017bcbdbb93198560b8da7d153dcc238855c07c33cfd170fd.html#fig:model_revision_map">12</a>.</p>
-<h2 data-number="6.2"
-id="q1-infer-hidden-states-and-evaluate-actions-within-a-model"><span
-class="header-section-number">6.2</span> Q1: infer hidden states and
-evaluate actions within a model</h2>
-<p>Q1 includes Equation <a href="manuscript__11_appendix~5fe6e7a32e21b02017bcbdbb93198560b8da7d153dcc238855c07c33cfd170fd.html#eq:bayes">(1)</a> and policy
-evaluation in Equation <a href="manuscript__11_appendix~5fe6e7a32e21b02017bcbdbb93198560b8da7d153dcc238855c07c33cfd170fd.html#eq:efe">(3)</a> under a fixed model.
-The experimental Q1 baseline uses the same inference rule as the other
-conditions, with a homogeneous reliability assumption. Its weakness is
-model misspecification, rather than the absence of any Bayesian
-operation. Correctly specified Q1 inference can match a metadata-aware
-strategy when metadata carries no additional information.</p>
-<h2 data-number="6.3"
-id="q2-contextualize-evidence-through-source-reliability"><span
-class="header-section-number">6.3</span> Q2: contextualize evidence
-through source reliability</h2>
-<p>Q2 uses metadata <span class="math inline">\(m\)</span> by
-conditioning the likelihood, <span class="math inline">\(p(o\mid
-s,m)\)</span>. In the sensor example, <span
-class="math inline">\(m\)</span> identifies sensor-specific reliability.
-This changes the evidence supplied to the same Bayesian update. The gain
-is conditional on the metadata being informative and trustworthy. If
-metadata is irrelevant, unavailable, or false, it may yield no gain or
-cause harm.</p>
-<p>Alternative weighted decision objectives require their own derivation
-and justification; the supplementary discussion distinguishes such
-heuristics from normalized EFE.</p>
-<h2 data-number="6.4"
-id="q3-monitor-uncertainty-and-regulate-evidence-acquisition"><span
-class="header-section-number">6.4</span> Q3: monitor uncertainty and
-regulate evidence acquisition</h2>
-<p>Q3 observes a property of the inference process and changes what the
-system does next. Here, maximum posterior probability determines whether
-another observation is acquired. The monitoring rule is bounded by an
-explicit sensing budget. The mechanism improves accuracy when new
-observations are sufficiently informative, but incurs cost and can fail
-under miscalibrated beliefs.</p>
-<p>Posterior entropy and maximum posterior probability describe belief
-concentration. Calibration requires comparison with realized outcomes.
-The package’s composite confidence and attention examples are
-illustrative control rules; their weights are not fitted psychological
-parameters or calibrated probabilities of correctness.</p>
-<h2 data-number="6.5"
-id="q4-evaluate-model-assumptions-and-justify-their-revision"><span
-class="header-section-number">6.5</span> Q4: evaluate model assumptions
-and justify their revision</h2>
-<p>Q4 evaluates the reliability model and changes its parameters. The
-implemented mechanism estimates likelihood reliabilities on a separate
-labeled training set and freezes them before test. This is model-level
-adaptation under external supervision. It is not unrestricted
-self-modification, a learned ontology, or evidence that an agent can
-independently choose appropriate goals.</p>
-<p>A general framework-revision objective may combine predictive fit,
-resource cost, and constraints on permissible changes. The choice of
-those terms requires justification; lowering an in-sample objective is
-not enough. Held-out evaluation and bounded update rules distinguish
-improved fit from overfitting or drift. Revising preferences also
-requires an external criterion for whether the revision is
-desirable.</p>
-<h2 data-number="6.6"
-id="overlapping-roles-comparative-predictions-and-falsifiability"><span
-class="header-section-number">6.6</span> Overlapping roles, comparative
-predictions, and falsifiability</h2>
-<p>The framework suggests testable contrasts: informative versus
-uninformative metadata, matched versus mismatched models, fixed versus
-adaptive sensing under comparable cost, and training-based revision
-versus held-out controls. A useful taxonomy should help define these
-contrasts without predetermining their outcomes. Evidence against a
-particular mechanism should remain possible. The current study gives one
-tractable example; broader tasks, correlated sensors, nonstationarity,
-and representation learning are future tests.</p>
+<h1 data-number="5" id="sec:methodology"><span
+class="header-section-number">5</span> Testing Model Commitments Through
+Controlled Synthetic Studies</h1>
+<p>The framework becomes scientifically useful when its roles identify
+interventions with observable consequences. The studies therefore
+compare concrete mechanisms rather than treating the quadrant names as
+algorithms. Their design is synthetic, fixed in code and not
+preregistered. No participant data or deployment outcomes are analyzed.
+Complete task parameters, randomization, statistical procedures and
+retained-file definitions are in Supplement <a
+href="manuscript__11_appendix~ef5f09a4969d70241a288bc98ae6dbc74ad3710b7e070dc3426ed83966261c48.html#sec:protocol">11.3</a>.</p>
+<h2 data-number="5.1"
+id="source-reliability-evidence-acquisition-and-supervised-learning"><span
+class="header-section-number">5.1</span> Source reliability, evidence
+acquisition, and supervised learning</h2>
+<p>The sensor study compares a fixed reliability assumption with
+source-specific metadata, confidence-triggered acquisition and
+reliability learned from separate labeled training. Every strategy
+shares the same held-out contexts and potential sensor observations
+within each seed. A misleading-metadata control tests whether contextual
+information can make inference worse. Fixed sensing budgets distinguish
+the effects of additional evidence from those of a stopping rule.</p>
+<p>Figure <a href="#fig:quadrant_experiment">3</a> shows why a single
+ranking would obscure the argument. Reliable metadata improves a
+misspecified baseline in this environment; further evidence can improve
+predictions while consuming more observations. Fitting reliability is an
+externally supervised intervention and carries a training cost. Falsely
+reported metadata can undermine a mathematically valid update. These are
+consequences of explicit model choices, not evidence that higher-order
+processing is intrinsically superior.</p>
+<figure id="fig:quadrant_experiment">
+<a class="figure-full-size-link" href="../figures/quadrant_experiment.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 3, Predictive performance and observation use under seven explicit sensor strategies."><img src="../figures/quadrant_experiment.png" style="width:95.0%"
+alt="Four panels show percentage accuracy, Brier loss, logarithmic loss and observations under seven sensor strategies. Distinct symbols and colors identify conditions. Small symbols are independent seed means; large symbols and capped bars show averages and marginal seed-bootstrap intervals. A key expands the Q codes into roles and implemented mechanisms. Observation use excludes separate fitting data." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 3: Predictive performance and
+observation use under seven explicit sensor strategies. Small symbols
+show 30 independent seed means; large symbols and capped dark bars show
+means and marginal 95 percent seed-bootstrap intervals. (a) Higher
+accuracy is better; (b,c) lower Brier and logarithmic loss is better;
+(d) acquired observations expose resource differences. Q1–Q4 refer to
+the implemented fixed-model, true-metadata, adaptive-sensing and
+fitted-model conditions, respectively; they do not test the full
+philosophical roles. Misled uses false metadata; F4/F5 use four/five
+reports. Counts exclude separate training. Paired contrasts, rather than
+overlap of these marginal intervals, address strategy
+differences.</figcaption>
+</figure>
+<h2 data-number="5.2"
+id="action-selection-under-explicit-preferences-and-model-assumptions"><span
+class="header-section-number">5.2</span> Action selection under explicit
+preferences and model assumptions</h2>
+<p>The separate action task samples the policy probabilities actually
+returned by EFE evaluation. Always-inspect and always-blind baselines
+share the generated contexts and potential informative outcomes.
+Preferences can make an uninformative action attractive; a policy can
+therefore sacrifice classification accuracy without violating its
+declared objective. The mechanism is inspected as an example of how
+information and value enter action, rather than as a universal
+prescription for sensing.</p>
+<p>An exact comparison then fixes the agent’s assumptions while varying
+the world’s actual reliability. Each side has a separately imported GNN
+specification. Forecasts are evaluated using world probabilities, so a
+confident but mistaken likelihood becomes visible without attributing
+Monte Carlo noise to the discrepancy. This separation is essential to
+model criticism: the model’s own expectations cannot be its only
+tribunal.</p>
+<h2 data-number="5.3"
+id="experimental-units-uncertainty-and-the-scope-of-the-evidence"><span
+class="header-section-number">5.3</span> Experimental units,
+uncertainty, and the scope of the evidence</h2>
+<p>Independent generated seeds are the unit of uncertainty. Paired seed
+estimates, proper scoring losses, observation counts and prespecified
+adverse controls provide complementary views of each mechanism. Training
+data remain separate from held-out evaluation. Bootstrap intervals are
+marginal; the primary sign-flip tests retain their stated
+exchangeability assumption and three-comparison Holm family <span
+class="citation" data-cites="efron1993bootstrap holm1979sequential">(<a
+href="index.html#ref-efron1993bootstrap" role="doc-biblioref">Efron and Tibshirani
+1993</a>; <a href="index.html#ref-holm1979sequential" role="doc-biblioref">Holm
+1979</a>)</span>. Exploratory sensitivity analyses introduce no new
+confirmatory rejection claims.</p>
+<p>The exact reliability grid is finite enumeration, not a collection of
+empirical replications. Its curves receive neither sampling intervals
+nor p-values. Probabilistic scores assess forecast quality, while
+calibration examines agreement between forecasts and outcomes <span
+class="citation"
+data-cites="gneiting2007scoring dawid1982calibrated">(<a
+href="index.html#ref-gneiting2007scoring" role="doc-biblioref">Gneiting and
+Raftery 2007</a>; <a href="index.html#ref-dawid1982calibrated"
+role="doc-biblioref">Dawid 1982</a>)</span>. Computational checks,
+synthetic behavior and philosophical interpretation support different
+conclusions; none substitutes for the others.</p>
 </main>
 </body>
 </html>

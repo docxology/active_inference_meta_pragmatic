@@ -6,6 +6,15 @@ All notable changes to `active_inference_meta_pragmatic` are documented here. Th
 
 ## [Unreleased]
 
+### Fixed
+
+- Keep rankings and Holm-adjusted comparisons available when a pairwise
+  t-test has zero variance (#37). Exact constants no longer produce spurious
+  significance from floating-point roundoff. ANOVA reports missing values
+  when all groups are constant.
+- Read the standalone HTML title and byline from YAML so the preview keeps
+  the manuscript identity with either quoted or unquoted values.
+
 ## [1.0.1] - 2026-12-26
 
 ### Added

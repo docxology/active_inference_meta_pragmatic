@@ -48,6 +48,11 @@ class AlgorithmPerformanceAnalysis(TypedDict):
     sample_sizes: dict[str, int]
 
 
+def _constant(sample: NDArray) -> bool:
+    """Detect exact ties before floating-point means can introduce roundoff."""
+    return bool(np.all(sample == sample[0]))
+
+
 def _finite_moment(estimate: Callable[[NDArray], float], data: NDArray) -> float | None:
     """Return a moment only if the estimator produces a usable value."""
     try:
@@ -108,14 +113,13 @@ class StatisticalAnalyzer:
                     f"Need at least 2 data points for statistical calculations, got {data.size}"
                 )
 
-            # Use ddof=1 for sample statistics, but only if we have enough data
-            ddof = 1 if data.size > 1 else 0
+            constant = _constant(data)
 
             stats_dict: DescriptiveStatistics = {
                 "count": int(data.size),
-                "mean": float(np.mean(data)),
-                "std": float(np.std(data, ddof=ddof)),  # Sample standard deviation
-                "var": float(np.var(data, ddof=ddof)),  # Sample variance
+                "mean": float(data[0] if constant else np.mean(data)),
+                "std": 0.0 if constant else float(np.std(data, ddof=1)),
+                "var": 0.0 if constant else float(np.var(data, ddof=1)),
                 "median": float(np.median(data)),
                 "min": float(np.min(data)),
                 "max": float(np.max(data)),
@@ -127,7 +131,7 @@ class StatisticalAnalyzer:
                 "kurtosis": None,
             }
 
-            if data.size >= 3 and np.any(data != data[0]):
+            if data.size >= 3 and not constant:
                 stats_dict["skewness"] = _finite_moment(stats.skew, data)
                 stats_dict["kurtosis"] = _finite_moment(stats.kurtosis, data)
 
@@ -278,7 +282,7 @@ class StatisticalAnalyzer:
             logger.error(f"Error calculating confidence interval: {e}")
             raise ValidationError(f"Confidence interval calculation failed: {e}") from e
 
-    def anova_test(self, *groups: NDArray) -> Dict[str, Union[float, bool, str]]:
+    def anova_test(self, *groups: NDArray) -> dict[str, object]:
         """Perform one-way ANOVA test.
 
         Args:
@@ -294,24 +298,33 @@ class StatisticalAnalyzer:
             # Convert to list and validate
             group_data = [self._sample(g, "ANOVA group") for g in groups]
 
-            # Perform ANOVA
-            f_stat, p_value = stats.f_oneway(*group_data)
+            # A zero residual variance cannot support an F test.
+            f_stat, p_value = (
+                (float("nan"), float("nan"))
+                if all(_constant(group) for group in group_data)
+                else stats.f_oneway(*group_data)
+            )
+            test_defined = bool(np.isfinite(f_stat) and np.isfinite(p_value))
+            significant = test_defined and bool(p_value < self.alpha)
 
             anova_result = {
                 "test": "One-way ANOVA",
-                "f_statistic": float(f_stat),
-                "p_value": float(p_value),
-                "significant": bool(p_value < self.alpha),
+                "test_defined": test_defined,
+                "f_statistic": float(f_stat) if test_defined else None,
+                "p_value": float(p_value) if test_defined else None,
+                "significant": significant,
                 "n_groups": len(groups),
                 "group_sizes": [len(g) for g in group_data],
                 "total_sample_size": sum(len(g) for g in group_data),
-                "interpretation": self._interpret_anova(p_value),
-                "post_hoc_needed": bool(p_value < self.alpha),
+                "interpretation": (
+                    self._interpret_anova(p_value)
+                    if test_defined
+                    else "Undefined ANOVA (no finite F test)"
+                ),
+                "post_hoc_needed": significant,
             }
 
-            logger.debug(
-                f"ANOVA test: F={f_stat:.3f}, p={p_value:.3f}, significant={p_value < self.alpha}"
-            )
+            logger.debug("ANOVA result: %s", anova_result)
             return anova_result
 
         except Exception as e:
@@ -329,7 +342,7 @@ class StatisticalAnalyzer:
 
     def perform_t_test(
         self, group1: NDArray, group2: NDArray, test_type: str = "independent"
-    ) -> Dict[str, Union[float, bool, str]]:
+    ) -> Dict[str, Union[float, bool, str, None]]:
         """Perform t-test between two groups.
 
         Args:
@@ -358,31 +371,45 @@ class StatisticalAnalyzer:
                     f"Group 2 must have at least 2 observations, got {len(g2)}"
                 )
 
+            fixed1, fixed2 = _constant(g1), _constant(g2)
+            mean1 = g1[0] if fixed1 else np.mean(g1)
+            mean2 = g2[0] if fixed2 else np.mean(g2)
+            var1 = 0.0 if fixed1 else np.var(g1, ddof=1)
+            var2 = 0.0 if fixed2 else np.var(g2, ddof=1)
+            paired_std = None
             if test_type == "paired":
                 if len(g1) != len(g2):
                     raise ValidationError(
                         f"Paired t-test requires equal sample sizes, got {len(g1)} vs {len(g2)}"
                     )
+                differences = g1 - g2
+                paired_std = (
+                    0.0 if _constant(differences) else float(np.std(differences, ddof=1))
+                )
                 t_stat, p_value = (
                     stats.ttest_rel(g1, g2)
-                    if np.std(g1 - g2, ddof=1) > 0
+                    if paired_std > 0
                     else (float("nan"), float("nan"))
                 )
                 test_name = "Paired t-test"
             else:  # test_type == "independent"
                 t_stat, p_value = (
-                    stats.ttest_ind(g1, g2, equal_var=False)
-                    if np.var(g1) + np.var(g2) > 0
+                    stats.ttest_ind_from_stats(
+                        mean1,
+                        np.sqrt(var1),
+                        len(g1),
+                        mean2,
+                        np.sqrt(var2),
+                        len(g2),
+                        equal_var=False,
+                    )
+                    if var1 + var2 > 0
                     else (float("nan"), float("nan"))
                 )  # Welch's t-test
                 test_name = "Independent t-test (Welch)"
 
             # Calculate effect size (Cohen's d) with safe variance calculation
-            mean_diff = np.mean(g1) - np.mean(g2)
-
-            # Use ddof=1 for sample variance, but handle edge cases
-            var1 = np.var(g1, ddof=1) if len(g1) > 1 else 0
-            var2 = np.var(g2, ddof=1) if len(g2) > 1 else 0
+            mean_diff = mean1 - mean2
 
             # Calculate pooled standard deviation safely
             pooled_var = ((len(g1) - 1) * var1 + (len(g2) - 1) * var2) / (
@@ -393,9 +420,6 @@ class StatisticalAnalyzer:
             cohens_d = abs(mean_diff) / pooled_std if pooled_std > 0 else float("nan")
             signed_d = mean_diff / pooled_std if pooled_std > 0 else None
             df_effect = len(g1) + len(g2) - 2
-            paired_std = (
-                float(np.std(g1 - g2, ddof=1)) if test_type == "paired" else None
-            )
             paired_d_z = (
                 float(mean_diff / paired_std)
                 if paired_std is not None and paired_std > 0
@@ -545,9 +569,8 @@ class StatisticalAnalyzer:
             # Perform statistical comparison if multiple algorithms
             comparison = {}
             if len(algorithm_results) > 1:
-                # ANOVA to test if algorithms differ
-                anova_result = self.anova_test(*performance_data)
-                comparison["anova"] = anova_result
+                if not paired:
+                    comparison["anova"] = self.anova_test(*performance_data)
 
                 # Pairwise t-tests
                 pairwise_tests = {}
@@ -562,18 +585,21 @@ class StatisticalAnalyzer:
                         )
                         pairwise_tests[f"{name1}_vs_{name2}"] = t_test
 
-                adjusted = self.holm_adjust(
-                    [v["p_value"] for v in pairwise_tests.values()]
-                )
+                # Keep every planned comparison in the Holm family. A value of
+                # 1 reserves an undefined test's place without reporting a p-value.
+                p_values = [
+                    test["p_value"] if test["test_defined"] else 1.0
+                    for test in pairwise_tests.values()
+                ]
+                adjusted = self.holm_adjust(np.asarray(p_values))
                 for result, adjusted_p in zip(pairwise_tests.values(), adjusted):
-                    result["p_value_holm"] = adjusted_p
-                    result["significant_holm"] = adjusted_p < self.alpha
+                    reported_p = adjusted_p if result["test_defined"] else None
+                    result["p_value_holm"] = reported_p
+                    result["significant_holm"] = (
+                        reported_p is not None and reported_p < self.alpha
+                    )
                 comparison["pairwise_t_tests"] = pairwise_tests
                 comparison["multiplicity_correction"] = "Holm (all pairwise tests)"
-                if paired:
-                    comparison.pop(
-                        "anova", None
-                    )  # Independent-groups ANOVA does not fit matched runs.
 
             analysis: AlgorithmPerformanceAnalysis = {
                 "algorithm_statistics": algorithm_stats,
@@ -622,7 +648,7 @@ def calculate_confidence_interval(
     return analyzer.calculate_confidence_interval(data, confidence)
 
 
-def anova_test(*groups: NDArray) -> Dict[str, Union[float, bool, str]]:
+def anova_test(*groups: NDArray) -> dict[str, object]:
     """Convenience function for ANOVA testing."""
     analyzer = StatisticalAnalyzer()
     return analyzer.anova_test(*groups)

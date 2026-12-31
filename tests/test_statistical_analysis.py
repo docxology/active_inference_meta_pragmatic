@@ -4,6 +4,8 @@ Comprehensive tests for the StatisticalAnalyzer class and statistical functions,
 ensuring correct statistical computations and error handling.
 """
 
+import json
+
 import numpy as np
 import pytest
 from analysis.statistical_analysis import StatisticalAnalyzer
@@ -290,6 +292,63 @@ class TestStatisticalAnalyzer:
         # Check individual stats for each algorithm
         for alg_name in results.keys():
             assert alg_name in analysis["algorithm_statistics"]
+
+    @pytest.mark.parametrize("paired", [False, True])
+    @pytest.mark.parametrize("other", [0.1, 0.2])
+    def test_exact_constant_scores(self, paired, other):
+        """Roundoff in decimal means must not turn constants into evidence."""
+        result = StatisticalAnalyzer().analyze_algorithm_performance(
+            {"a": [0.1] * 3, "b": [other] * 3}, paired=paired
+        )
+        json.dumps(result, allow_nan=False)
+        assert result["algorithm_statistics"]["a"]["var"] == 0
+        assert result["algorithm_statistics"]["a"]["std"] == 0
+        comparison = result["comparison"]
+        pair = comparison["pairwise_t_tests"]["a_vs_b"]
+        for field in ("t_statistic", "p_value", "p_value_holm", "cohens_d", "paired_d_z"):
+            assert pair[field] is None
+        assert pair["test_defined"] is pair["significant"] is False
+        assert pair["significant_holm"] is False
+        if paired:
+            assert "anova" not in comparison
+        else:
+            anova = comparison["anova"]
+            assert anova["f_statistic"] is anova["p_value"] is None
+            assert anova["significant"] is anova["post_hoc_needed"] is False
+
+    def test_analyze_algorithm_performance_mixed_variance(self):
+        """A constant pair still counts toward the three planned comparisons."""
+        analysis = StatisticalAnalyzer().analyze_algorithm_performance(
+            {"zero": [0] * 5, "sample": [1, 2, 3, 4, 5], "one": [1] * 5}
+        )
+
+        assert analysis["ranking"] == ["sample", "one", "zero"]
+        assert analysis["algorithm_statistics"]["one"]["mean"] == 1
+        pairs = analysis["comparison"]["pairwise_t_tests"]
+        undefined = pairs["zero_vs_one"]
+        assert undefined["test_defined"] is False
+        assert undefined["p_value"] is None
+        assert undefined["p_value_holm"] is None
+        assert undefined["significant_holm"] is False
+
+        smaller, larger = pairs["zero_vs_sample"], pairs["sample_vs_one"]
+        assert smaller["p_value_holm"] == pytest.approx(3 * smaller["p_value"])
+        assert larger["p_value_holm"] == pytest.approx(2 * larger["p_value"])
+        assert smaller["significant_holm"] is True
+        assert larger["significant_holm"] is False
+
+    def test_analyze_algorithm_performance_constant_paired_differences(self):
+        """Matched scores can vary even when every contrast is undefined."""
+        analysis = StatisticalAnalyzer().analyze_algorithm_performance(
+            {"before": [1, 2, 3], "after": [2, 3, 4]}, paired=True
+        )
+
+        assert analysis["best_performing"] == "after"
+        assert "anova" not in analysis["comparison"]
+        result = analysis["comparison"]["pairwise_t_tests"]["before_vs_after"]
+        assert result["test_defined"] is False
+        assert result["p_value_holm"] is None
+        assert result["significant_holm"] is False
 
     def test_analyze_algorithm_performance_single_algorithm(self):
         """Test algorithm performance analysis with single algorithm."""

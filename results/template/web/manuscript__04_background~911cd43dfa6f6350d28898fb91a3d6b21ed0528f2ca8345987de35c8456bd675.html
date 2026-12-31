@@ -814,95 +814,81 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="2" id="sec:introduction"><span
-class="header-section-number">2</span> The Representational Commitments
-That Make Inference Possible</h1>
-<p>An agent can infer correctly under an inappropriate observation model
-or select the minimum-cost policy under inappropriate preferences. In
-either case, improving the inference algorithm alone may leave the error
-intact. This distinction motivates examining how a model is specified,
-evaluated, and revised.</p>
-<p>We use <em>meta-epistemic</em> for choices about the representation
-and acquisition of evidence, and <em>meta-pragmatic</em> for choices
-about preferences and the evaluation of action. These are interpretive
-terms for modeling activities. They do not imply that ordinary parameter
-estimation is impossible or that an agent’s initial ontology is
-irrevocable. Observation and transition models can be learned; the
-selection of representations, update rules, and constraints remains a
-modeling decision.</p>
-<p>Figure <a href="manuscript__01_abstract~5a3369614213c397a380f17cd4804fc2cba6b4c2c1cb59d36f444f623f45cbec.html#fig:quadrant_orientation">1</a> gives the four roles
-a shared visual reference before their formal development. Our
-contribution is a taxonomy connecting these activities to inspectable
-computational mechanisms. We distinguish data from information about its
-source or reliability, and direct inference from evaluation of
-inference. The resulting quadrants organize examples and failure cases.
-Their usefulness depends on operational definitions and comparative
-tests; the taxonomy itself does not guarantee improved performance. A
-model is therefore both a device for inference and an object of
-criticism: its answers can be internally consistent while its
-assumptions remain inadequate.</p>
-<p>The paper contributes (1) explicit definitions of the four quadrants,
-(2) executable Generalized Notation Notation (GNN) specifications
-imported through the upstream reference parser, (3) an exact categorical
-runtime with independent mathematical checks, (4) paired synthetic
-comparisons that retain evidence and account for sensing resources, and
-(5) a philosophical account of model criticism and responsible revision.
-Active inference is not the only framework in which these questions
-arise. Reinforcement learning, Bayesian decision theory, active
-learning, and meta-learning also permit learned models, structured
-objectives, and information-seeking behavior.</p>
-<h2 data-number="2.1"
-id="computational-methodological-and-public-responsibility"><span
-class="header-section-number">2.1</span> Computational, methodological,
-and public responsibility</h2>
-<p>We call active inference a <em>meta-pragmatic framework</em> when its
-explicit models support inquiry into the consequences of modeling and
-acting: which distinctions are represented, which evidence is acquired,
-which outcomes are preferred, and what would justify revising those
-commitments. The framework consists of a declared model, an executable
-decision procedure, an external evaluation reference, and an accountable
-revision process. Only the first two are supplied by an inference
-calculation. Meta-pragmatic practice connects all four; it is not an
-additional hidden optimization objective that automatically establishes
-the authority of its own preferences.</p>
-<p>This interpretation follows a practical-consequence tradition while
-preserving differences between philosophical explanation and
-computational evidence. Peirce connects inquiry to unsettled belief and
-conceptual meaning to conceivable practical effects <span
-class="citation" data-cites="peirce1877fixation peirce1878clear">(<a
-href="index.html#ref-peirce1877fixation" role="doc-biblioref">Peirce 1877</a>, <a
-href="index.html#ref-peirce1878clear" role="doc-biblioref">1878</a>)</span>. We
-operationalize that orientation through interventions on model
-components and their evaluated consequences. Our synthetic experiments
-test those interventions in declared worlds; they do not demonstrate
-that the philosophical interpretation is uniquely correct.</p>
-<p>At the <strong>computational level</strong>, a declared model
-determines what counts as evidence and which policies receive favorable
-scores. At the <strong>methodological level</strong>, a researcher
-chooses comparisons, scoring rules, budgets, and circumstances under
-which a model will be revised. At the <strong>normative level</strong>,
-someone must justify which outcomes matter and whose interests constrain
-revision. A successful calculation at one level does not discharge
-obligations at the others. Calling a process meta-epistemic or
-meta-pragmatic is useful only when its referent and evaluation criterion
-are stated.</p>
-<p>The executable specification is the bridge between the first two
-levels. GNN exposes likelihoods, transitions, preference logits, priors,
-dimensions, and dependency declarations before execution. It makes a
-model inspectable and portable within a supported profile; it does not
-establish that the model is true or its preferences legitimate. The
-present implementation imports real upstream code rather than treating a
-diagram or a notation label as an executed model.</p>
-<p>Section <a href="manuscript__03_related_work~189501415cd5582ff7ad01e772a1f0b907e7a0a93d940c049e225c919d0de708.html#sec:related_work">3</a> places the interpretation
-in its research context. Section <a href="manuscript__04_background~6b1ae84ddc0548547912bd46891f11759143686e196821f112c3a224872af16a.html#sec:background">4</a> makes
-the executed models visible. Sections <a href="manuscript__05_methodology~16d3043e84cd45a3c5a2ebca77711a63b4673b467d34b630d668b7aaf2ad66de.html#sec:methodology">5</a>
-and <a href="manuscript__06_quadrant_model~eaa26938909e0cc26d05ceef770ce5825525784fc14037c5a71ba75cf6e36197.html#sec:quadrant_model">6</a> give the experimental design and
-operational taxonomy. Sections <a href="manuscript__07_security_implications~2011eeeba24c6ddfac5107ef347548dc4d724c6b1066851ee04814a802c7b8b9.html#sec:security">7</a>, <a
-href="manuscript__08_discussion~851991eb94cf941841620db631671b9e52bf5c0c71a26ff85e51fb727ba3caad.html#sec:discussion">8</a>, and <a href="manuscript__09_conclusion~3d97e6f1ddad3b8612bc3169dbbcd5074783bbd5a81b3ac12c75a00e080b6b47.html#sec:conclusions">9</a>
-delimit the implications. The technical supplement retains derivations,
-full protocols, sensitivity analyses and reproducibility details;
-Supplement <a href="manuscript__98_symbols_glossary~05f2ed594b5f451083974fe7a736f34e07270c76a216b1a74f43e49c2c280ff7.html#sec:symbols">12</a> gathers the notation. Retained
-artifacts provide the audit trail.</p>
+<h1 data-number="4" id="sec:background"><span
+class="header-section-number">4</span> Executable Generative Models of
+Evidence, Decisions, and Action</h1>
+<p>A generative model expresses how hidden conditions could produce
+observations and how actions could change what happens next. Active
+inference uses that model both to interpret evidence and to evaluate
+possible action. The crucial distinction is between a world that
+generates an observation and an agent’s assumptions about that world. An
+agent can execute its assumptions precisely while misunderstanding the
+reliability of what it observes.</p>
+<h2 data-number="4.1"
+id="two-experimental-models-and-their-distinct-explanatory-questions"><span
+class="header-section-number">4.1</span> Two experimental models and
+their distinct explanatory questions</h2>
+<p>Figure <a href="#fig:executed_models">2</a> separates the two
+experimental settings. The sensor study asks how beliefs change when the
+reliability of an observation is ignored, correctly supplied, learned or
+falsely reported. Its hidden context remains fixed during a trial.
+Several sensors offer conditionally independent views of that context;
+acquiring another view consumes an explicit resource. A
+confidence-triggered acquisition rule is a monitoring mechanism, not an
+EFE policy.</p>
+<p>The action study asks a different question: when does an agent choose
+an informative observation? Its hidden state combines context with
+observation mode. Actions preserve context while choosing between a
+blind mode, which returns a null observation, and an informative mode,
+which provides a noisy indication of context. Expected free energy
+evaluates the consequences of these actions under declared preferences
+as well as their information value. Neither the preference specification
+nor a successful calculation establishes which ends should be
+adopted.</p>
+<figure id="fig:executed_models">
+<a class="figure-full-size-link" href="../figures/executed_models.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 2, Two executable models and the evidence each can supply."><img src="../figures/executed_models.png" style="width:95.0%"
+alt="A binary context feeds five potential sensor reports; percentage labels give the probability of reporting the true context. Brackets distinguish shared initial evidence from optional additional observations. A separate panel shows the four imported action states and mode-changing transitions that preserve context. Likelihoods, dynamics, preferences, prior beliefs and external scoring are explicitly distinguished." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 2: Two executable models and the
+evidence each can supply. (a) A shared binary context generates five
+potential sensor reports; percentages give each sensor’s probability of
+reporting the true context. All strategies begin with sensors 1–3.
+Additional observations follow a fixed budget or a confidence rule;
+fitted reliability uses separate labeled training. (b) The imported GNN
+action model preserves context while choosing blind or informative
+observation mode. Arrows show nonself transitions, with self transitions
+implicit. Likelihood A, transitions B, preference logits C and initial
+beliefs D define the agent; external context labels assess forecasts
+rather than supplying the agent’s confidence.</figcaption>
+</figure>
+<h2 data-number="4.2"
+id="executable-declarations-make-modeling-commitments-inspectable"><span
+class="header-section-number">4.2</span> Executable declarations make
+modeling commitments inspectable</h2>
+<p>The models declare observation likelihoods, action-dependent
+transitions, preferences and initial beliefs in real GNN specifications.
+The upstream reference parser supplies the tensors consumed by the local
+categorical runtime. This connects a readable declaration to the
+calculation actually performed; it does not certify the declaration’s
+truth. The supplementary tensor atlas, Figure <a
+href="manuscript__11_appendix~ef5f09a4969d70241a288bc98ae6dbc74ad3710b7e070dc3426ed83966261c48.html#fig:canonical_model_atlas">7</a>, also shows the packaged
+stay/switch control model used for numerical checks. It is distinct from
+the two retained experimental tasks.</p>
+<p>Bayesian updating revises beliefs conditional on a model. Expected
+free energy evaluates prospective information and preferred outcomes
+within that model <span class="citation"
+data-cites="dacosta2020active friston2015epistemic">(<a
+href="index.html#ref-dacosta2020active" role="doc-biblioref">Da Costa et al.
+2020</a>; <a href="index.html#ref-friston2015epistemic"
+role="doc-biblioref">Friston et al. 2015</a>)</span>. Criticism asks
+whether the model deserves continued use <span class="citation"
+data-cites="gelman2013philosophy">(<a href="index.html#ref-gelman2013philosophy"
+role="doc-biblioref">Gelman and Shalizi 2013</a>)</span>. Keeping these
+activities distinct prevents an exact posterior from becoming a
+certificate of adequate representation. The equations, probability
+conventions, numerical contracts and implementation boundaries are
+collected in Supplement <a href="manuscript__11_appendix~ef5f09a4969d70241a288bc98ae6dbc74ad3710b7e070dc3426ed83966261c48.html#sec:formal_contracts">11.2</a>; the
+complete notation guide is in Supplement <a
+href="manuscript__98_symbols_glossary~294cd27f7c1295688448c68a8e224ecfd0a093642e2045d3ea87e3c64d150cbf.html#sec:symbols">12</a>.</p>
 </main>
 </body>
 </html>

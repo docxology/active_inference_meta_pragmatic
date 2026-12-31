@@ -814,97 +814,118 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="5" id="sec:methodology"><span
-class="header-section-number">5</span> Testing Model Commitments Through
-Controlled Synthetic Studies</h1>
-<p>The framework becomes scientifically useful when its roles identify
-interventions with observable consequences. The studies therefore
-compare concrete mechanisms rather than treating the quadrant names as
-algorithms. Their design is synthetic, fixed in code and not
-preregistered. No participant data or deployment outcomes are analyzed.
-Complete task parameters, randomization, statistical procedures and
-retained-file definitions are in Supplement <a
-href="manuscript__11_appendix~5fe6e7a32e21b02017bcbdbb93198560b8da7d153dcc238855c07c33cfd170fd.html#sec:protocol">11.3</a>.</p>
-<h2 data-number="5.1"
-id="source-reliability-evidence-acquisition-and-supervised-learning"><span
-class="header-section-number">5.1</span> Source reliability, evidence
-acquisition, and supervised learning</h2>
-<p>The sensor study compares a fixed reliability assumption with
-source-specific metadata, confidence-triggered acquisition and
-reliability learned from separate labeled training. Every strategy
-shares the same held-out contexts and potential sensor observations
-within each seed. A misleading-metadata control tests whether contextual
-information can make inference worse. Fixed sensing budgets distinguish
-the effects of additional evidence from those of a stopping rule.</p>
-<p>Figure <a href="#fig:quadrant_experiment">3</a> shows why a single
-ranking would obscure the argument. Reliable metadata improves a
-misspecified baseline in this environment; further evidence can improve
-predictions while consuming more observations. Fitting reliability is an
-externally supervised intervention and carries a training cost. Falsely
-reported metadata can undermine a mathematically valid update. These are
-consequences of explicit model choices, not evidence that higher-order
-processing is intrinsically superior.</p>
-<figure id="fig:quadrant_experiment">
-<a class="figure-full-size-link" href="../figures/quadrant_experiment.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 3, Predictive performance and observation use under seven explicit sensor strategies."><img src="../figures/quadrant_experiment.png" style="width:95.0%"
-alt="Four panels show percentage accuracy, Brier loss, logarithmic loss and observations under seven sensor strategies. Distinct symbols and colors identify conditions. Small symbols are independent seed means; large symbols and capped bars show averages and marginal seed-bootstrap intervals. A key expands the Q codes into roles and implemented mechanisms. Observation use excludes separate fitting data." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 3: Predictive performance and
-observation use under seven explicit sensor strategies. Small symbols
-show 30 independent seed means; large symbols and capped dark bars show
-means and marginal 95 percent seed-bootstrap intervals. (a) Higher
-accuracy is better; (b,c) lower Brier and logarithmic loss is better;
-(d) acquired observations expose resource differences. Q1–Q4 refer to
-the implemented fixed-model, true-metadata, adaptive-sensing and
-fitted-model conditions, respectively; they do not test the full
-philosophical roles. Misled uses false metadata; F4/F5 use four/five
-reports. Counts exclude separate training. Paired contrasts, rather than
-overlap of these marginal intervals, address strategy
-differences.</figcaption>
-</figure>
-<h2 data-number="5.2"
-id="action-selection-under-explicit-preferences-and-model-assumptions"><span
-class="header-section-number">5.2</span> Action selection under explicit
-preferences and model assumptions</h2>
-<p>The separate action task samples the policy probabilities actually
-returned by EFE evaluation. Always-inspect and always-blind baselines
-share the generated contexts and potential informative outcomes.
-Preferences can make an uninformative action attractive; a policy can
-therefore sacrifice classification accuracy without violating its
-declared objective. The mechanism is inspected as an example of how
-information and value enter action, rather than as a universal
-prescription for sensing.</p>
-<p>An exact comparison then fixes the agent’s assumptions while varying
-the world’s actual reliability. Each side has a separately imported GNN
-specification. Forecasts are evaluated using world probabilities, so a
-confident but mistaken likelihood becomes visible without attributing
-Monte Carlo noise to the discrepancy. This separation is essential to
-model criticism: the model’s own expectations cannot be its only
-tribunal.</p>
-<h2 data-number="5.3"
-id="experimental-units-uncertainty-and-the-scope-of-the-evidence"><span
-class="header-section-number">5.3</span> Experimental units,
-uncertainty, and the scope of the evidence</h2>
-<p>Independent generated seeds are the unit of uncertainty. Paired seed
-estimates, proper scoring losses, observation counts and prespecified
-adverse controls provide complementary views of each mechanism. Training
-data remain separate from held-out evaluation. Bootstrap intervals are
-marginal; the primary sign-flip tests retain their stated
-exchangeability assumption and three-comparison Holm family <span
-class="citation" data-cites="efron1993bootstrap holm1979sequential">(<a
-href="index.html#ref-efron1993bootstrap" role="doc-biblioref">Efron and Tibshirani
-1993</a>; <a href="index.html#ref-holm1979sequential" role="doc-biblioref">Holm
-1979</a>)</span>. Exploratory sensitivity analyses introduce no new
-confirmatory rejection claims.</p>
-<p>The exact reliability grid is finite enumeration, not a collection of
-empirical replications. Its curves receive neither sampling intervals
-nor p-values. Probabilistic scores assess forecast quality, while
-calibration examines agreement between forecasts and outcomes <span
-class="citation"
-data-cites="gneiting2007scoring dawid1982calibrated">(<a
-href="index.html#ref-gneiting2007scoring" role="doc-biblioref">Gneiting and
-Raftery 2007</a>; <a href="index.html#ref-dawid1982calibrated"
-role="doc-biblioref">Dawid 1982</a>)</span>. Computational checks,
-synthetic behavior and philosophical interpretation support different
-conclusions; none substitutes for the others.</p>
+<h1 data-number="7" id="sec:security"><span
+class="header-section-number">7</span> Evidence Integrity, Source Trust,
+and Model Vulnerability</h1>
+<h2 data-number="7.1"
+id="a-scoped-threat-model-for-evidence-and-model-commitments"><span
+class="header-section-number">7.1</span> A scoped threat model for
+evidence and model commitments</h2>
+<p>We consider an attacker able to change observations, reported
+reliability, monitoring rules, or selected model parameters in a
+categorical artificial agent. The assets are the fidelity of state
+estimates, the integrity of preferences, and the validity of model
+revisions. We assume the evaluation state and held-out scoring code
+remain trusted. This is a conceptual and synthetic threat model; it does
+not establish attack prevalence, impact in deployed systems, or human
+cognitive vulnerability.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Intervention</th>
+<th>Example</th>
+<th>Evidence or limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Observations (Q1)</td>
+<td>Alter a sensor outcome</td>
+<td>Can be studied as a controlled observation perturbation</td>
+</tr>
+<tr>
+<td>Metadata (Q2)</td>
+<td>Overstate reliability of a weak sensor</td>
+<td>Measured adverse control in the binary task</td>
+</tr>
+<tr>
+<td>Monitoring (Q3)</td>
+<td>Alter a confidence threshold or sensing budget</td>
+<td>Requires a separate monitoring-rule intervention</td>
+</tr>
+<tr>
+<td>Model revision (Q4)</td>
+<td>Poison training labels or permit preference drift</td>
+<td>Requires a trusted update reference and held-out evaluation</td>
+</tr>
+</tbody>
+</table></div>
+<p>These locations need not be exclusive. Altering a likelihood matrix
+may affect both direct inference and metadata-conditioned inference.
+There is no measured monotonic ranking of danger or detectability across
+Q1–Q4.</p>
+<h2 data-number="7.2"
+id="misleading-metadata-as-a-measured-synthetic-failure-case"><span
+class="header-section-number">7.2</span> Misleading metadata as a
+measured synthetic failure case</h2>
+<p>The misleading-metadata condition claims high reliability for the
+weakest sensor and low reliability for the strongest. Held-out accuracy
+falls to 54.12%, compared with 84.68% under truthful reliability
+metadata. Log loss also increases. This demonstrates a specific
+misspecification failure under known ground truth. It does not establish
+the effectiveness of a detector, defense, or real-world influence
+operation.</p>
+<h2 data-number="7.3"
+id="trust-calibration-and-the-limits-of-diagnosis"><span
+class="header-section-number">7.3</span> Trust, calibration, and the
+limits of diagnosis</h2>
+<p>An anomaly score can reveal a discrepancy without identifying its
+cause. A change may be benign, and a harmful intervention may remain
+close to the baseline. Likewise, a well-formed probability model can
+encode false information. The technical diagnostic contracts are
+retained in Supplement <a href="manuscript__11_appendix~ef5f09a4969d70241a288bc98ae6dbc74ad3710b7e070dc3426ed83966261c48.html#sec:revision_mechanics">11.5</a>;
+neither their thresholds nor the taxonomy establish calibrated security
+performance.</p>
+<h2 data-number="7.4"
+id="bounded-integrity-safeguards-and-unresolved-assurance-questions"><span
+class="header-section-number">7.4</span> Bounded integrity safeguards
+and unresolved assurance questions</h2>
+<p>A practical system can record trusted parameter versions, verify
+input provenance, constrain allowed revisions, retain rollback points,
+and test candidate changes on held-out data. These are design proposals
+requiring separate evaluation. Model hashes establish byte identity
+against a trusted reference; they do not establish the truth or
+appropriateness of that reference.</p>
+<p>Preference specification remains a normative choice. An inspectable
+<span class="math inline">\(C\)</span> vector can help make that choice
+discussable, but its mathematical representation does not ensure
+alignment with human values <span class="citation"
+data-cites="gabriel2020artificial amodei2016concrete">(<a
+href="index.html#ref-gabriel2020artificial" role="doc-biblioref">Gabriel 2020</a>;
+<a href="index.html#ref-amodei2016concrete" role="doc-biblioref">Amodei et al.
+2016</a>)</span>. Future security experiments should state attacker
+capabilities, clean and attacked distributions, detector calibration
+data, resource budgets, and false-positive/false-negative tradeoffs. No
+security efficacy claim is made here.</p>
+<h2 data-number="7.5"
+id="the-separate-claims-an-assurance-argument-must-establish"><span
+class="header-section-number">7.5</span> The separate claims an
+assurance argument must establish</h2>
+<p>Specification provenance addresses <strong>which model was
+executed</strong>. Mathematical checks address <strong>whether the
+declared calculation obeys its contracts</strong>. Held-out controls
+address <strong>how that mechanism behaves in a specified
+environment</strong>. None answers the normative question
+<strong>whether the objective should be adopted</strong>. A defensible
+assurance argument states the trusted reference, permitted
+interventions, evaluation distribution, adoption criterion, and known
+failures separately. The misleading-metadata condition illustrates why a
+well-formed specification can still encode bad information.</p>
 </main>
 </body>
 </html>
