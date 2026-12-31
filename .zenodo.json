@@ -1,13 +1,11 @@
 {
   "title": "Active Inference as a Meta-Pragmatic Framework: Executable Models, Evidence, and the Discipline of Revision",
-  "upload_type": "publication",
-  "publication_type": "preprint",
-  "publication_date": "2026-10-15",
-  "version": "1.0.0",
+  "upload_type": "software",
+  "version": "2026.12.31",
   "access_right": "open",
   "license": "apache-2.0",
   "language": "eng",
-  "description": "Version 1.0.0 preprint and reproducibility archive. Executable upstream GNN specifications, exact categorical active inference, paired synthetic studies, explicit resources and accountable model revision. The work does not claim peer review, independent replication or biological validation.",
+  "description": "Unreleased research software for categorical active inference. The package includes executable GNN specifications, paired synthetic studies and reproducible manuscript builds.",
   "creators": [
     {
       "name": "Friedman, Daniel Ari",
@@ -23,17 +21,5 @@
     "model criticism",
     "reproducible research"
   ],
-  "related_identifiers": [
-    {
-      "identifier": "https://github.com/docxology/active_inference_meta_pragmatic",
-      "relation": "isSupplementTo",
-      "resource_type": "software"
-    },
-    {
-      "identifier": "https://github.com/docxology/active_inference_meta_pragmatic/releases/tag/v1.0.0",
-      "relation": "isSupplementTo",
-      "resource_type": "software"
-    }
-  ],
-  "notes": "Preprint and reproducible research software. Funding and competing-interest declarations are not supplied."
+  "notes": "Development metadata only. Funding and competing-interest declarations are unspecified."
 }

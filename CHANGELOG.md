@@ -1,10 +1,18 @@
 # Changelog
 
 All notable changes to `active_inference_meta_pragmatic` are documented here. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
-[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/). New software
+versions use [calendar versioning](docs/guides/versioning-and-releases.md).
 
 ## [Unreleased]
+
+## [2026.12.31] (planned)
+
+### Changed
+
+- Align the software, manuscript configuration and deposit metadata with
+  the planned version. Preserve the 1.0.0 preprint DOI, the 1.0.1 software
+  release and the earlier research outputs with their original manifests.
 
 ### Fixed
 

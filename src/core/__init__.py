@@ -20,7 +20,7 @@ from .generative_models import (
     demonstrate_generative_model_concepts,
 )
 
-__version__ = "1.0.1"
+__version__ = "2026.12.31"
 
 __all__ = [
     "ActiveInferenceFramework",
