@@ -9,6 +9,7 @@ import tempfile
 from pathlib import Path
 
 import pytest
+from utils import figure_manager
 from utils.figure_manager import FigureManager, FigureMetadata
 
 
@@ -73,6 +74,20 @@ class TestFigureManager:
     def temp_registry_file(self, tmp_path):
         """Create temporary registry file path."""
         return tmp_path / "figure_registry.json"
+
+    def test_installed_default_uses_working_directory(self, tmp_path, monkeypatch):
+        installed = tmp_path / "lib" / "site-packages" / "utils" / "figure_manager.py"
+        working = tmp_path / "working"
+        working.mkdir()
+        monkeypatch.delenv("PROJECT_DIR", raising=False)
+        monkeypatch.setattr(figure_manager, "__file__", str(installed))
+        monkeypatch.chdir(working)
+
+        manager = FigureManager()
+
+        assert manager.registry_file == working / "output/figures/figure_registry.json"
+        assert manager.registry_file.parent.is_dir()
+        assert not (tmp_path / "lib" / "output").exists()
 
     def test_initialization_default(self, tmp_path):
         """Test FigureManager initialization with default registry file."""
