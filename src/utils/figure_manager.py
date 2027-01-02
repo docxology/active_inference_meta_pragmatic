@@ -44,21 +44,19 @@ class FigureManager:
             registry_file: Path to figure registry file
         """
         if registry_file is None:
-            # Resolve relative to project root, not cwd
-            # Pipeline sets PROJECT_DIR; standalone uses file ancestry
             project_dir = os.environ.get("PROJECT_DIR")
+            source_dir = Path(__file__).resolve().parent.parent
             if project_dir:
-                registry_file = str(
-                    Path(project_dir) / "output" / "figures" / "figure_registry.json"
-                )
+                root = Path(project_dir)
+            elif (
+                source_dir.name == "src"
+                and (source_dir.parent / "pyproject.toml").is_file()
+            ):
+                root = source_dir.parent
             else:
-                # src/utils/figure_manager.py → project root
-                registry_file = str(
-                    Path(__file__).resolve().parent.parent.parent
-                    / "output"
-                    / "figures"
-                    / "figure_registry.json"
-                )
+                # A wheel lives under the interpreter, not in a writable checkout.
+                root = Path.cwd()
+            registry_file = str(root / "output" / "figures" / "figure_registry.json")
 
         self.registry_file = Path(registry_file)
         self.registry_file.parent.mkdir(parents=True, exist_ok=True)
