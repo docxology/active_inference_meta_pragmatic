@@ -59,7 +59,7 @@ Components include `epistemic` (negative information gain), `pragmatic` (negativ
 
 `CognitiveSecurityAnalyzer.detect_anomaly` validates input distributions and reports the epsilon used for smoothed KL. `validate_framework_integrity` verifies numerical structure and reports `tamper_absence_verified=False`. Its attack-surface weights are heuristic.
 
-`utils.manuscript.validate_manuscript` rejects missing/duplicate labels, citations and missing figures. `render_manuscript` produces standalone MathML HTML from numbered sections; it excludes AGENTS/README/preamble files. `utils.provenance.write_manifest` records source and output digests and environment versions. `FigureManager` atomically persists a figure registry and preserves corrupted registry bytes before replacement.
+`utils.manuscript.validate_manuscript` rejects missing/duplicate labels, citations and missing figures. `render_manuscript` produces standalone MathML HTML from numbered sections; it excludes AGENTS/README/preamble files. `utils.provenance.write_manifest` records source and output digests and environment versions. `FigureManager` atomically persists a figure registry and preserves corrupted registry bytes before replacement. Pass `registry_file` for an explicit destination. Otherwise it uses `PROJECT_DIR`, a detected source checkout, or the current working directory for an installed wheel.
 
 ## Documentation and publication integration
 
